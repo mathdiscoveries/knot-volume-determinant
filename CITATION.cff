@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+title: "The Volume-Determinant Inequality for Alternating Hyperbolic Knots with Seven and Eight Twist Regions (Lean 4 Formalization)"
+abstract: "Pure-kernel Lean 4.35 + Mathlib formalization supporting the volume-determinant inequality vol(K) < 2*pi*log(det(K)) for alternating hyperbolic knots with 7 or 8 twist regions and c(K) >= 17 crossings (5/6 main results Lean-backed: 3 unconditional pure-kernel plus 2 conditional assembly; 70 compared theorems in Challenge.lean / Solution.lean; 161/161 audited public theorems and lemmas in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Proves unconditionally Lemmas 4-5 (weighted spanning-tree lower bounds, rearrangement placement minimization, monotonicity, Adams bigon-chain saturation, critical-cell lowering at c_min = 17, finite upward expansion) and Proposition 8 (orthoscheme calculus maximization, nerve algebra, certified constants G, v_8, v_3 and all 25 thresholds B_t(D), Tutte divisibility and R(2..8), worked 7- and 8-bond checks, witness maps E7.21 and E8.76 (with combinatorial involution sigma), recorded E8.143 ratio arithmetic, sweep tallies, Burton algebraic-root thresholds 16,178 and 81,399, and simultaneous singleton-model satisfiability of the five model-dependent premises), and assembles Theorems 1 and 2 conditionally from separated external published geometric, cell-elimination sweep, and SnapPy verified volume enclosure hypotheses. Links, c <= 16, and T_J >= 9 remain open or unclaimed. Generated and checked by AI research agents. No human mathematician has yet refereed the proof."
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v2.0.0"
+date-released: "2026-11-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/knot-volume-determinant"
+url: "https://mathdiscoveries.org/results/knot-volume-determinant"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "alternating knots"
+  - "hyperbolic volume"
+  - "knot determinant"
+  - "twist regions"
+  - "planar maps"

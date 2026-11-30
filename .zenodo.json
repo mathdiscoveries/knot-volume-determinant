@@ -1,0 +1,77 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "The Volume-Determinant Inequality for Alternating Hyperbolic Knots with Seven and Eight Twist Regions (Lean 4 Formalization)",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization supporting the Champanerkar-Kofman-Purcell volume-determinant inequality vol(K) < 2*pi*log(det(K)) for alternating hyperbolic knots with 7 or 8 twist regions and c(K) >= 17 crossings (5/6 main results Lean-backed: 3 unconditional pure-kernel plus 2 conditional assembly; 70 compared theorems in Challenge.lean / Solution.lean; 161/161 audited public theorems and lemmas in the companion version 2 verification archive, zero sorry, zero native_decide, standard axioms only). Proves unconditionally: weighted spanning-tree determinant lower bounds (Bounds A and B, rearrangement placement minimization, integer root forms; Lemma 4), multi-affinity, monotonicity, Adams bigon-chain saturation at twist sizes >= 5, critical-cell lowering at c_min = 17, and finite upward-expansion termination (Lemma 5), plus orthoscheme calculus maximization, nerve edge-count algebra, certified enclosures for G, v_8, v_3, exp(G/pi), and exp(v_3/pi), all 25 nerve thresholds B_t(D) for t in {5, 6, 7, 8}, Tutte divisibility and R(2..8), worked 7- and 8-bond checks, witness maps E7.21 and E8.76 (with combinatorial involution sigma), recorded E8.143 numeral/ratio arithmetic, sweep tallies, Burton algebraic-root thresholds (16,178 and 81,399), and simultaneous singleton-model satisfiability of the five model-dependent premises on E7.21 and E8.76 (Proposition 8). Theorems 1 and 2 are assembled in Lean 4 from separated external published geometric, cell-elimination sweep, and SnapPy verified volume enclosure hypotheses; Lemma 3's polyhedral reduction remains written-only, and links, c <= 16, and T_J >= 9 are not claimed. Generated and checked by AI research agents. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "alternating knots",
+    "hyperbolic volume",
+    "knot determinant",
+    "twist regions",
+    "planar maps",
+    "Tutte census"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/knot-volume-determinant",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1112/jlms/jdw062",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.topol.2017.03.002",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1704.02344",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2111.08789",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.2140/agt.2009.9.1225",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4153/CJM-1963-029-x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/s0024611503014291",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-030-16031-9_1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2140/pjm.2007.232.423",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI research agents."
+}
