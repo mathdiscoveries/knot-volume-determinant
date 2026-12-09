@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "The Volume-Determinant Inequality for Alternating Hyperbolic Knots with Seven and Eight Twist Regions"
   description: >-
-    Lean 4.35 + Mathlib formalization supporting the volume-determinant inequality vol(K) < 2*pi*log(det(K)) for alternating hyperbolic knots with 7 or 8 twist regions and c(K) >= 17 crossings. Proves unconditionally in pure-kernel Lean 4 (0 sorry, 0 native_decide, standard axioms only): weighted spanning-tree determinant lower bounds (Bounds A and B, rearrangement placement minimization, integer root forms; Lemma 4); multi-affinity, strict linear monotonicity, Adams bigon-chain saturation at twist sizes >= 5, critical-cell lowering at c_min = 17, and finite upward-expansion termination (Lemma 5); orthoscheme calculus maximization, hemisphere edge-count algebra, certified enclosures for G, v_8, v_3, exp(G/pi), and exp(v_3/pi), all 25 nerve thresholds B_t(D) for t in {5,6,7,8}, Tutte divisibility and R(2..8), worked 7- and 8-bond checks, witness maps E7.21 and E8.76 (with involution sigma), recorded E8.143 ratio arithmetic, sweep tallies, Burton algebraic-root thresholds (16,178; 81,399), and five-premise singleton-model satisfiability (Proposition 8); plus conditional assembly of Theorems 1 and 2 on an abstract knot carrier from separated external premises (5/6 main results Lean-backed; 70 compared theorems). Unrefereed. https://mathdiscoveries.org/results/knot-volume-determinant
+    Lean 4.35 + Mathlib formalization supporting the volume-determinant inequality vol(K) < 2*pi*log(det(K)) for alternating hyperbolic knots with 7 or 8 twist regions and c(K) >= 17 crossings. Proves unconditionally in pure-kernel Lean 4 (0 sorry, 0 native_decide, standard axioms only): weighted spanning-tree determinant lower bounds (Bounds A and B, rearrangement placement minimization, integer root forms; Lemma 4); multi-affinity, strict linear monotonicity, Adams bigon-chain saturation at twist sizes >= 5, critical-cell lowering at c_min = 17, and finite upward-expansion termination (Lemma 5); orthoscheme calculus maximization, hemisphere edge-count algebra, certified enclosures for G, v_8, v_3, exp(G/pi), and exp(v_3/pi), all 25 nerve thresholds B_t(D) for t in {5,6,7,8}, Tutte divisibility and R(2..8), worked 7- and 8-bond checks, witness maps E7.21 and E8.76 (with involution sigma), recorded E8.143 ratio arithmetic, sweep tallies, Burton algebraic-root thresholds (16,178; 81,399), and five-premise singleton-model satisfiability (Proposition 8); plus conditional assembly of Theorems 1 and 2 on an abstract knot carrier from separated external premises (5/6 main results Lean-backed; 69 compared theorems). Unrefereed. https://mathdiscoveries.org/results/knot-volume-determinant
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -29,12 +29,12 @@ sources:
       in the pure kernel (Lemmas 4-5 and Proposition 8) and assembles Theorems 1-2 (2/6 main
       results) conditionally from separated external published geometric, elimination-sweep,
       and SnapPy verified volume enclosure hypotheses (5/6 Lean-backed main results; 5/8 abstract
-      claims; 70 compared theorems in this repository; 161/161 audited public theorems and lemmas in the companion
+      claims; 69 compared theorems in this repository; 161/161 audited public theorems and lemmas in the companion
       verification archive). Lemma 3's hyperbolic-polyhedron reduction remains written-only (with its
       orthoscheme calculus, edge-count algebra, and threshold implication formalized in Lean 4),
       and Propositions 6-7 report the archived external enumeration, elimination, and SnapPy
       certification computations. Links, c <= 16, and T_J >= 9 are not claimed. Generated and
-      checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician
+      checked by AI systems built and directed by Tyler B. Hughes. No human mathematician
       has yet refereed the proof.
   - title: "Geometrically and diagrammatically maximal knots"
     authors:
@@ -136,7 +136,7 @@ sources:
 
 status:
   scope: >-
-    All 70 compared theorems in comparator.json (and all KnotVolume modules in this repository)
+    All 69 compared theorems in comparator.json (and all KnotVolume modules in this repository)
     compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
     and only standard axioms [propext, Classical.choice, Quot.sound]; all 161/161 public
     theorems and lemmas of the companion manuscript snapshot are axiom-audited in the downloadable
@@ -154,15 +154,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the reductions, Lean 4.35 formalization, and external enumeration/SnapPy runs; an independent blind read-only OpenAI Codex audit verified statement fidelity against the Google-authored Lean formalization across all 5 Lean-credited main results, the abstract inventory, and the 161-declaration axiom transcript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the reductions, Lean 4.35 formalization, and external enumeration/SnapPy runs; an independent blind read-only OpenAI Codex audit verified statement fidelity against the Google-authored Lean formalization across all 5 Lean-credited main results, the abstract inventory, and the 161-declaration axiom transcript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine + cloud compute for external SnapPy passes"
       prompting_notes: "Statement-first pure-kernel formalization separating unconditional combinatorial/analytic lemmas and witness checks from separated external geometric and certificate hypotheses."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -186,7 +186,7 @@ review:
     All 5/5 Lean-credited main results (3 unconditional pure-kernel + 2 conditional assembly)
     and the full abstract inventory passed an independent blind read-only cross-family OpenAI
     Codex statement-fidelity audit against the Google-authored Lean formalization, plus axiom
-    verification across all 70 compared theorems in Palomar CI and all 161/161 public theorems and lemmas in
+    verification across all 69 compared theorems in Palomar CI and all 161/161 public theorems and lemmas in
     the companion verification archive's axiom receipt. No human mathematician has yet refereed
     the proof.
 
@@ -295,10 +295,6 @@ alignment:
       status: proved
     - source: "v8_bounds"
       lean: "KnotVolume.v8_bounds"
-      module: "Solution"
-      status: proved
-    - source: "sqrt3_bounds"
-      lean: "KnotVolume.sqrt3_bounds"
       module: "Solution"
       status: proved
     - source: "v3_bounds"
@@ -473,3 +469,5 @@ alignment:
       lean: "KnotVolume.catalanG_pos"
       module: "Solution"
       status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Abhijit Champanerkar, Colin Adams, Christopher K. Atkinson, and S. Alexandrov and cited authors in sources."

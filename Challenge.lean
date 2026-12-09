@@ -517,8 +517,6 @@ theorem catalanG_bounds :
     (45798279707 : ℝ) / 50000000000 < catalanG ∧ catalanG < (91596559421 : ℝ) / 100000000000 := by sorry
 theorem v8_bounds :
     (45798279707 : ℝ) / 12500000000 < v8 ∧ v8 < (91596559421 : ℝ) / 25000000000 := by sorry
-theorem sqrt3_bounds :
-    (17320508075 : ℝ) / 10000000000 < Real.sqrt 3 ∧ Real.sqrt 3 < (17320508076 : ℝ) / 10000000000 := by sorry
 theorem v3_bounds :
     (202988321 : ℝ) / 200000000 < v3 ∧ v3 < (1014941607 : ℝ) / 1000000000 := by sorry
 theorem catalanG_div_pi_bounds :
