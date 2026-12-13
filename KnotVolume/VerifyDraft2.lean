@@ -14,7 +14,7 @@ listed declarations (`156` upstream core theorems across `DefsAndMaps`, `TauBoun
 `CriticalLowering`, `ConstantsAndNerve`, `TutteAndWitnesses`, and `MainTheorems`, plus `5`
 alignment theorems in `PaperDraft2`). Later library modules (including `NervePolyhedron`,
 `Sweep7*`, `Sweep8*`, `prop_t7_reduction`, `prop_t8_first_stage`, and `thm_tj7`) are NOT listed
-here; see `KnotVolume/Verify.lean` for the current `1,118`-declaration axiom audit of the library.
+here; see `KnotVolume/Verify.lean` for the current `1,265`-declaration axiom audit of the library.
 All `161` declarations listed below depend strictly on a subset of Lean 4's three standard
 foundational axioms `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`, zero
 `Lean.ofReduceBool`, zero `Lean.trustCompiler`, zero custom axioms).

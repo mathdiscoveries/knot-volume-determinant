@@ -24,7 +24,7 @@ external compute certificate):
 2. `NervePolyhedronHyp` (from `ConstantsAndNerve.lean`) + `AdamsBCB_Hyp`: FKP (2019),
    Lackenby (2004) appendix, Atkinson (2009) / ABEV (2023), and Adams (2017, Thm. 3.1).
 3. `EliminationSweepCert`: External Tutte-complete cell-elimination certificate (`t = 7`:
-   351,521/351,593 cells; `t = 8`: 4,860,736/4,867,828 cells) partitioning all `c ≥ 17` knot
+   recorded tally 351,521/351,593 cells; `t = 8`: recorded tally 4,860,736/4,867,828 cells) covering all `c ≥ 17` knot
    configurations into (a) Bound-A / Bound-B critical-cell decisions (lifted in Lean by Lemmas 2–3),
    (b) upward-expansion decisions (lifted in Lean by Lemma 3), or (c) finite residual knot lists.
 4. `SnapPyEnclosureCert`: The explicit software trust condition stated in Theorems 1 and 2 —
@@ -483,12 +483,16 @@ theorem thm_tj7_conditional (Λ : ℝ → ℝ)
   vol_det_of_critical_reduction 7 Λ Residual7 ((59335 : ℝ) / 100000)
     hderiv hpi4 hatlas hbds hsweep hsnappy
 
-/-- **Proposition 2 (`prop:t8-reduction`) Conditional Assembly**: Combines the pure-kernel
-Tutte count (`R(8) = 1,938`), exact `t = 8` nerve thresholds (`B_8(10..18)` with margin `> 0.0809`),
-exact `E8.76` final-knot witness (`35` trees, sphere reflection `σ`, `τ = 8393`, 14-cert interval
-enclosure, ratio `0.6001`), `E8.143` tightest ratio (`0.6430`), exact sweep tallies
-(`4,860,736 / 4,867,828` cells, `173,628` residual knots + `244,170` links = `417,798`), and the
-conditional reduction to `vol(K) < 2π log det(K)` for `T_J(K) = 8, c(K) ≥ 17`. -/
+/-- **Legacy `t = 8` Conditional Assembly**: Combines the pure-kernel Tutte formula value
+(`tutteRooted 8 = 1,938`), the nerve threshold `nerveThreshold 8 15 = 8,420`, the `E8.76`
+combinatorial map checks (`35` spanning trees, sphere reflection `σ`, and `τ = 8,393`),
+arithmetic on the externally reported sweep tallies (`1,666,548 + 3,194,188 = 4,860,736`,
+`4,860,736 + 7,092 = 4,867,828`, and `173,628 + 244,170 = 417,798`), and the conditional
+reduction to `vol(K) < 2π log det(K)` for `T_J(K) = 8, c(K) ≥ 17` under the abstract
+configuration-level hypotheses (the separate numerical overlap of the 14 supplied `E8.76`
+intervals and arithmetic on the supplied `E8.143` numerals are proved in
+`KnotVolume/TutteAndWitnesses.lean` and bundled in `paper_prop3_kernel_checks`, establishing
+neither geometric enclosure validity nor extremality). -/
 theorem prop_t8_reduction_conditional (Λ : ℝ → ℝ)
     (Residual8 : Set (TwistReducedConfig 8))
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
@@ -663,9 +667,10 @@ def permE8_76 : Equiv.Perm (Dart 8) :=
     ![12, 10, 0, 5, 13, 14, 9, 4, 11, 6, 1, 15, 2, 7, 3, 8]
     (by decide) (by decide)
 
-/-- Explicit concrete `TwistReducedConfig 7` realized by the tightest `t = 7` residual knot
-on map `E7.21` (`ppppbpp`, sizes `(3,3,3,4,3,3,4)`, `c = 23`, `τ = 1,845`, nerve edge `.inr 0`
-with derived endpoint degrees `d₁ = 7, d₂ = 7, D = 14`). -/
+/-- Explicit concrete `TwistReducedConfig 7` corresponding to the externally reported closest
+`t = 7` residual knot on map `E7.21` (`ppppbpp`, sizes `(3,3,3,4,3,3,4)`, `c = 23`, `τ = 1,845`,
+nerve edge `.inr 0` with derived endpoint degrees `d₁ = 7, d₂ = 7, D = 14`; extremality is
+externally reported, not proved in Lean). -/
 def configE7_21_closest : TwistReducedConfig 7 where
   nVerts := 5
   nVerts_pos := by omega
@@ -696,10 +701,12 @@ def configE7_21_closest : TwistReducedConfig 7 where
   compatDiag := fun _ _ => rfl
   nerveEdge := .inr 0
 
-/-- **Hypothesis-satisfiability witness**: The tightest `t = 7` residual knot (`E7.21`, `c = 23`,
-`τ = 1845`, `vol = 28.032822531009273`) satisfies `AlternatingHyperbolicKnot`,
-`TwistReducedAtlasHyp 7`, and `NervePolyhedronHyp` (for any Lobachevsky `Λ` with `2 Λ(π/4) = G`),
-demonstrating that our atomic hypothesis structures are concrete and satisfiable. -/
+/-- **Hypothesis-satisfiability witness**: The concrete `E7.21` parameter tuple (`c = 23`,
+`τ = 1845`, supplied numeral `vol = 28.032822531009273`, corresponding to the externally reported
+closest `t = 7` residual knot) satisfies `AlternatingHyperbolicKnot`, `TwistReducedAtlasHyp 7`,
+and `NervePolyhedronHyp` (for any Lobachevsky `Λ` with `2 Λ(π/4) = G`), demonstrating that our
+atomic hypothesis structures are concrete and satisfiable (abstract satisfiability only, not
+geometric enclosure certification or extremality). -/
 theorem external_hypotheses_nonvacuous (Λ : ℝ → ℝ) (hpi4 : 2 * Λ (Real.pi / 4) = catalanG) :
     let K : AlternatingHyperbolicKnot := {
       twistNumber := 7

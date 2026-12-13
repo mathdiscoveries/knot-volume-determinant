@@ -20,9 +20,11 @@ Pure-kernel combinatorial foundations on rotation systems `σ : Equiv.Perm (Dart
 2. **Nonseparable planar map structure** (`PlanarNonsep σ`, `2 ≤ E`): proves that `σ` has no
    loops, no degree-1 vertices, no 1-gon faces, and no bridges (dual loops: `faceOf σ (e, F) ≠
    faceOf σ (e, T)`).
-3. **Exact hemisphere–hemisphere edge count** (`hemisphereEdges_card`): derives the explicit
-   finite set `hemisphereEdges σ diag vStar ⊆ PolyEdge E` of non-vertical edges of the `6E`-edge
-   right-angled ideal polyhedron `P(σ, diag)` coned from ideal vertex `vStar`, and proves
+3. **Exact combinatorial hemisphere-edge incidence count** (`hemisphereEdges_card`): defines the
+   finite combinatorial incidence set `hemisphereEdges σ diag vStar ⊆ PolyEdge E` from
+   `PlanarNonsep σ` (interpreted externally as the non-vertical edges of the `6E`-edge
+   right-angled ideal polyhedron `P(σ, diag)` coned from ideal vertex `vStar`; Lean neither
+   constructs the geometric polyhedron nor proves the geometric edge correspondence), and proves
    `(hemisphereEdges σ diag vStar).card = 6 * E - 2 - (nerveDeg σ diag u + nerveDeg σ diag v)`
    together with `2 ≤ d₁`, `2 ≤ d₂`, and `d₁ + d₂ ≤ 6 * E - 2`.
 4. **Twist-reduced admissibility** (`admissible_of_twistReduced`): proves `Admissible X`

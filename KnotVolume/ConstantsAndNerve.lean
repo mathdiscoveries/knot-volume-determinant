@@ -969,9 +969,10 @@ theorem orthoscheme_sum_le_catalan (Λ : ℝ → ℝ)
     rw [hsym]
     exact hg_mono ⟨by linarith [hθ.2], by linarith⟩ ⟨by linarith [Real.pi_pos], le_rfl⟩ (by linarith)
 
-/-- Exact hemisphere–hemisphere edge count on the `4`-valent right-angled ideal polyhedron `P`
-with `V = 3t` ideal vertices and `6t` edges when an edge of nerve degree sum `d₁ + d₂` is
-placed at `∞`: `6t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2) = 6t - 2 - (d₁ + d₂)`. -/
+/-- Natural-number arithmetic identity matching the hemisphere–hemisphere edge count
+(externally interpreted on a `4`-valent right-angled ideal polyhedron `P` with `V = 3t` ideal
+vertices and `6t` edges when an edge of nerve degree sum `d₁ + d₂` is placed at `∞`):
+`6t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2) = 6t - 2 - (d₁ + d₂)`. -/
 theorem hemisphere_edge_count (t d₁ d₂ : ℕ) (hd₁ : 2 ≤ d₁) (hd₂ : 2 ≤ d₂) :
     6 * t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2) = 6 * t - 2 - (d₁ + d₂) := by
   omega
@@ -985,15 +986,19 @@ theorem abev_lemma32_equiv (t d₁ d₂ : ℕ) :
   unfold v8
   ring
 
-/-- **Atomic external geometric hypothesis** for Lemma 3 (`lem:nerve-bound`), combining only the
-published hyperbolic-geometry inputs not in Mathlib:
+/-- **Atomic external geometric hypothesis** for Lemma 3 (`lem:nerve-bound`), combining the
+published hyperbolic-geometry inputs not in Mathlib and the external geometric interpretation of
+the combinatorial incidence set `hemisphereEdges σ diag vStar`:
 1. Thurston hyperbolic Dehn filling + Agol–D. Thurston / FKP (2019, Thm. 4.3 & §3.1.2; Lackenby
-   2004 appendix) decomposition of the fully augmented link complement into two copies of the
-   right-angled ideal polyhedron `P(σ, diag)`: `vol < 2 * volP`;
+   2004 appendix) decomposition of the fully augmented link complement into two copies of a
+   right-angled ideal polyhedron `P(σ, diag)` (`vol < 2 * volP`), together with the external
+   identification of its non-vertical edges with the combinatorial incidence set
+   `hemisphereEdges σ diag vStar` (Lean does not construct the geometric polyhedron);
 2. Milnor–Atkinson orthoscheme decomposition of `P(σ, diag)` coned from ideal vertex `vStar` at `∞`:
    `volP ≤ ∑ p ∈ hemisphereEdges σ diag vStar, (Λ (θ p) + Λ (π / 2 - θ p))`.
-Zero edge-count arithmetic appears anywhere in this hypothesis; `(hemisphereEdges σ diag vStar).card
-= 6t - 2 - (deg u + deg v)` is proved in pure-kernel Lean 4 (`hemisphereEdges_card`). -/
+Zero edge-count arithmetic appears anywhere in this hypothesis; the combinatorial cardinality
+`(hemisphereEdges σ diag vStar).card = 6t - 2 - (deg u + deg v)` is proved in pure-kernel Lean 4
+(`hemisphereEdges_card`). -/
 structure NervePolyhedronHyp {t : ℕ} (vol : ℝ) (σ : Equiv.Perm (Dart t))
     (diag : Fin t → Bool) (vStar : NerveEdgeId t) (Λ : ℝ → ℝ) : Prop where
   exists_polyhedron :

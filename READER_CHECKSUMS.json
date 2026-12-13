@@ -4,20 +4,277 @@
   "files": [
     {
       "path": "KnotVolume/BARRIERS.md",
-      "source_sha256": "f564c350f27106a539beb4013a541d5135cc7819d8fd37a623c623f19f8788af",
+      "source_sha256": "b6c3f33fa02349b3e046a79dc3113c58b140be5ff5ebbfd213b8a365f58544e9",
       "source_lines": 44,
-      "reader_sha256": "3f27defaad507794eca6b439ee704c8f040ab5bd983e756a31bb065aae354600",
+      "reader_sha256": "b966b7a66f5b9a88284beec0159d8a2b9f00420b3530bf7ee56a61a7dc700640",
       "reader_lines": 44,
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "KnotVolume/MainTheorems.lean",
-      "source_sha256": "f33ceffc2deba1ab6543165297554db330b2ac6e230cf7291ee929df132300bd",
-      "source_lines": 754,
-      "reader_sha256": "f33ceffc2deba1ab6543165297554db330b2ac6e230cf7291ee929df132300bd",
-      "reader_lines": 754,
+      "path": "KnotVolume/ConstantsAndNerve.lean",
+      "source_sha256": "b62311c7602a3aec02b8f0518e3471e9843712e9ffc723256e8b705f058387fa",
+      "source_lines": 1242,
+      "reader_sha256": "b62311c7602a3aec02b8f0518e3471e9843712e9ffc723256e8b705f058387fa",
+      "reader_lines": 1242,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "1496a0eccf2809277578e2be35b29bd90ebf5848685aafc02b458ded4196d655",
+      "dossier_sha256": "fad8fbd654f1a6e4300034bb6ddbd5f06acdefa164d5d701748a56115a7272fa",
+      "dossier_code_sha256": "773c5ca8049cb03ab56b1ed26b912057915a2372d7af3920ff68404b1c8d5b10",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          496,
+          false,
+          "mod_doc"
+        ],
+        [
+          496,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          503,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          601,
+          false,
+          "decl_doc"
+        ],
+        [
+          641,
+          false,
+          "mod_doc"
+        ],
+        [
+          641,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          659,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          718,
+          false,
+          "decl_doc"
+        ],
+        [
+          746,
+          false,
+          "mod_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          801,
+          false,
+          "decl_doc"
+        ],
+        [
+          804,
+          false,
+          "decl_doc"
+        ],
+        [
+          809,
+          false,
+          "decl_doc"
+        ],
+        [
+          816,
+          false,
+          "decl_doc"
+        ],
+        [
+          818,
+          false,
+          "decl_doc"
+        ],
+        [
+          823,
+          false,
+          "decl_doc"
+        ],
+        [
+          871,
+          false,
+          "mod_doc"
+        ],
+        [
+          871,
+          false,
+          "decl_doc"
+        ],
+        [
+          921,
+          false,
+          "decl_doc"
+        ],
+        [
+          929,
+          false,
+          "decl_doc"
+        ],
+        [
+          939,
+          false,
+          "decl_doc"
+        ],
+        [
+          951,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "KnotVolume/MainTheorems.lean",
+      "source_sha256": "f3e172abe2fffbc5969f56bd75b9e70862ded555312b9a8564faf4aeacdf8b69",
+      "source_lines": 761,
+      "reader_sha256": "f3e172abe2fffbc5969f56bd75b9e70862ded555312b9a8564faf4aeacdf8b69",
+      "reader_lines": 761,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f33ceffc2deba1ab6543165297554db330b2ac6e230cf7291ee929df132300bd",
       "dossier_code_sha256": "3f6b0a25923558742f5b99f4632f9f617258ee96b9fbd1e04a893e2e7aa4556b",
       "dossier_doc_slots": [
         [
@@ -187,6 +444,284 @@
         ],
         [
           546,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "f33ceffc2deba1ab6543165297554db330b2ac6e230cf7291ee929df132300bd",
+        "1496a0eccf2809277578e2be35b29bd90ebf5848685aafc02b458ded4196d655"
+      ]
+    },
+    {
+      "path": "KnotVolume/NervePolyhedron.lean",
+      "source_sha256": "fe8072c702dd9305baf1c1dd613f1e0b3bc63f809c191cb854f61dd3423f2844",
+      "source_lines": 3021,
+      "reader_sha256": "fe8072c702dd9305baf1c1dd613f1e0b3bc63f809c191cb854f61dd3423f2844",
+      "reader_lines": 3021,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fb9991c75447d7708d4bde237ebecc8b9b5b01fff6c31240db45ddc795217567",
+      "dossier_code_sha256": "aeb5b40837f900930ad3c98f2a3cfc536bd43a7a459986e2ad4199f7aa07f257",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "mod_doc"
+        ],
+        [
+          641,
+          false,
+          "mod_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ],
+        [
+          864,
+          false,
+          "decl_doc"
+        ],
+        [
+          898,
+          false,
+          "decl_doc"
+        ],
+        [
+          902,
+          false,
+          "decl_doc"
+        ],
+        [
+          942,
+          false,
+          "decl_doc"
+        ],
+        [
+          1095,
+          false,
+          "decl_doc"
+        ],
+        [
+          1120,
+          false,
+          "decl_doc"
+        ],
+        [
+          1151,
+          false,
+          "decl_doc"
+        ],
+        [
+          1194,
+          false,
+          "decl_doc"
+        ],
+        [
+          1199,
+          false,
+          "decl_doc"
+        ],
+        [
+          1204,
+          false,
+          "decl_doc"
+        ],
+        [
+          1214,
+          false,
+          "decl_doc"
+        ],
+        [
+          1275,
+          false,
+          "decl_doc"
+        ],
+        [
+          1339,
+          false,
+          "decl_doc"
+        ],
+        [
+          1389,
+          false,
+          "decl_doc"
+        ],
+        [
+          1425,
+          false,
+          "mod_doc"
+        ],
+        [
+          1431,
+          false,
+          "decl_doc"
+        ],
+        [
+          1439,
+          false,
+          "decl_doc"
+        ],
+        [
+          1488,
+          false,
+          "decl_doc"
+        ],
+        [
+          1624,
+          false,
+          "decl_doc"
+        ],
+        [
+          1705,
+          false,
+          "decl_doc"
+        ],
+        [
+          1814,
+          false,
+          "decl_doc"
+        ],
+        [
+          1822,
+          false,
+          "mod_doc"
+        ],
+        [
+          1847,
+          false,
+          "decl_doc"
+        ],
+        [
+          1882,
+          false,
+          "decl_doc"
+        ],
+        [
+          1918,
+          false,
+          "decl_doc"
+        ],
+        [
+          1982,
+          false,
+          "mod_doc"
+        ],
+        [
+          1984,
+          false,
+          "decl_doc"
+        ],
+        [
+          2047,
+          false,
+          "decl_doc"
+        ],
+        [
+          2105,
+          false,
+          "decl_doc"
+        ],
+        [
+          2128,
+          false,
+          "decl_doc"
+        ],
+        [
+          2251,
+          false,
+          "decl_doc"
+        ],
+        [
+          2292,
+          false,
+          "decl_doc"
+        ],
+        [
+          2339,
+          false,
+          "decl_doc"
+        ],
+        [
+          2351,
+          false,
+          "decl_doc"
+        ],
+        [
+          2399,
+          false,
+          "decl_doc"
+        ],
+        [
+          2412,
+          false,
+          "decl_doc"
+        ],
+        [
+          2598,
+          false,
+          "decl_doc"
+        ],
+        [
+          2676,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "KnotVolume/SnapPy7.lean",
+      "source_sha256": "3deb286c3a649397854e3b4ee3dc101b4c97b9cb5c7d879cb56cf1004b4f85b5",
+      "source_lines": 27,
+      "reader_sha256": "3deb286c3a649397854e3b4ee3dc101b4c97b9cb5c7d879cb56cf1004b4f85b5",
+      "reader_lines": 27,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ea7b837a5211d2172a4f59f2c9bc08e24f4ac1b1b5568580849ccc6f98b3d6de",
+      "dossier_code_sha256": "16225f8bda95e5a5c7d6437cebe5a04443b8ffa4f70b51147a6de55cb8f46807",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
           false,
           "decl_doc"
         ]
@@ -424,34 +959,34 @@
     },
     {
       "path": "KnotVolume/fidelity.json",
-      "source_sha256": "c7e61b19a23a1765077fc86b32d2fe91af59ea48124eeebaa18d0bb3ffdfc60b",
+      "source_sha256": "220d09ad6fe6bf8f2802a427dc8bd4905e43da28731f71fddafb34a33941d0ce",
       "source_lines": 1546,
-      "reader_sha256": "91478ebe8a494a6d3f109db872a664a7a90161076d2e27ccedaf2c6458c643cf",
+      "reader_sha256": "2249c6d395352fb047cf4f398333b88e7b643011e1d6a37fee1a3a71dbbd0248",
       "reader_lines": 842,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "KnotVolume/receipt.json",
-      "source_sha256": "1bc3883f4c322fe722b3c729f420c9c149ce9e1aa7f251821f0b79e7d135a14d",
-      "source_lines": 12059,
-      "reader_sha256": "022565ad81fe4792ca580a5ada4dca441943f85428bf06dfb74f81320c99bb31",
-      "reader_lines": 8443,
+      "source_sha256": "e2f1e363bbbd7a72d756a710d841402cc85da096c48e62c9a2f604881d3a2b14",
+      "source_lines": 12078,
+      "reader_sha256": "d31807ccf9489a972adad4995268000f1e93a6019cfb4de3361b48b7d3d73387",
+      "reader_lines": 8444,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "a9fd6ca9ed6203c2f389f5c8fc5b918ec44f34234aa62e47b210da41b62b64e8",
+      "source_sha256": "dbd8b05b6bda7006ce2f13d2141bb0c6a7ac1caef8f78e8ef5a5f6a3b205e1e2",
       "source_lines": 52,
-      "reader_sha256": "b4cacdde44833bb00d4772d8326ac2677c5e52ef63170b0bac39e20646230866",
+      "reader_sha256": "8d0b27c51f5c6d9c20318010cfb113208beec2eac7cbd5067d3f4e2454ecec20",
       "reader_lines": 54,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "e3d2cb1c033a33ec2a51889e6146943f7b918477317ec9985f1d858696879949",
-      "source_lines": 246,
-      "reader_sha256": "69527b2bb71770f05cdb59cc52b06082076a5c428ec150d699055de0a1ff5e39",
-      "reader_lines": 246,
+      "source_sha256": "7df7a6c367f93dee5750b4a4cdbcd3b029890794d3873661ce824a94bb85f044",
+      "source_lines": 248,
+      "reader_sha256": "d34d9417d9c18b6ee365acbfacb67cbbe2149c06700a8fe2560500e4c490ffac",
+      "reader_lines": 248,
       "summary": "standalone reader metadata export"
     },
     {
