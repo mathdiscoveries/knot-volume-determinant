@@ -1,0 +1,466 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "KnotVolume/BARRIERS.md",
+      "source_sha256": "f564c350f27106a539beb4013a541d5135cc7819d8fd37a623c623f19f8788af",
+      "source_lines": 44,
+      "reader_sha256": "3f27defaad507794eca6b439ee704c8f040ab5bd983e756a31bb065aae354600",
+      "reader_lines": 44,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "KnotVolume/MainTheorems.lean",
+      "source_sha256": "f33ceffc2deba1ab6543165297554db330b2ac6e230cf7291ee929df132300bd",
+      "source_lines": 754,
+      "reader_sha256": "f33ceffc2deba1ab6543165297554db330b2ac6e230cf7291ee929df132300bd",
+      "reader_lines": 754,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1496a0eccf2809277578e2be35b29bd90ebf5848685aafc02b458ded4196d655",
+      "dossier_code_sha256": "3f6b0a25923558742f5b99f4632f9f617258ee96b9fbd1e04a893e2e7aa4556b",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "mod_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "mod_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          345,
+          false,
+          "decl_doc"
+        ],
+        [
+          361,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "mod_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          434,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          546,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "KnotVolume/TutteAndWitnesses.lean",
+      "source_sha256": "ad85c772bfaaf6854ae5ca02f8c735fcea0cbfb940060ca32b55498346c1b799",
+      "source_lines": 1059,
+      "reader_sha256": "ad85c772bfaaf6854ae5ca02f8c735fcea0cbfb940060ca32b55498346c1b799",
+      "reader_lines": 1059,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c431fc0e3e11a9476f38b2d034e2d9926cd0222d030cf87a8ee8a5fb74929d20",
+      "dossier_code_sha256": "a3d5666759c9f27a4a67457cbdffe1634ea57966b36d6295b80ae217e68e806f",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "mod_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "mod_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "mod_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          617,
+          false,
+          "decl_doc"
+        ],
+        [
+          651,
+          false,
+          "decl_doc"
+        ],
+        [
+          663,
+          false,
+          "decl_doc"
+        ],
+        [
+          664,
+          false,
+          "decl_doc"
+        ],
+        [
+          665,
+          false,
+          "decl_doc"
+        ],
+        [
+          666,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          687,
+          false,
+          "decl_doc"
+        ],
+        [
+          751,
+          false,
+          "decl_doc"
+        ],
+        [
+          762,
+          false,
+          "mod_doc"
+        ],
+        [
+          762,
+          false,
+          "decl_doc"
+        ],
+        [
+          791,
+          false,
+          "decl_doc"
+        ],
+        [
+          824,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "KnotVolume/fidelity-packet.json",
+      "source_sha256": "745ad9a7738d988ec928150315f6f1caf3fb076442432d68a44bf409eff9c200",
+      "source_lines": 2166,
+      "reader_sha256": "eb7fa29ef361de06b8a1f1b6badcca310644283ef045b476b83d02ccfa4a790a",
+      "reader_lines": 2165,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "KnotVolume/fidelity.json",
+      "source_sha256": "c7e61b19a23a1765077fc86b32d2fe91af59ea48124eeebaa18d0bb3ffdfc60b",
+      "source_lines": 1546,
+      "reader_sha256": "91478ebe8a494a6d3f109db872a664a7a90161076d2e27ccedaf2c6458c643cf",
+      "reader_lines": 842,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "KnotVolume/receipt.json",
+      "source_sha256": "1bc3883f4c322fe722b3c729f420c9c149ce9e1aa7f251821f0b79e7d135a14d",
+      "source_lines": 12059,
+      "reader_sha256": "022565ad81fe4792ca580a5ada4dca441943f85428bf06dfb74f81320c99bb31",
+      "reader_lines": 8443,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "a9fd6ca9ed6203c2f389f5c8fc5b918ec44f34234aa62e47b210da41b62b64e8",
+      "source_lines": 52,
+      "reader_sha256": "b4cacdde44833bb00d4772d8326ac2677c5e52ef63170b0bac39e20646230866",
+      "reader_lines": 54,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "e3d2cb1c033a33ec2a51889e6146943f7b918477317ec9985f1d858696879949",
+      "source_lines": 246,
+      "reader_sha256": "69527b2bb71770f05cdb59cc52b06082076a5c428ec150d699055de0a1ff5e39",
+      "reader_lines": 246,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "0ae26c1ce74bd24c99689149c8caf808d0c28e490306d95aa6c2de21e17f26ef",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

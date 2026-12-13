@@ -43,7 +43,13 @@ variable {E : Type*} [Fintype E] [DecidableEq E]
 
 /-! ### 1. Multi-Affinity and Strict Monotonicity of `τ(a)` -/
 
+/-- Coefficient of `a_e` in the multi-affine expansion of `τ(a)` along coordinate `e`. -/
+def coeffActiveNat (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) (e : E) : ℕ :=
+  ∑ T ∈ trees.filter (fun T => e ∈ activeSet s T), ∏ e' ∈ (activeSet s T).erase e, a e'
 
+/-- Constant term (independent of `a_e`) in the multi-affine expansion of `τ(a)` along `e`. -/
+def coeffInactiveNat (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) (e : E) : ℕ :=
+  ∑ T ∈ trees.filter (fun T => e ∉ activeSet s T), ∏ e' ∈ activeSet s T, a e'
 
 /-- **Multi-affinity of `τ(a)`**: Updating coordinate `e` to `x` evaluates an exact affine
 linear function `coeffActiveNat * x + coeffInactiveNat`. -/
@@ -261,6 +267,10 @@ theorem bcbUpper_update_ge_five (v3 v8 : ℝ) (a : E → ℕ) (e : E) (x : ℕ)
 
 /-! ### 3. Critical-Cell Lowering (Lemma 3, Part 1) -/
 
+/-- A twist-size vector `a` matches a part with single-crossing set `S₁` if `a_e = 1` on `S₁`
+and `a_e ≥ 2` on the free-edge set `F = S₁ᶜ`. -/
+def MatchesPart (S₁ : Finset E) (a : E → ℕ) : Prop :=
+  (∀ e ∈ S₁, a e = 1) ∧ (∀ e ∈ S₁ᶜ, 2 ≤ a e)
 
 theorem MatchesPart.pos {S₁ : Finset E} {a : E → ℕ} (h : MatchesPart S₁ a) (e : E) :
     1 ≤ a e := by
@@ -269,6 +279,11 @@ theorem MatchesPart.pos {S₁ : Finset E} {a : E → ℕ} (h : MatchesPart S₁ 
   · have := h.2 e (mem_compl.mpr he)
     omega
 
+/-- A **critical cell** at crossing threshold `cMin` (e.g. `cMin = 17`) on part `S₁`:
+`a` matches `S₁`, has `∑ a_e ≥ cMin`, and either every free entry lies in `{2, 3, 4, 5}`
+or `∑ a_e = cMin` (with at least one entry `≥ 6` if not all `≤ 5`). -/
+def IsCriticalCell (cMin : ℕ) (S₁ : Finset E) (a : E → ℕ) : Prop :=
+  MatchesPart S₁ a ∧ cMin ≤ ∑ e : E, a e ∧ ((∀ e ∈ S₁ᶜ, a e ≤ 5) ∨ ∑ e : E, a e = cMin)
 
 /-- **Lemma 3, Part (1) (Critical-cell lowering)**: Every configuration `a` matching part `S₁`
 with crossing count `∑ a_e ≥ cMin` lowers by finitely many decrements of entries `≥ 6` to a

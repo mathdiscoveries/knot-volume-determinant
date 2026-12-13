@@ -4,22 +4,22 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import KnotVolume
+public import KnotVolume.MainTheorems
+public import KnotVolume.HeadlineSpec
 
 import Mathlib.Tactic
 
 /-!
-# Draft 2 Headline Alignment Bundles for `KnotVolume`
+# Headline Alignment Bundles for `KnotVolume`
 
-Pure-kernel, 100% additive 1-to-1 alignment theorems for `papers/knot-volume-determinant/draft2/`:
-- `paper_lem2_tau_bounds` (Main Lemma 2, `lem:tau-bounds`, 100% unconditional)
-- `paper_lem3_critical_lowering` (Main Lemma 3, `lem:critical-lowering`, 100% unconditional)
-- `paper_prop3_kernel_checks` (Proposition 3, `prop:kernel-checks`, 100% unconditional)
-- `paper_thm1_tj7_conditional` (Theorem 1, `thm:tj7`, conditional assembly on abstract knot carrier)
-- `paper_thm2_tj8_conditional` (Theorem 2, `thm:tj8`, conditional assembly on abstract knot carrier)
-
-All seven upstream files (`KnotVolume.lean` and `KnotVolume/{DefsAndMaps,TauBounds,
-CriticalLowering,ConstantsAndNerve,TutteAndWitnesses,MainTheorems}.lean`) remain untouched.
+Pure-kernel alignment theorems for `KnotVolume`:
+- `paper_lem2_tau_bounds` (Lemma 4, `lem:tau-bounds`, 100% unconditional)
+- `paper_lem3_critical_lowering` (Lemma 5, `lem:critical-lowering`, 100% unconditional)
+- `paper_prop3_kernel_checks` (Proposition 9, `prop:kernel-checks`, 100% unconditional)
+- `paper_thm1_tj7_conditional` (configuration-level `t = 7` conditional assembly)
+- `paper_thm2_tj8_conditional` (Theorem 2, `thm:tj8`, composing pure-kernel `prop_t8_first_stage`
+  directly on primitive 8-edge Tait data and narrowing terminal expansion strictly to the 7,092
+  survivor entries of `Sweep.survivorParts8` / `Sweep.survivorCellGroups8`)
 -/
 
 @[expose] public section
@@ -145,22 +145,41 @@ Complete pure-kernel verification of:
 5. Exact residual witness maps `E7.21` (`24` trees, `τ = 1855, 1845, 1372`, recorded ratio
    `0.5933`, negative control #3), `E8.76` (`35` trees, certified rotation-system involution
    `σ = (0 2)(3 5)(1)(4)`, `τ(U) = τ(W) = 8393`, nerve gap `(0.0203, 0.0204)`, exact 14-interval
-   common intersection with attained endpoints and largest upper end strictly inside mirror
-   interval `W`, ratio `0.6001`, negative controls #4–#6), and recorded `E8.143` numeral/ratio
-   arithmetic (`Odd 6897`, ratio in `(0.64295, 0.64305)`);
+   common intersection `[34068064138782110, 34068064138987970]` with attained endpoints lying
+   strictly inside mirror interval `W` and largest individual upper endpoint `34068064449046666`
+   exceeding `W`'s upper endpoint `34068064139101770`, ratio `0.6001`, negative controls #4–#6),
+   and recorded `E8.143` numeral/ratio arithmetic (`Odd 6897`, ratio in `(0.64295, 0.64305)`);
 6. 17 arithmetic identities on recorded sweep tallies (`t = 6, 7, 8`), Burton Theorem 5.1
    thresholds (`16,178`, `81,399`) proved directly for Burton's exact algebraic root
-   `γ > 0, γ^5 = (γ + 1)^2`, and simultaneous global satisfiability (non-vacuity) of all
-   five hypotheses of Theorems 1 and 2 on concrete `E7.21` (`t = 7`) and `E8.76` (`t = 8`)
-   finite models (using their recorded volume upper endpoints) for any normalized `Λ`. -/
+   `γ > 0, γ^5 = (γ + 1)^2`, and satisfiability (non-vacuity) of the configuration-level
+   `TwistReducedConfig` hypotheses on pointed models. The tally identities check the arithmetic
+   of the recorded counts only; the sweep's formal guarantee is the coverage statement of
+   `prop_t7_reduction` / `prop_t8_first_stage`, not an exact classification of survivors.
+   For every normalized `Λ`, the last conjunct asserts the existence of a carrier type with a
+   distinguished point, invariant maps, a representation relation into `TwistReducedConfig`,
+   and residual data satisfying the premise bundle of `paper_thm1_tj7_conditional` (`t = 7`)
+   and the configuration-level `t = 8` bundle, with the stated numerical invariants at the
+   point. The statement exposes only this existence: it does not assert that the carrier is
+   finite, nor that the representing configurations are the `E7.21` / `E8.76` maps. (The proof
+   builds its witnesses on `Unit` from `E7.21` and `E8.76` with their recorded volume upper
+   endpoints, but those are properties of the proof term, not of the compared statement.)
+   `TwistReducedConfig` is a weaker combinatorial record that does not itself enforce
+   `twistReduced = true`, so these bundles are not the premise lists of the headline knot
+   theorems `thm_tj7` and `paper_thm2_tj8_conditional`, which separately require
+   `h_twist_reduced`. -/
 theorem paper_prop3_kernel_checks :
     (∀ (Λ : ℝ → ℝ),
       (∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u) →
       2 * Λ (Real.pi / 4) = catalanG →
       (∀ θ ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), Λ θ + Λ (Real.pi / 2 - θ) ≤ catalanG) ∧
-      (∀ (vol : ℝ) (t d₁ d₂ det : ℕ), NervePolyhedronHyp vol t d₁ d₂ Λ →
-        vol < 2 * ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG ∧
-        (nerveThreshold t (d₁ + d₂) < det → vol < 2 * Real.pi * Real.log (det : ℝ)))) ∧
+      (∀ (t : ℕ), 2 ≤ t → ∀ (vol : ℝ) (σ : Equiv.Perm (Dart t)), PlanarNonsep σ →
+        ∀ (diag : Fin t → Bool) (vStar : NerveEdgeId t) (det : ℕ),
+          NervePolyhedronHyp vol σ diag vStar Λ →
+          let uv := nerveEdgeEndpoints σ diag vStar
+          let D := nerveDeg σ diag uv.1 + nerveDeg σ diag uv.2
+          (hemisphereEdges σ diag vStar).card = 6 * t - 2 - D ∧
+          vol < 2 * ((6 * t - 2 - D : ℕ) : ℝ) * catalanG ∧
+          (nerveThreshold t D < det → vol < 2 * Real.pi * Real.log (det : ℝ)))) ∧
     (∀ t d₁ d₂ : ℕ, 2 ≤ d₁ → 2 ≤ d₂ → d₁ + d₂ ≤ 6 * t - 2 →
       6 * t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2) = 6 * t - 2 - (d₁ + d₂)) ∧
     (∀ t d₁ d₂ : ℕ,
@@ -292,7 +311,7 @@ theorem paper_prop3_kernel_checks :
             Represents K cfg ∧ cfg.crossings = crossingNumber K ∧
             det K = cfg.tau ∧ Odd cfg.tau) ∧
         (∀ (K : Knot) (cfg : TwistReducedConfig 7), Represents K cfg →
-          NervePolyhedronHyp (vol K) 7 cfg.d₁ cfg.d₂ Λ ∧
+          NervePolyhedronHyp (vol K) cfg.σ cfg.diag cfg.nerveEdge Λ ∧
           vol K < bcbUpper v3 v8 cfg.sizes) ∧
         (∀ cfg : TwistReducedConfig 7, (∃ K : Knot, Represents K cfg) →
           17 ≤ cfg.crossings → Odd cfg.tau →
@@ -313,9 +332,9 @@ theorem paper_prop3_kernel_checks :
         (∀ K : Knot, twistNumber K = 8 → 17 ≤ crossingNumber K →
           ∃ cfg : TwistReducedConfig 8,
             Represents K cfg ∧ cfg.crossings = crossingNumber K ∧
-            det K = cfg.tau ∧ Odd cfg.tau) ∧
+            det K = cfg.tau ∧ linkComponentCount cfg.toTaitDatum = 1) ∧
         (∀ (K : Knot) (cfg : TwistReducedConfig 8), Represents K cfg →
-          NervePolyhedronHyp (vol K) 8 cfg.d₁ cfg.d₂ Λ ∧
+          NervePolyhedronHyp (vol K) cfg.σ cfg.diag cfg.nerveEdge Λ ∧
           vol K < bcbUpper v3 v8 cfg.sizes) ∧
         (∀ cfg : TwistReducedConfig 8, (∃ K : Knot, Represents K cfg) →
           17 ≤ cfg.crossings → Odd cfg.tau →
@@ -328,7 +347,8 @@ theorem paper_prop3_kernel_checks :
         (∀ cfg : TwistReducedConfig 8, cfg ∈ Residual8 →
           certVolHi cfg < 2 * Real.pi * Real.log (cfg.tau : ℝ)))) := by
   refine ⟨fun Λ hderiv hpi4 => ⟨orthoscheme_sum_le_catalan Λ hderiv hpi4,
-      fun vol t d₁ d₂ det hgeo => lem_nerve_bound vol t d₁ d₂ det Λ hderiv hpi4 hgeo⟩,
+      fun _ ht vol σ hσ diag vStar det hgeo =>
+        lem_nerve_bound ht vol σ hσ diag vStar det Λ hderiv hpi4 hgeo⟩,
     fun t d₁ d₂ hd₁ hd₂ _ => hemisphere_edge_count t d₁ d₂ hd₁ hd₂,
     abev_lemma32_equiv,
     nerveThreshold_shift,
@@ -538,12 +558,19 @@ theorem paper_prop3_kernel_checks :
           · exact mapE8_76.toMultigraph.connectedOn_mono (by decide) hT3
           · exact mapE8_76.toMultigraph.connectedOn_mono (by decide) hT1
           · exact mapE8_76.toMultigraph.connectedOn_mono (by decide) hT1
+        σ := permE8_76
+        planar := by unfold PlanarNonsep; decide +kernel
+        trees_eq := spanningTrees_eq_mapTrees_of_iso mapE8_76.toMultigraph permE8_76
+          ![0, 3, 4, 6, 8, 1]
+          (by intro u v h; fin_cases u <;> fin_cases v <;> simp_all)
+          (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
         lab := labE8_ppppbbpp
         S₁ := ∅
         sizes := sizesE8_76_U
         matchesPart := ⟨by simp, by intro e _; fin_cases e <;> decide⟩
-        d₁ := 7
-        d₂ := 8
+        diag := fun e => decide (labE8_ppppbbpp e = .bundle)
+        compatDiag := fun _ _ => rfl
+        nerveEdge := .inr 0
       }
       have hcross8 : cfg8.crossings = 34 := by
         unfold TwistReducedConfig.crossings; dsimp only [cfg8, sizesE8_76_U]; decide
@@ -552,16 +579,19 @@ theorem paper_prop3_kernel_checks :
       have ⟨hv3lo, _⟩ := v3_bounds
       have ⟨hllo8, _⟩ := log_8393_bounds
       have hplo : (3.14159265358979323846 : ℝ) < Real.pi := Real.pi_gt_d20
-      have hnerve8 : NervePolyhedronHyp ((3406806413898797 : ℝ) / 100000000000000) 8 7 8 Λ := {
-        hd₁ := by omega
-        hd₂ := by omega
-        hbound := by omega
+      have hcard31 : (hemisphereEdges cfg8.σ cfg8.diag cfg8.nerveEdge).card = 31 := by
+        have h := hemisphereEdges_card (by omega) cfg8.σ cfg8.planar cfg8.diag cfg8.nerveEdge
+        have hd : nerveDeg cfg8.σ cfg8.diag (nerveEdgeEndpoints cfg8.σ cfg8.diag cfg8.nerveEdge).1 +
+            nerveDeg cfg8.σ cfg8.diag (nerveEdgeEndpoints cfg8.σ cfg8.diag cfg8.nerveEdge).2 = 15 := by
+          dsimp only [cfg8]; decide +kernel
+        omega
+      have hnerve8 : NervePolyhedronHyp ((3406806413898797 : ℝ) / 100000000000000)
+          cfg8.σ cfg8.diag cfg8.nerveEdge Λ := {
         exists_polyhedron := ⟨31 * catalanG, fun _ => Real.pi / 4, by linarith,
-          fun _ => ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩,
+          fun _ _ => ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩,
           by
             have hsub : Real.pi / 2 - Real.pi / 4 = Real.pi / 4 := by ring
-            simp only [hsub, ← two_mul, hpi4, Finset.sum_const, Finset.card_univ,
-              Fintype.card_fin, nsmul_eq_mul]
+            simp only [hsub, ← two_mul, hpi4, Finset.sum_const, nsmul_eq_mul, hcard31]
             norm_num⟩
       }
       have hbcb8 : ((3406806413898797 : ℝ) / 100000000000000) < bcbUpper v3 v8 cfg8.sizes := by
@@ -588,7 +618,11 @@ theorem paper_prop3_kernel_checks :
         fun _ => (3406806413898797 : ℝ) / 100000000000000,
         (), rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_, ?_⟩
       · intro _ _ _
-        exact ⟨cfg8, rfl, hcross8, htau8.symm, htau8.symm ▸ ⟨4196, rfl⟩⟩
+        have hodd8 : Odd cfg8.tau := htau8.symm ▸ ⟨4196, rfl⟩
+        have hknot8 : linkComponentCount cfg8.toTaitDatum = 1 :=
+          (odd_tau_iff_linkComponentCount_eq_one (by omega) cfg8.toTaitDatum cfg8.planar).mp
+            (cfg8.toTaitDatum_tau.symm ▸ hodd8)
+        exact ⟨cfg8, rfl, hcross8, htau8.symm, hknot8⟩
       · intro _ cfg hrep
         subst hrep
         exact ⟨hnerve8, hbcb8⟩
@@ -612,9 +646,10 @@ representation relation `Represents : Knot → TwistReducedConfig 7 → Prop`, e
 3. Published volume bounds on represented pairs (`hbds`: FKP 2019 + Lackenby 2004 + Atkinson 2009 /
    ABEV 2023 + Adams 2017 Thm. 3.1);
 4. Elimination sweep coverage on represented configurations (`hsweep`);
-5. SnapPy verified volume enclosure soundness on represented residual pairs (`hsnappy_enclose`)
+5. External SnapPy volume enclosure soundness on represented residual pairs (`hsnappy_enclose`)
    separated from the numerical upper-end comparison on `certVolHi` (`hsnappy_bound`).
-Simultaneous global satisfiability of all five premises is proved in `paper_prop3_kernel_checks`. -/
+Satisfiability of these configuration-level premises on a pointed model (no finiteness or
+specific-configuration claim) is proved in `paper_prop3_kernel_checks`. -/
 theorem paper_thm1_tj7_conditional {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ)
     (vol : Knot → ℝ)
@@ -631,7 +666,7 @@ theorem paper_thm1_tj7_conditional {Knot : Type}
         det K = cfg.tau ∧ Odd cfg.tau)
     (hbds : ∀ (K : Knot) (cfg : TwistReducedConfig 7),
       Represents K cfg →
-      NervePolyhedronHyp (vol K) 7 cfg.d₁ cfg.d₂ Λ ∧
+      NervePolyhedronHyp (vol K) cfg.σ cfg.diag cfg.nerveEdge Λ ∧
       vol K < bcbUpper v3 v8 cfg.sizes)
     (hsweep : ∀ cfg : TwistReducedConfig 7,
       (∃ K : Knot, Represents K cfg) →
@@ -668,65 +703,199 @@ theorem paper_thm1_tj7_conditional {Knot : Type}
     rw [hdet]
     exact lt_of_le_of_lt h1 h2
 
-/-- **Draft 2 Theorem 2 (`thm:tj8`, `lean_plus_cert`)**:
-On any abstract carrier `Knot` with invariant maps `(twistNumber, crossingNumber, det, vol)` and
-representation relation `Represents : Knot → TwistReducedConfig 8 → Prop`, every `K : Knot` with
-`twistNumber K = 8` and `17 ≤ crossingNumber K` satisfies `vol K < 2π log (det K)`, given the
-five separated premises (Lobachevsky `Λ`, atlas representation, published volume bounds on
-represented pairs, elimination sweep on represented configurations, and separated SnapPy volume
-enclosure soundness + numerical upper-end comparison). Simultaneous global satisfiability of all
-five premises is proved on an explicit `E8.76` model in `paper_prop3_kernel_checks`. -/
+/-- **Theorem 2 (`thm:tj8`, pure-kernel first-stage composition + narrowed terminal certificate)**:
+Every alternating hyperbolic knot `K` with `8` twist regions and at least `17` crossings satisfies
+`vol K < 2π log (det K)`. Inside the Lean 4 kernel, `prop_t8_first_stage` transports any realized
+8-edge Tait datum to one of the 62 canonical class maps (`Sweep.rep8Tables`) via `h_relabel`,
+`h_dual`, and `h_mirror`, derives `Odd X'.tau` from `linkComponentCount X' = 1` via
+`odd_tau_iff_linkComponentCount_eq_one`, and discharges the nerve-bound branch (via
+`lem_nerve_bound`, `h_dehn`, `h_decomp`, `h_ortho`) and Adams's bigon-chain branch (via `h_adams`).
+The external terminal-expansion hypothesis `h_terminal` is invoked strictly on the `7,092` survivor
+critical cells recorded in `Sweep.survivorParts8` and `Sweep.survivorCellGroups8`, followed by
+separated SnapPy volume enclosure (`hsnappy_enclose`) and upper-end comparison (`hsnappy_bound`)
+on `Residual8`. -/
 theorem paper_thm2_tj8_conditional {Knot : Type}
-    (twistNumber crossingNumber det : Knot → ℕ)
-    (vol : Knot → ℝ)
-    (Represents : Knot → TwistReducedConfig 8 → Prop)
-    (Λ : ℝ → ℝ)
-    (Residual8 : Set (TwistReducedConfig 8))
-    (certVolHi : TwistReducedConfig 8 → ℝ)
+    (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
+    (Realizes : Knot → TaitDatum 8 → Prop) (mirrorKnot : Knot → Knot)
+    (augVol polyVol : Knot → TaitDatum 8 → (Fin 8 → Bool) → ℝ) (Λ : ℝ → ℝ)
+    (Residual8 : Set (TaitDatum 8)) (certVolHi : TaitDatum 8 → ℝ)
+    (h_terminal : ∀ K X, Realizes K X → ∀ i < 62,
+      MatchesRepTable8 i X.σ ∧ 17 ≤ X.crossings ∧ Odd X.tau →
+      ∀ a₀ : Fin 8 → ℕ,
+        let S₁ : Finset (Fin 8) := Finset.univ.filter (fun e => X.size e = 1)
+        IsCriticalCell 17 S₁ a₀ ∧ (∀ e, a₀ e ≤ X.size e) ∧
+          (∀ e, a₀ e = X.size e ∨ (5 ≤ a₀ e ∧ a₀ e < X.size e)) →
+        ∀ p ∈ Sweep.survivorParts8,
+          p.1 = i ∧
+          p.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) ∧
+          p.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) →
+          ∀ cell ∈ Sweep.survivorCellGroups8.getD p.2.2.2 [],
+            (cell ++ List.replicate S₁.card 1).Perm (List.ofFn a₀) →
+            (∃ diag : Fin 8 → Bool, CompatibleDiag X diag ∧
+              ∃ vStar : NerveEdgeId 8,
+                let uv := nerveEdgeEndpoints X.σ diag vStar
+                let D := nerveDeg X.σ diag uv.1 + nerveDeg X.σ diag uv.2
+                (hemisphereEdges X.σ diag vStar).card = 6 * 8 - 2 - D ∧
+                nerveThreshold 8 D < X.tau) ∨
+            bcbUpper v3 v8 X.size < 2 * Real.pi * Real.log (X.tau : ℝ) ∨
+            X ∈ Residual8)
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
       HasDerivAt Λ (-Real.log (2 * Real.sin u)) u)
     (hpi4 : 2 * Λ (Real.pi / 4) = catalanG)
-    (hatlas : ∀ K : Knot, twistNumber K = 8 → 17 ≤ crossingNumber K →
-      ∃ cfg : TwistReducedConfig 8,
-        Represents K cfg ∧ cfg.crossings = crossingNumber K ∧
-        det K = cfg.tau ∧ Odd cfg.tau)
-    (hbds : ∀ (K : Knot) (cfg : TwistReducedConfig 8),
-      Represents K cfg →
-      NervePolyhedronHyp (vol K) 8 cfg.d₁ cfg.d₂ Λ ∧
-      vol K < bcbUpper v3 v8 cfg.sizes)
-    (hsweep : ∀ cfg : TwistReducedConfig 8,
-      (∃ K : Knot, Represents K cfg) →
-      17 ≤ cfg.crossings → Odd cfg.tau →
-      ∀ a₀ : Fin 8 → ℕ,
-        IsCriticalCell 17 cfg.S₁ a₀ →
-        (∀ e, a₀ e ≤ cfg.sizes e) →
-        (∀ e, a₀ e = cfg.sizes e ∨ (5 ≤ a₀ e ∧ a₀ e < cfg.sizes e)) →
-        CriticalCellDecidedByBounds cfg a₀ ∨
-        RowDecidedInExpansion cfg ∨
-        cfg ∈ Residual8)
-    (hsnappy_enclose : ∀ (K : Knot) (cfg : TwistReducedConfig 8),
-      Represents K cfg → cfg ∈ Residual8 → vol K ≤ certVolHi cfg)
-    (hsnappy_bound : ∀ cfg : TwistReducedConfig 8,
-      cfg ∈ Residual8 → certVolHi cfg < 2 * Real.pi * Real.log (cfg.tau : ℝ)) :
-    ∀ K : Knot, twistNumber K = 8 → 17 ≤ crossingNumber K →
+    (h_diagram : ∀ K, twistNumber K = 8 → ∃ X, Realizes K X)
+    (h_planar : ∀ K X, Realizes K X → PlanarNonsep X.σ)
+    (h_size_pos : ∀ K X, Realizes K X → ∀ e, 1 ≤ X.size e)
+    (h_one_bundle : ∀ K X, Realizes K X → ∀ e, X.size e = 1 → X.lab e = .bundle)
+    (h_twist_reduced : ∀ K X, Realizes K X →
+      twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true)
+    (h_crossings : ∀ K X, Realizes K X → crossingNumber K = X.crossings)
+    (h_det : ∀ K X, Realizes K X → det K = X.tau)
+    (h_knot : ∀ K X, Realizes K X → linkComponentCount X = 1)
+    (h_relabel : ∀ K X f, CommutesAlpha f → Realizes K X → Realizes K (X.relabel f))
+    (h_dual : ∀ K X, Realizes K X → Realizes K X.dual)
+    (h_mirror : ∀ K X, Realizes K X → Realizes (mirrorKnot K) X.mirror)
+    (h_mirror_vol : ∀ K, vol (mirrorKnot K) = vol K)
+    (h_mirror_det : ∀ K, det (mirrorKnot K) = det K)
+    (h_mirror_cross : ∀ K, crossingNumber (mirrorKnot K) = crossingNumber K)
+    (h_dehn : ∀ K X diag, Realizes K X → CompatibleDiag X diag → vol K < augVol K X diag)
+    (h_decomp : ∀ K X diag, Realizes K X → CompatibleDiag X diag →
+      augVol K X diag = 2 * polyVol K X diag)
+    (h_ortho : ∀ K X diag, Realizes K X → CompatibleDiag X diag →
+      ∀ vStar : NerveEdgeId 8,
+        ∃ θ : PolyEdge 8 → ℝ,
+          (∀ p ∈ hemisphereEdges X.σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧
+          polyVol K X diag ≤
+            ∑ p ∈ hemisphereEdges X.σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p)))
+    (h_adams : ∀ K X, Realizes K X → vol K < bcbUpper v3 v8 X.size)
+    (h_tutte : TutteCountEight)
+    (hsnappy_enclose : ∀ K X, Realizes K X → X ∈ Residual8 → vol K ≤ certVolHi X)
+    (hsnappy_bound : ∀ X, X ∈ Residual8 → certVolHi X < 2 * Real.pi * Real.log (X.tau : ℝ)) :
+    ∀ K, twistNumber K = 8 → 17 ≤ crossingNumber K →
       vol K < 2 * Real.pi * Real.log (det K : ℝ) := by
   intro K ht hc
-  obtain ⟨cfg, hrep, hcross, hdet, hodd⟩ := hatlas K ht hc
-  let Krec : AlternatingHyperbolicKnot :=
-    ⟨twistNumber K, crossingNumber K, vol K, det K, hdet.symm ▸ hodd⟩
-  have hbds' : PublishedVolumeBoundsHyp 8 Λ Krec cfg :=
-    let h := hbds K cfg hrep
-    ⟨h.1, h.2⟩
-  have hcfg_c : 17 ≤ cfg.crossings := hcross.symm ▸ hc
-  obtain ⟨a₀, hcrit₀, hle₀, hmod₀⟩ :=
-    critical_cell_lowering 17 cfg.S₁ cfg.sizes cfg.matchesPart hcfg_c
-  rcases hsweep cfg ⟨K, hrep⟩ hcfg_c hodd a₀ hcrit₀ hle₀ hmod₀ with hcell | hrow | hres
-  · exact vol_det_of_criticalCellDecided Λ hderiv hpi4 Krec cfg hdet hbds'
-      a₀ hcrit₀ hle₀ hmod₀ hcell
-  · exact vol_det_of_rowDecided Λ hderiv hpi4 Krec cfg hdet hbds' hrow
-  · have h1 := hsnappy_enclose K cfg hrep hres
-    have h2 := hsnappy_bound cfg hres
-    rw [hdet]
-    exact lt_of_le_of_lt h1 h2
+  obtain ⟨X, hX⟩ := h_diagram K ht
+  obtain ⟨⟨i, hi, op, hop, f, hf, σ', hσ', hconj⟩, hstage2⟩ :=
+    prop_t8_first_stage h_tutte X.σ (h_planar K X hX)
+  have hX₁ : Realizes K (X.relabel f) := h_relabel K X f hf hX
+  have hσ₁ : (X.relabel f).σ = classOp op σ' := hconj
+  have htrans : ∃ K₂ X₂, Realizes K₂ X₂ ∧ X₂.σ = σ' ∧ vol K₂ = vol K ∧
+      det K₂ = det K ∧ crossingNumber K₂ = crossingNumber K := by
+    interval_cases op
+    · exact ⟨K, X.relabel f, hX₁, hσ₁, rfl, rfl, rfl⟩
+    · refine ⟨K, (X.relabel f).dual, h_dual K (X.relabel f) hX₁, ?_, rfl, rfl, rfl⟩
+      show dualPerm (X.relabel f).σ = σ'
+      rw [hσ₁]
+      exact dualPerm_dualPerm σ'
+    · refine ⟨mirrorKnot K, (X.relabel f).mirror, h_mirror K (X.relabel f) hX₁, ?_,
+        h_mirror_vol K, h_mirror_det K, h_mirror_cross K⟩
+      show mirrorPerm (X.relabel f).σ = σ'
+      rw [hσ₁]
+      exact mirrorPerm_mirrorPerm σ'
+    · refine ⟨mirrorKnot K, (X.relabel f).mirror.dual,
+        h_dual _ _ (h_mirror K (X.relabel f) hX₁), ?_,
+        h_mirror_vol K, h_mirror_det K, h_mirror_cross K⟩
+      show dualPerm (mirrorPerm (X.relabel f).σ) = σ'
+      rw [hσ₁]
+      show dualPerm (mirrorPerm (mirrorPerm (dualPerm σ'))) = σ'
+      rw [mirrorPerm_mirrorPerm, dualPerm_dualPerm]
+  obtain ⟨K₂, X₂, hX₂, hσ₂eq, hvol, hdet, hcn⟩ := htrans
+  rw [← hvol, ← hdet]
+  have hσ₂ : MatchesRepTable8 i X₂.σ := by
+    rw [hσ₂eq]
+    exact hσ'
+  have hc₂ : 17 ≤ X₂.crossings := by
+    rw [← h_crossings K₂ X₂ hX₂, hcn]
+    exact hc
+  have hdet₂ : det K₂ = X₂.tau := h_det K₂ X₂ hX₂
+  have hplanar₂ : PlanarNonsep X₂.σ := h_planar K₂ X₂ hX₂
+  have hodd₂ : Odd X₂.tau :=
+    (odd_tau_iff_linkComponentCount_eq_one (by omega) X₂ hplanar₂).2 (h_knot K₂ X₂ hX₂)
+  have h_nerve_elim :
+      (∃ diag : Fin 8 → Bool, CompatibleDiag X₂ diag ∧
+        ∃ vStar : NerveEdgeId 8,
+          let uv := nerveEdgeEndpoints X₂.σ diag vStar
+          let D := nerveDeg X₂.σ diag uv.1 + nerveDeg X₂.σ diag uv.2
+          (hemisphereEdges X₂.σ diag vStar).card = 6 * 8 - 2 - D ∧
+          nerveThreshold 8 D < X₂.tau) →
+      vol K₂ < 2 * Real.pi * Real.log (det K₂ : ℝ) := by
+    rintro ⟨diag, hdiag, vStar, _, hnt⟩
+    have hgeo : NervePolyhedronHyp (vol K₂) X₂.σ diag vStar Λ := by
+      obtain ⟨θ, hθ, hP⟩ := h_ortho K₂ X₂ diag hX₂ hdiag vStar
+      refine ⟨polyVol K₂ X₂ diag, θ, ?_, hθ, hP⟩
+      rw [← h_decomp K₂ X₂ diag hX₂ hdiag]
+      exact h_dehn K₂ X₂ diag hX₂ hdiag
+    have hnerve := lem_nerve_bound (by omega) (vol K₂) X₂.σ hplanar₂ diag vStar (det K₂) Λ
+      hderiv hpi4 hgeo
+    exact hnerve.2.2 (by rw [hdet₂]; exact hnt)
+  rcases hstage2 i hi X₂ hσ₂ (h_size_pos K₂ X₂ hX₂) (h_one_bundle K₂ X₂ hX₂)
+      (h_twist_reduced K₂ X₂ hX₂) hc₂ with hN | hB | hS
+  · exact h_nerve_elim hN
+  · rw [hdet₂]
+    exact (h_adams K₂ X₂ hX₂).trans hB
+  · obtain ⟨a₀, hcrit, hle, hmod, p, hp_mem, hp1, hp2, hp3, cell, hcell_mem, hperm⟩ := hS
+    rcases h_terminal K₂ X₂ hX₂ i hi ⟨hσ₂, hc₂, hodd₂⟩ a₀ ⟨hcrit, hle, hmod⟩ p hp_mem
+        ⟨hp1, hp2, hp3⟩ cell hcell_mem hperm with hN' | hB' | hres
+    · exact h_nerve_elim hN'
+    · rw [hdet₂]
+      exact (h_adams K₂ X₂ hX₂).trans hB'
+    · rw [hdet₂]
+      exact lt_of_le_of_lt (hsnappy_enclose K₂ X₂ hX₂ hres) (hsnappy_bound X₂ hres)
+
+/-- Theorem 2 (`thm:tj8`) with unconditional 8-edge rooted-map census: discharges
+`TutteCountEight` inside the Lean 4 kernel via `tutteCountEight`. -/
+theorem paper_thm2_tj8_unconditional_census {Knot : Type}
+    (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
+    (Realizes : Knot → TaitDatum 8 → Prop) (mirrorKnot : Knot → Knot)
+    (augVol polyVol : Knot → TaitDatum 8 → (Fin 8 → Bool) → ℝ) (Λ : ℝ → ℝ)
+    (Residual8 : Set (TaitDatum 8)) (certVolHi : TaitDatum 8 → ℝ)
+    (h_terminal : ∀ K X, Realizes K X → ∀ i < 62,
+      MatchesRepTable8 i X.σ ∧ 17 ≤ X.crossings ∧ Odd X.tau →
+      ∀ a₀ : Fin 8 → ℕ,
+        let S₁ : Finset (Fin 8) := Finset.univ.filter (fun e => X.size e = 1)
+        IsCriticalCell 17 S₁ a₀ ∧ (∀ e, a₀ e ≤ X.size e) ∧
+          (∀ e, a₀ e = X.size e ∨ (5 ≤ a₀ e ∧ a₀ e < X.size e)) →
+        ∀ p ∈ Sweep.survivorParts8,
+          p.1 = i ∧
+          p.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) ∧
+          p.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) →
+          ∀ cell ∈ Sweep.survivorCellGroups8.getD p.2.2.2 [],
+            (cell ++ List.replicate S₁.card 1).Perm (List.ofFn a₀) →
+            (∃ diag : Fin 8 → Bool, CompatibleDiag X diag ∧
+              ∃ vStar : NerveEdgeId 8,
+                let uv := nerveEdgeEndpoints X.σ diag vStar
+                let D := nerveDeg X.σ diag uv.1 + nerveDeg X.σ diag uv.2
+                (hemisphereEdges X.σ diag vStar).card = 6 * 8 - 2 - D ∧ nerveThreshold 8 D < X.tau) ∨
+            bcbUpper v3 v8 X.size < 2 * Real.pi * Real.log (X.tau : ℝ) ∨ X ∈ Residual8)
+    (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u)
+    (hpi4 : 2 * Λ (Real.pi / 4) = catalanG)
+    (h_diagram : ∀ K, twistNumber K = 8 → ∃ X, Realizes K X)
+    (h_planar : ∀ K X, Realizes K X → PlanarNonsep X.σ)
+    (h_size_pos : ∀ K X, Realizes K X → ∀ e, 1 ≤ X.size e)
+    (h_one_bundle : ∀ K X, Realizes K X → ∀ e, X.size e = 1 → X.lab e = .bundle)
+    (h_twist_reduced : ∀ K X, Realizes K X →
+      twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true)
+    (h_crossings : ∀ K X, Realizes K X → crossingNumber K = X.crossings)
+    (h_det : ∀ K X, Realizes K X → det K = X.tau)
+    (h_knot : ∀ K X, Realizes K X → linkComponentCount X = 1)
+    (h_relabel : ∀ K X f, CommutesAlpha f → Realizes K X → Realizes K (X.relabel f))
+    (h_dual : ∀ K X, Realizes K X → Realizes K X.dual)
+    (h_mirror : ∀ K X, Realizes K X → Realizes (mirrorKnot K) X.mirror)
+    (h_mirror_vol : ∀ K, vol (mirrorKnot K) = vol K)
+    (h_mirror_det : ∀ K, det (mirrorKnot K) = det K)
+    (h_mirror_cross : ∀ K, crossingNumber (mirrorKnot K) = crossingNumber K)
+    (h_dehn : ∀ K X diag, Realizes K X → CompatibleDiag X diag → vol K < augVol K X diag)
+    (h_decomp : ∀ K X diag, Realizes K X → CompatibleDiag X diag → augVol K X diag = 2 * polyVol K X diag)
+    (h_ortho : ∀ K X diag, Realizes K X → CompatibleDiag X diag → ∀ vStar : NerveEdgeId 8,
+      ∃ θ : PolyEdge 8 → ℝ,
+        (∀ p ∈ hemisphereEdges X.σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧
+        polyVol K X diag ≤ ∑ p ∈ hemisphereEdges X.σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p)))
+    (h_adams : ∀ K X, Realizes K X → vol K < bcbUpper v3 v8 X.size)
+    (hsnappy_enclose : ∀ K X, Realizes K X → X ∈ Residual8 → vol K ≤ certVolHi X)
+    (hsnappy_bound : ∀ X, X ∈ Residual8 → certVolHi X < 2 * Real.pi * Real.log (X.tau : ℝ)) :
+    ∀ K, twistNumber K = 8 → 17 ≤ crossingNumber K → vol K < 2 * Real.pi * Real.log (det K : ℝ) :=
+  paper_thm2_tj8_conditional twistNumber crossingNumber det vol Realizes mirrorKnot augVol polyVol
+    Λ Residual8 certVolHi h_terminal hderiv hpi4 h_diagram h_planar h_size_pos h_one_bundle
+    h_twist_reduced h_crossings h_det h_knot h_relabel h_dual h_mirror h_mirror_vol h_mirror_det
+    h_mirror_cross h_dehn h_decomp h_ortho h_adams tutteCountEight hsnappy_enclose hsnappy_bound
 
 end KnotVolume

@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 module
 
 public import KnotVolume.DefsAndMaps
+public import KnotVolume.NervePolyhedron
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.PSeries
@@ -611,13 +612,23 @@ theorem intIV_inv_nat_contains (M d : ℕ) (hM : 0 < M) (hd : 0 < d) :
 
 /-! ### 4. Certified Transcendental Constants (`G`, `v₈`, `v₃`, `π`, `exp(G/π)`) -/
 
+/-- **Catalan's constant** `G = ∑_{k=0}^∞ (-1)^k / (2k + 1)^2`. -/
+noncomputable def catalanG : ℝ :=
+  ∑' k : ℕ, (-1 : ℝ) ^ k * (1 / (((2 : ℕ) : ℝ) * (k : ℝ) + 1) ^ 2)
 
 theorem catalanG_eq_div :
     catalanG = ∑' k : ℕ, (-1 : ℝ) ^ k / (2 * (k : ℝ) + 1) ^ 2 := by
   unfold catalanG
-  congr 1; funext k; ring
+  congr 1; funext k; push_cast; ring
 
+/-- Volume of the regular ideal octahedron `v₈ = 4G`. -/
+noncomputable def v8 : ℝ := 4 * catalanG
 
+/-- **Volume of the regular ideal tetrahedron**
+`v₃ = Cl₂(π/3) = (√3 / 2) ∑_{k=0}^∞ (-1)^k (1/(3k+1)^2 + 1/(3k+2)^2)`. -/
+noncomputable def v3 : ℝ :=
+  (Real.sqrt 3 / ((2 : ℕ) : ℝ)) *
+    ∑' k : ℕ, (-1 : ℝ) ^ k * (1 / (3 * (k : ℝ) + 1) ^ 2 + 1 / (3 * (k : ℝ) + ((2 : ℕ) : ℝ)) ^ 2)
 
 theorem summable_inv_linear_sq (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     Summable (fun k : ℕ => 1 / (a * (k : ℝ) + b) ^ 2) := by
@@ -686,6 +697,7 @@ theorem catalanG_bounds :
       (91596559421 : ℝ) * (64 * 10000000000000) := by
     exact_mod_cast catalan_iv_hi_check
   unfold catalanG
+  simp only [Nat.cast_ofNat]
   have hden : (2 : ℝ) ^ 6 * 10000000000000 = 64 * 10000000000000 := by norm_num
   rw [hden] at hb
   constructor
@@ -766,6 +778,7 @@ theorem v3_bounds :
     exact lt_of_le_of_lt hb.2 hq
   have ⟨hrlo, hrhi⟩ := sqrt3_bounds
   unfold v3
+  simp only [Nat.cast_ofNat]
   constructor <;> nlinarith
 
 /-! ### 5. Transparent `QPair` Taylor Evaluator for `exp(x)` and `exp(G / π)` -/
@@ -972,7 +985,26 @@ theorem abev_lemma32_equiv (t d₁ d₂ : ℕ) :
   unfold v8
   ring
 
+/-- **Atomic external geometric hypothesis** for Lemma 3 (`lem:nerve-bound`), combining only the
+published hyperbolic-geometry inputs not in Mathlib:
+1. Thurston hyperbolic Dehn filling + Agol–D. Thurston / FKP (2019, Thm. 4.3 & §3.1.2; Lackenby
+   2004 appendix) decomposition of the fully augmented link complement into two copies of the
+   right-angled ideal polyhedron `P(σ, diag)`: `vol < 2 * volP`;
+2. Milnor–Atkinson orthoscheme decomposition of `P(σ, diag)` coned from ideal vertex `vStar` at `∞`:
+   `volP ≤ ∑ p ∈ hemisphereEdges σ diag vStar, (Λ (θ p) + Λ (π / 2 - θ p))`.
+Zero edge-count arithmetic appears anywhere in this hypothesis; `(hemisphereEdges σ diag vStar).card
+= 6t - 2 - (deg u + deg v)` is proved in pure-kernel Lean 4 (`hemisphereEdges_card`). -/
+structure NervePolyhedronHyp {t : ℕ} (vol : ℝ) (σ : Equiv.Perm (Dart t))
+    (diag : Fin t → Bool) (vStar : NerveEdgeId t) (Λ : ℝ → ℝ) : Prop where
+  exists_polyhedron :
+    ∃ (volP : ℝ) (θ : PolyEdge t → ℝ),
+      vol < 2 * volP ∧
+      (∀ p ∈ hemisphereEdges σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧
+      volP ≤ ∑ p ∈ hemisphereEdges σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p))
 
+/-- Determinant threshold `B_t(D) = ⌊exp((6t - 2 - D) G / π)⌋`. -/
+noncomputable def nerveThreshold (t D : ℕ) : ℕ :=
+  Nat.floor (Real.exp (((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi))
 
 /-- Exact shift identity `B_{t+1}(D + 6) = B_t(D)` (in particular `B_8(D + 6) = B_7(D)`). -/
 theorem nerveThreshold_shift (t D : ℕ) :
@@ -981,47 +1013,58 @@ theorem nerveThreshold_shift (t D : ℕ) :
   have h : 6 * (t + 1) - 2 - (D + 6) = 6 * t - 2 - D := by omega
   rw [h]
 
-/-- **Main Lemma 1 (`lem:nerve-bound`)**: From the atomic published geometric hypothesis
-`NervePolyhedronHyp` and Lobachevsky's function derivative `Λ'(u) = -log(2 sin u)` with
-`2 Λ(π/4) = G`, proves BOTH:
-1. `vol < 2 * (6t - 2 - D_max) * G`, and
-2. `det > B_t(D_max) → vol < 2π log det`. -/
-theorem lem_nerve_bound (vol : ℝ) (t d₁ d₂ det : ℕ) (Λ : ℝ → ℝ)
+/-- **Main Lemma 3 (`lem:nerve-bound`)**: For any nonseparable planar map `σ` on `t ≥ 2` edges,
+diagonal choice `diag`, and nerve edge `vStar` with endpoint degree sum `D = deg u + deg v`, from
+the atomic hyperbolic-geometry hypothesis `NervePolyhedronHyp` and Lobachevsky's derivative
+`Λ'(u) = -log(2 sin u)` with `2 Λ(π/4) = G`, proves in pure-kernel Lean 4:
+1. `(hemisphereEdges σ diag vStar).card = 6t - 2 - D`,
+2. `vol < 2 * (6t - 2 - D) * G`, and
+3. `det > B_t(D) → vol < 2π log det`. -/
+theorem lem_nerve_bound {t : ℕ} (ht : 2 ≤ t) (vol : ℝ) (σ : Equiv.Perm (Dart t))
+    (hσ : PlanarNonsep σ) (diag : Fin t → Bool) (vStar : NerveEdgeId t) (det : ℕ) (Λ : ℝ → ℝ)
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
       HasDerivAt Λ (-Real.log (2 * Real.sin u)) u)
     (hpi4 : 2 * Λ (Real.pi / 4) = catalanG)
-    (hgeo : NervePolyhedronHyp vol t d₁ d₂ Λ) :
-    vol < 2 * ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG ∧
-    (nerveThreshold t (d₁ + d₂) < det → vol < 2 * Real.pi * Real.log (det : ℝ)) := by
+    (hgeo : NervePolyhedronHyp vol σ diag vStar Λ) :
+    let uv := nerveEdgeEndpoints σ diag vStar
+    let D := nerveDeg σ diag uv.1 + nerveDeg σ diag uv.2
+    (hemisphereEdges σ diag vStar).card = 6 * t - 2 - D ∧
+    vol < 2 * ((6 * t - 2 - D : ℕ) : ℝ) * catalanG ∧
+    (nerveThreshold t D < det → vol < 2 * Real.pi * Real.log (det : ℝ)) := by
+  dsimp only
+  set uv := nerveEdgeEndpoints σ diag vStar
+  set D := nerveDeg σ diag uv.1 + nerveDeg σ diag uv.2
+  have hcard : (hemisphereEdges σ diag vStar).card = 6 * t - 2 - D :=
+    hemisphereEdges_card ht σ hσ diag vStar
   rcases hgeo.exists_polyhedron with ⟨volP, θ, hdehn, hangles, hortho⟩
-  have hvolP : volP ≤ ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG := by
+  have hvolP : volP ≤ ((6 * t - 2 - D : ℕ) : ℝ) * catalanG := by
     calc
-      volP ≤ ∑ i, (Λ (θ i) + Λ (Real.pi / 2 - θ i)) := hortho
-      _ ≤ ∑ _i : Fin (6 * t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2)), catalanG :=
-            Finset.sum_le_sum fun i _ =>
-              orthoscheme_sum_le_catalan Λ hderiv hpi4 _ (hangles i)
-      _ = ((6 * t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2) : ℕ) : ℝ) * catalanG := by
+      volP ≤ ∑ p ∈ hemisphereEdges σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p)) := hortho
+      _ ≤ ∑ _p ∈ hemisphereEdges σ diag vStar, catalanG :=
+            Finset.sum_le_sum fun p hp =>
+              orthoscheme_sum_le_catalan Λ hderiv hpi4 _ (hangles p hp)
+      _ = ((hemisphereEdges σ diag vStar).card : ℝ) * catalanG := by
             simp
-      _ = ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG := by
-            rw [hemisphere_edge_count t d₁ d₂ hgeo.hd₁ hgeo.hd₂]
-  have hvol : vol < 2 * ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG := by
+      _ = ((6 * t - 2 - D : ℕ) : ℝ) * catalanG := by
+            rw [hcard]
+  have hvol : vol < 2 * ((6 * t - 2 - D : ℕ) : ℝ) * catalanG := by
     linarith
-  refine ⟨hvol, fun hdet => ?_⟩
-  have hfloor : Real.exp (((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG / Real.pi) < (det : ℝ) := by
-    have hlt := Nat.lt_floor_add_one (Real.exp (((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG / Real.pi))
-    have hle : (nerveThreshold t (d₁ + d₂) + 1 : ℕ) ≤ det := hdet
-    have hcast : ((nerveThreshold t (d₁ + d₂) : ℝ) + 1) ≤ (det : ℝ) := by exact_mod_cast hle
+  refine ⟨hcard, hvol, fun hdet => ?_⟩
+  have hfloor : Real.exp (((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi) < (det : ℝ) := by
+    have hlt := Nat.lt_floor_add_one (Real.exp (((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi))
+    have hle : (nerveThreshold t D + 1 : ℕ) ≤ det := hdet
+    have hcast : ((nerveThreshold t D : ℝ) + 1) ≤ (det : ℝ) := by exact_mod_cast hle
     exact lt_of_lt_of_le hlt hcast
   have hdet_pos : (0 : ℝ) < (det : ℝ) :=
     lt_trans (Real.exp_pos _) hfloor
-  have hlog : ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG / Real.pi < Real.log (det : ℝ) :=
+  have hlog : ((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi < Real.log (det : ℝ) :=
     (Real.lt_log_iff_exp_lt hdet_pos).mpr hfloor
-  have h2pi_log : 2 * ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG <
+  have h2pi_log : 2 * ((6 * t - 2 - D : ℕ) : ℝ) * catalanG <
       2 * Real.pi * Real.log (det : ℝ) := by
     have hmul := mul_lt_mul_of_pos_left hlog (show (0 : ℝ) < 2 * Real.pi by positivity)
     have hpi_ne : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
-    have hsimp : 2 * Real.pi * (((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG / Real.pi) =
-        2 * ((6 * t - 2 - (d₁ + d₂) : ℕ) : ℝ) * catalanG := by
+    have hsimp : 2 * Real.pi * (((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi) =
+        2 * ((6 * t - 2 - D : ℕ) : ℝ) * catalanG := by
       field_simp [hpi_ne]
     rwa [hsimp] at hmul
   exact lt_trans hvol h2pi_log

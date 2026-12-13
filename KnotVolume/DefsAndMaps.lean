@@ -4,17 +4,39 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import KnotVolume.Defs
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Rearrangement
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.List.Basic
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.List.Sort
+public import Mathlib.Data.List.Sublists
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Logic.Relation
 
 import Mathlib.Tactic
@@ -41,14 +63,28 @@ volume–determinant reduction on alternating hyperbolic knots with `t` twist re
 
 namespace KnotVolume
 
-deriving instance DecidableEq, Repr for EdgeLabel
-
 open Finset
 
 /-! ### 1. Twist-Region Edge Labels and Weighted Spanning-Tree Polynomial -/
 
+/-- Whether a twist region in the black checkerboard graph `G` is a parallel bundle (`b`)
+or a subdivided series path (`p`). -/
+inductive EdgeLabel where
+  | bundle
+  | path
+  deriving DecidableEq, Repr
 
+/-- Boolean predicate recording whether edge `e` lies in the active set `A(T)` of spanning tree `T`:
+bundles are active inside `T`, paths are active outside `T`. -/
+def isActiveBool {E : Type*} [DecidableEq E] (s : E → EdgeLabel) (T : Finset E) (e : E) : Bool :=
+  match s e with
+  | .bundle => decide (e ∈ T)
+  | .path => decide (e ∉ T)
 
+/-- Active edge set `A(T)` of a spanning tree `T` under labelling `s`. -/
+def activeSet {E : Type*} [Fintype E] [DecidableEq E]
+    (s : E → EdgeLabel) (T : Finset E) : Finset E :=
+  Finset.univ.filter (fun e => isActiveBool s T e = true)
 
 theorem mem_activeSet_iff {E : Type*} [Fintype E] [DecidableEq E]
     (s : E → EdgeLabel) (T : Finset E) (e : E) :
@@ -56,9 +92,25 @@ theorem mem_activeSet_iff {E : Type*} [Fintype E] [DecidableEq E]
   simp only [activeSet, isActiveBool]
   cases h : s e <;> simp [h]
 
+/-- Single-tree contribution `∏_{e ∈ A(T)} a_e` over `ℕ`. -/
+def treeTermNat {E : Type*} [Fintype E] [DecidableEq E]
+    (s : E → EdgeLabel) (a : E → ℕ) (T : Finset E) : ℕ :=
+  ∏ e ∈ activeSet s T, a e
 
+/-- Weighted spanning-tree polynomial `τ(a) = ∑_{T ∈ trees} ∏_{e ∈ A(T)} a_e` over `ℕ`. -/
+def weightedTauNat {E : Type*} [Fintype E] [DecidableEq E]
+    (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) : ℕ :=
+  ∑ T ∈ trees, treeTermNat s a T
 
+/-- Single-tree contribution `∏_{e ∈ A(T)} a_e` over `ℝ`. -/
+def treeTermReal {E : Type*} [Fintype E] [DecidableEq E]
+    (s : E → EdgeLabel) (a : E → ℝ) (T : Finset E) : ℝ :=
+  ∏ e ∈ activeSet s T, a e
 
+/-- Weighted spanning-tree polynomial `τ(a)` over `ℝ`. -/
+def weightedTauReal {E : Type*} [Fintype E] [DecidableEq E]
+    (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℝ) : ℝ :=
+  ∑ T ∈ trees, treeTermReal s a T
 
 theorem treeTermNat_cast {E : Type*} [Fintype E] [DecidableEq E]
     (s : E → EdgeLabel) (a : E → ℕ) (T : Finset E) :
@@ -101,8 +153,19 @@ theorem treeTermNat_eq_prod_free {E : Type*} [Fintype E] [DecidableEq E]
 
 /-! ### 2. Finite Multigraphs, Connectivity, and Spanning Trees -/
 
+/-- A finite multigraph on `n` vertices and `m` indexed edges (allowing parallel edges). -/
+structure FinMultigraph (n m : ℕ) where
+  endpoints : Fin m → Fin n × Fin n
 
+/-- A multigraph is loopless if no edge joins a vertex to itself. -/
+def FinMultigraph.IsLoopless {n m : ℕ} (H : FinMultigraph n m) : Prop :=
+  ∀ e : Fin m, (H.endpoints e).1 ≠ (H.endpoints e).2
 
+/-- Undirected adjacency along edges in a subset `T ⊆ Fin m`. -/
+def FinMultigraph.adjOn {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
+    (u v : Fin n) : Prop :=
+  ∃ e ∈ T, ((H.endpoints e).1 = u ∧ (H.endpoints e).2 = v) ∨
+           ((H.endpoints e).1 = v ∧ (H.endpoints e).2 = u)
 
 theorem FinMultigraph.adjOn_symm {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
     {u v : Fin n} (h : H.adjOn T u v) : H.adjOn T v u := by
@@ -115,6 +178,9 @@ theorem FinMultigraph.adjOn_mono {n m : ℕ} (H : FinMultigraph n m) {T₁ T₂ 
   rcases h with ⟨e, he, huv⟩
   exact ⟨e, hsub he, huv⟩
 
+/-- Connectivity on edge subset `T`: every pair of vertices is linked by a walk in `T`. -/
+def FinMultigraph.ConnectedOn {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Prop :=
+  ∀ u v : Fin n, Relation.ReflTransGen (H.adjOn T) u v
 
 /-- Reachability is monotone with respect to enlarging the edge subset. -/
 theorem FinMultigraph.reach_mono {n m : ℕ} (H : FinMultigraph n m)
@@ -138,10 +204,22 @@ theorem FinMultigraph.reach_symm {n m : ℕ} (H : FinMultigraph n m) (T : Finset
   | refl => exact .refl
   | tail _ hstep ih => exact Relation.ReflTransGen.head (H.adjOn_symm T hstep) ih
 
+/-- A multigraph has no bridges if deleting any single edge leaves it connected. -/
+def FinMultigraph.HasNoBridges {n m : ℕ} (H : FinMultigraph n m) : Prop :=
+  ∀ e : Fin m, H.ConnectedOn (Finset.univ.erase e)
 
+/-- A spanning tree of an `n`-vertex multigraph `H` is a connected spanning edge subset
+of cardinality `n - 1` (written `T.card + 1 = n` to avoid `Nat` subtraction). -/
+def FinMultigraph.IsSpanningTree {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Prop :=
+  T.card + 1 = n ∧ H.ConnectedOn T
 
 /-! #### Pure-kernel decidable BFS connectivity -/
 
+/-- Decidable adjacency on `T`. -/
+def FinMultigraph.adjOnBool {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
+    (u v : Fin n) : Bool :=
+  decide (∃ e ∈ T, ((H.endpoints e).1 = u ∧ (H.endpoints e).2 = v) ∨
+                   ((H.endpoints e).1 = v ∧ (H.endpoints e).2 = u))
 
 theorem FinMultigraph.adjOnBool_eq_true_iff {n m : ℕ} (H : FinMultigraph n m)
     (T : Finset (Fin m)) (u v : Fin n) :
@@ -149,6 +227,13 @@ theorem FinMultigraph.adjOnBool_eq_true_iff {n m : ℕ} (H : FinMultigraph n m)
   unfold adjOnBool adjOn
   simp only [decide_eq_true_eq]
 
+/-- `k`-step BFS frontier starting from vertex `v₀` along edges in `T`. -/
+def FinMultigraph.reachSet {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
+    (v₀ : Fin n) : ℕ → Finset (Fin n)
+  | 0 => {v₀}
+  | k + 1 =>
+      let prev := H.reachSet T v₀ k
+      prev ∪ Finset.univ.filter (fun v => ∃ u ∈ prev, H.adjOnBool T u v = true)
 
 theorem FinMultigraph.reachSet_mono_step {n m : ℕ} (H : FinMultigraph n m)
     (T : Finset (Fin m)) (v₀ : Fin n) (k : ℕ) :
@@ -215,6 +300,11 @@ theorem FinMultigraph.reachSet_complete {n m : ℕ} (H : FinMultigraph n m)
     simp only [reachSet, mem_union, mem_filter, mem_univ, true_and]
     exact Or.inr ⟨_, ih, (H.adjOnBool_eq_true_iff T _ _).mpr hstep⟩
 
+/-- Decidable check for whether `T` connects all vertices of `H`. -/
+def FinMultigraph.isConnectedBool {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Bool :=
+  match n with
+  | 0 => true
+  | _ + 1 => decide (H.reachSet T ⟨0, Nat.zero_lt_succ _⟩ (n) = Finset.univ)
 
 theorem FinMultigraph.isConnectedBool_eq_true_iff {n m : ℕ} (H : FinMultigraph n m)
     (T : Finset (Fin m)) :
@@ -248,6 +338,12 @@ instance FinMultigraph.decidableIsSpanningTree {n m : ℕ} (H : FinMultigraph n 
   unfold IsSpanningTree
   infer_instance
 
+/-- The finite set of all spanning trees of `H`, constructed directly as all `(n - 1)`-edge
+connected subsets of `Fin m`. -/
+def FinMultigraph.spanningTrees {n m : ℕ} (H : FinMultigraph n m) : Finset (Finset (Fin m)) :=
+  match n with
+  | 0 => ∅
+  | k + 1 => (Finset.powersetCard k (Finset.univ : Finset (Fin m))).filter (fun T => H.isConnectedBool T = true)
 
 theorem FinMultigraph.mem_spanningTrees_iff {n m : ℕ} (H : FinMultigraph n m)
     (T : Finset (Fin m)) :
@@ -562,31 +658,185 @@ theorem FinMultigraph.exists_tree_active {n m : ℕ} (hn : 0 < n) (H : FinMultig
 
 /-! ### 3. Combinatorial Rotation Systems, Planar Faces, and Sphere Reflections -/
 
+/-- A dart is an oriented half-edge `(e, false)` (tail `e+`) or `(e, true)` (head `e-`). -/
+abbrev Dart (m : ℕ) := Fin m × Bool
 
+/-- Opposite half-edge involution `α(e, side) = (e, !side)`. -/
+def oppositeDart {m : ℕ} (d : Dart m) : Dart m := (d.1, !d.2)
 
+/-- A combinatorial rotation system encoding an embedding of a multigraph on an orientable surface. -/
+structure RotationSystem (n m : ℕ) where
+  edges : Fin m → Fin n × Fin n
+  rot : Fin n → List (Dart m)
 
+/-- Underlying multigraph of a rotation system. -/
+def RotationSystem.toMultigraph {n m : ℕ} (R : RotationSystem n m) : FinMultigraph n m :=
+  ⟨R.edges⟩
 
+/-- Cyclic successor of `d` in a single vertex rotation list `cyc`. -/
+def cyclicNext? {α : Type*} [DecidableEq α] (cyc : List α) (d : α) : Option α :=
+  match cyc with
+  | [] => none
+  | hd :: _ =>
+    let rec go : List α → Option α
+      | [] => none
+      | [x] => if x = d then some hd else none
+      | x :: y :: rest => if x = d then some y else go (y :: rest)
+    go cyc
 
+/-- Vertex-rotation permutation `σ` across all vertices. -/
+def RotationSystem.sigmaDart {n m : ℕ} (R : RotationSystem n m) (d : Dart m) : Dart m :=
+  let v := if d.2 then (R.edges d.1).2 else (R.edges d.1).1
+  (cyclicNext? (R.rot v) d).getD d
 
+/-- Facial step `φ(d) = σ(α(d))`. -/
+def RotationSystem.faceNext {n m : ℕ} (R : RotationSystem n m) (d : Dart m) : Dart m :=
+  R.sigmaDart (oppositeDart d)
 
+/-- Trace a single face orbit starting from `d` with fuel `fuel`. -/
+def RotationSystem.traceOrbit {n m : ℕ} (R : RotationSystem n m) (start : Dart m) :
+    ℕ → Dart m → List (Dart m) → List (Dart m)
+  | 0, _, acc => acc.reverse
+  | fuel + 1, cur, acc =>
+      let acc' := cur :: acc
+      let nxt := R.faceNext cur
+      if nxt = start then acc'.reverse
+      else R.traceOrbit start fuel nxt acc'
 
+/-- All darts of an `m`-edge map in canonical order. -/
+def allDarts (m : ℕ) : List (Dart m) :=
+  (List.finRange m).flatMap (fun e => [(e, false), (e, true)])
 
+/-- Trace all disjoint facial boundary walks of a rotation system. -/
+def RotationSystem.traceFaces {n m : ℕ} (R : RotationSystem n m) : List (List (Dart m)) :=
+  let rec go : List (Dart m) → List (Dart m) → List (List (Dart m)) → List (List (Dart m))
+    | [], _, faces => faces.reverse
+    | d :: ds, seen, faces =>
+        if d ∈ seen then go ds seen faces
+        else
+          let orb := R.traceOrbit d (2 * m + 1) d []
+          go ds (orb ++ seen) (orb :: faces)
+  go (allDarts m) [] []
 
+/-- Structural insertion of a natural number into a sorted list (transparent in `module` mode). -/
+def insertSortedNat (x : ℕ) : List ℕ → List ℕ
+  | [] => [x]
+  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertSortedNat x ys
 
+/-- Structural insertion sort on `List ℕ` (kernel-reducible under `decide`). -/
+def sortNatList : List ℕ → List ℕ
+  | [] => []
+  | x :: xs => insertSortedNat x (sortNatList xs)
 
+/-- Sorted list of vertex degrees of a rotation system. -/
+def RotationSystem.vertexDegrees {n m : ℕ} (R : RotationSystem n m) : List ℕ :=
+  sortNatList ((List.finRange n).map (fun v => (R.rot v).length))
 
+/-- Sorted list of face boundary lengths of a rotation system. -/
+def RotationSystem.faceSizes {n m : ℕ} (R : RotationSystem n m) : List ℕ :=
+  sortNatList (R.traceFaces.map List.length)
 
+/-- Check if list `xs` is a cyclic shift of list `ys`. -/
+def isCyclicShift {α : Type*} [DecidableEq α] (xs ys : List α) : Bool :=
+  if xs.length != ys.length then false
+  else
+    let k := ys.length
+    (List.range k).any (fun shift => xs == ys.drop shift ++ ys.take shift)
 
+/-- Verify whether a vertex map `vmap : Fin n → Fin n` with explicit induced edge bijection
+`emap : Fin m → Fin m` and orientation flip flags `eflip : Fin m → Bool` is a sphere reflection
+of the embedded plane map `R` (bijective on vertices and edges, endpoint-preserving, and reversing
+the cyclic dart order at every vertex). -/
+def RotationSystem.isSphereReflectionCert {n m : ℕ} (R : RotationSystem n m)
+    (vmap : Fin n → Fin n) (emap : Fin m → Fin m) (eflip : Fin m → Bool) : Bool :=
+  let vBij := (List.finRange n).all (fun v => (List.finRange n).any (fun u => vmap u == v))
+  let eBij := (List.finRange m).all (fun e => (List.finRange m).any (fun e' => emap e' == e))
+  let endsOk := (List.finRange m).all (fun e =>
+    let (u, v) := R.edges e
+    let (u', v') := R.edges (emap e)
+    if eflip e then (vmap u == v' && vmap v == u') else (vmap u == u' && vmap v == v'))
+  let rotRevOk := (List.finRange n).all (fun u =>
+    let mapped := (R.rot u).map (fun d => (emap d.1, xor d.2 (eflip d.1)))
+    isCyclicShift mapped (R.rot (vmap u)).reverse)
+  vBij && eBij && endsOk && rotRevOk
 
+/-- Exact vertex-bijection sphere reflection check (matching `is_sphere_reflection` in
+`recompute.py` for simple-edge maps): checks every vertex's cyclic dart list reverses under `vmap`. -/
+def RotationSystem.hasSimpleSphereReflection {n m : ℕ} (R : RotationSystem n m)
+    (vmap : Fin n → Fin n) : Bool :=
+  let findDart (nu nv : Fin n) : Option (Dart m) :=
+    ((List.finRange m).findSome? (fun e =>
+      let (u, v) := R.edges e
+      if u == nu && v == nv then some (e, false)
+      else if v == nu && u == nv then some (e, true)
+      else none))
+  let vBij := (List.finRange n).all (fun v => (List.finRange n).any (fun u => vmap u == v))
+  let dartImg? (d : Dart m) : Option (Dart m) :=
+    let (u, v) := R.edges d.1
+    if d.2 then findDart (vmap v) (vmap u) else findDart (vmap u) (vmap v)
+  let edgesOk := (List.finRange m).all (fun e =>
+    match dartImg? (e, false) with
+    | some _ => true
+    | none => false)
+  let edgeImgs := (List.finRange m).filterMap (fun e => (dartImg? (e, false)).map Prod.fst)
+  let eBij := edgeImgs.length == m && (List.finRange m).all (fun e => e ∈ edgeImgs)
+  let rotRevOk := (List.finRange n).all (fun u =>
+    match (R.rot u).mapM dartImg? with
+    | some mapped => isCyclicShift mapped (R.rot (vmap u)).reverse
+    | none => false)
+  vBij && edgesOk && eBij && rotRevOk
 
 /-! ### 4. Adams's Bigon-Chain Bound (BCB) and General-`t` Nerve Bound -/
 
+/-- Conservative upper-rounded per-twist-region weight `w_cons(k)` in Adams's Theorem 3.1.
+Decimal weights for `k = 3, 4` are rounded strictly UP (`7.855`, `9.2376`). -/
+noncomputable def bcbWeightCons (v3 v8 : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => v8
+  | 2 => 6 * v3
+  | 3 => (7855 : ℝ) / 1000
+  | 4 => (92376 : ℝ) / 10000
+  | _ + 5 => 10 * v3
 
+/-- Conservative lower-rounded subtraction constant `α_cons(max a)` in Adams's Theorem 3.1.
+Decimal constants are rounded strictly DOWN (`15.4971`, `10.087`, `10.2872`, `12.110`). -/
+noncomputable def bcbCutCons (v3 : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => (154971 : ℝ) / 10000
+  | 2 => 11 * v3
+  | 3 => (10087 : ℝ) / 1000
+  | 4 => (102872 : ℝ) / 10000
+  | _ + 5 => (12110 : ℝ) / 1000
 
+/-- Printed-digit per-twist-region weight in Adams's Theorem 3.1 (`7.8549`, `9.2375`). -/
+noncomputable def bcbWeightPrint (v3 v8 : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => v8
+  | 2 => 6 * v3
+  | 3 => (78549 : ℝ) / 10000
+  | 4 => (92375 : ℝ) / 10000
+  | _ + 5 => 10 * v3
 
+/-- Printed-digit subtraction constant in Adams's Theorem 3.1 (`15.4972`, `10.088`, `10.2873`, `12.111`). -/
+noncomputable def bcbCutPrint (v3 : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | 1 => (154972 : ℝ) / 10000
+  | 2 => 11 * v3
+  | 3 => (10088 : ℝ) / 1000
+  | 4 => (102873 : ℝ) / 10000
+  | _ + 5 => (12111 : ℝ) / 1000
 
+/-- Maximum twist-region crossing count `max_e a_e` over a finite edge type `E`. -/
+def maxTwist {E : Type*} [Fintype E] (a : E → ℕ) : ℕ :=
+  Finset.univ.sup a
 
+/-- Conservative Adams bigon-chain volume upper bound `∑_e w_cons(a_e) - α_cons(max_e a_e)`. -/
+noncomputable def bcbUpper {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → ℕ) : ℝ :=
+  (∑ e : E, bcbWeightCons v3 v8 (a e)) - bcbCutCons v3 (maxTwist a)
 
+/-- Printed-digit Adams bigon-chain volume upper bound. -/
+noncomputable def bcbPrinted {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → ℕ) : ℝ :=
+  (∑ e : E, bcbWeightPrint v3 v8 (a e)) - bcbCutPrint v3 (maxTwist a)
 
 theorem bcbWeightPrint_le_cons (v3 v8 : ℝ) (k : ℕ) :
     bcbWeightPrint v3 v8 k ≤ bcbWeightCons v3 v8 k := by
@@ -619,5 +869,8 @@ theorem bcbPrinted_le_bcbUpper {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → 
     bcbCutCons_le_print v3 (maxTwist a)
   linarith
 
+/-- General-`t` nerve upper bound expression `2 (6t - 2 - D) G`. -/
+noncomputable def nerveBound (G : ℝ) (t D : ℕ) : ℝ :=
+  2 * ((6 * t - 2 - D : ℤ) : ℝ) * G
 
 end KnotVolume

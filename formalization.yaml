@@ -2,9 +2,23 @@
 version: "v0.4"
 
 project:
-  name: "The Volume-Determinant Inequality for Alternating Hyperbolic Knots with Seven and Eight Twist Regions"
+  name: "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)"
   description: >-
-    Lean 4.35 + Mathlib formalization supporting the volume-determinant inequality vol(K) < 2*pi*log(det(K)) for alternating hyperbolic knots with 7 or 8 twist regions and c(K) >= 17 crossings. Proves unconditionally in pure-kernel Lean 4 (0 sorry, 0 native_decide, standard axioms only): weighted spanning-tree determinant lower bounds (Bounds A and B, rearrangement placement minimization, integer root forms; Lemma 4); multi-affinity, strict linear monotonicity, Adams bigon-chain saturation at twist sizes >= 5, critical-cell lowering at c_min = 17, and finite upward-expansion termination (Lemma 5); orthoscheme calculus maximization, hemisphere edge-count algebra, certified enclosures for G, v_8, v_3, exp(G/pi), and exp(v_3/pi), all 25 nerve thresholds B_t(D) for t in {5,6,7,8}, Tutte divisibility and R(2..8), worked 7- and 8-bond checks, witness maps E7.21 and E8.76 (with involution sigma), recorded E8.143 ratio arithmetic, sweep tallies, Burton algebraic-root thresholds (16,178; 81,399), and five-premise singleton-model satisfiability (Proposition 8); plus conditional assembly of Theorems 1 and 2 on an abstract knot carrier from separated external premises (5/6 main results Lean-backed; 69 compared theorems). Unrefereed. https://mathdiscoveries.org/results/knot-volume-determinant
+    This Lean 4 + Mathlib formalization establishes the pure-kernel analytic, combinatorial,
+    and sweep-elimination foundations for the Champanerkar-Kofman-Purcell volume-determinant
+    inequality vol(K) < 2*pi*log(det(K)) on alternating hyperbolic knots with 7 or 8 twist
+    regions and at least 17 crossings. It proves unconditionally the spanning-tree
+    determinant lower bounds, multi-affinity, Adams bigon-chain saturation, critical-cell
+    lowering at c_min = 17, nerve-polyhedron hemisphere-edge counting, twist-reduced
+    admissibility, knot-parity equivalence, orthoscheme maximization, certified enclosures
+    for G, v_8, and v_3, all 25 exact nerve thresholds (t = 5..8), Tutte's rooted
+    nonseparable planar map counts R(7) = 408 and R(8) = 1,938, worked witnesses (E7.21,
+    E8.76, E8.143), Burton thresholds, the complete t = 7 408-map census and 18-class sweep
+    (72,373 checks, 300 SnapPy comparisons), and the t = 8 62-class 1,938-map census and
+    first-stage sweep (734,603 checks; coverage into a 7,092-cell survivor table).
+    Theorems 1-2 assume atomic literature hypotheses and external SnapPy volume enclosures,
+    and Theorem 2 assumes terminal expansion of the 7,092 survivor cells.
+    https://mathdiscoveries.org/results/knot-volume-determinant
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -12,11 +26,11 @@ project:
     - "Tyler B. Hughes"
 
 classification:
-  arxiv: ["math.GT", "math.CO"]
-  msc2020: ["57K10", "57K32", "05C30"]
+  arxiv: ["math.GT"]
+  msc2020: ["57K10", "57K32"]
 
 sources:
-  - title: "The Volume-Determinant Inequality for Alternating Hyperbolic Knots with Seven and Eight Twist Regions"
+  - title: "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/knot-volume-determinant"
@@ -24,18 +38,7 @@ sources:
     location: "https://mathdiscoveries.org/results/knot-volume-determinant"
     relationship: formalizes
     author_endorsement: participated
-    note: >-
-      Companion version 2 preprint. Lean 4.35 + Mathlib proves 3/6 main results unconditionally
-      in the pure kernel (Lemmas 4-5 and Proposition 8) and assembles Theorems 1-2 (2/6 main
-      results) conditionally from separated external published geometric, elimination-sweep,
-      and SnapPy verified volume enclosure hypotheses (5/6 Lean-backed main results; 5/8 abstract
-      claims; 69 compared theorems in this repository; 161/161 audited public theorems and lemmas in the companion
-      verification archive). Lemma 3's hyperbolic-polyhedron reduction remains written-only (with its
-      orthoscheme calculus, edge-count algebra, and threshold implication formalized in Lean 4),
-      and Propositions 6-7 report the archived external enumeration, elimination, and SnapPy
-      certification computations. Links, c <= 16, and T_J >= 9 are not claimed. Generated and
-      checked by AI systems built and directed by Tyler B. Hughes. No human mathematician
-      has yet refereed the proof.
+    note: "Companion archive and preprint. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Geometrically and diagrammatically maximal knots"
     authors:
       - "Abhijit Champanerkar"
@@ -43,74 +46,70 @@ sources:
       - "Jessica S. Purcell"
     id: "https://doi.org/10.1112/jlms/jdw062"
     type: paper
-    location: "J. Lond. Math. Soc. (2) 94 (2016), no. 3, 883-908"
+    location: "J. Lond. Math. Soc. 94 (2016), 883-908 (arXiv:1411.7915v4)"
     relationship: background
-    note: >-
-      Poses Conjecture 1.10 (vol(K) < 2*pi*log(det(K)) for all alternating hyperbolic links),
-      proves asymptotic sharpness of 2*pi (Corollary 1.11), and checks knots through c <= 16 experimentally.
+    note: "Formulates the volume-determinant conjecture vol(K) < 2*pi*log(det(K)) for alternating hyperbolic knots."
+  - title: "The Determinant and Volume of 2-Bridge Links and Alternating 3-Braids"
+    authors:
+      - "Stephan D. Burton"
+    id: "https://arxiv.org/abs/1704.02344"
+    type: paper
+    location: "New York J. Math. 24 (2018), 293-316 (arXiv:1704.02344v1)"
+    relationship: background
+    note: "Establishes asymptotic crossing thresholds for fixed twist number whose algebraic bounds at t = 7, 8 are verified here."
   - title: "Bipyramids and bounds on volumes of hyperbolic links"
     authors:
       - "Colin Adams"
     id: "https://doi.org/10.1016/j.topol.2017.03.002"
     type: paper
-    location: "Topology Appl. 222 (2017), 100-114"
+    location: "Topology Appl. 222 (2017), 100-114 (arXiv:1511.02372v1)"
     relationship: background
-    note: >-
-      Theorem 3.1 provides the bigon-chain upper bound (BCB) whose saturation for twist sizes >= 5
-      and conservative rounding (bcbPrinted <= bcbUpper) are formalized in KnotVolume.
+    note: "Theorem 3.1 provides the bigon-chain volume upper bound used in the elimination sweep."
+  - title: "A census of planar maps"
+    authors:
+      - "William T. Tutte"
+    id: "https://doi.org/10.4153/CJM-1963-029-x"
+    type: paper
+    location: "Canad. J. Math. 15 (1963), 249-271"
+    relationship: independently-proves
+    note: "Section 6 (pp. 255-257, eqs. (6.3)-(6.4)): rooted nonseparable planar map formula R(E) = 2(3E-3)!/(E!(2E-1)!) giving R(7) = 408 and R(8) = 1,938 (OEIS A000139). This formalization proves R(7) = 408 and R(8) = 1,938 directly in pure-kernel Lean 4 (`tutteCountSeven`, `tutteCountEight`) via deletion-contraction induction and heap-code uniqueness, without claiming priority over Tutte (1963)."
+  - title: "On volumes of hyperbolic right-angled polyhedra"
+    authors:
+      - "Stepan Alexandrov"
+      - "Nikolay Bogachev"
+      - "Andrei Egorov"
+      - "Andrei Vesnin"
+    id: "https://arxiv.org/abs/2111.08789"
+    type: paper
+    location: "https://arxiv.org/abs/2111.08789"
+    relationship: background
+    note: "Preprint (2023), arXiv:2111.08789v2. Orthoscheme volume formula (p. 9) and Lemma 3.2 (p. 11) giving vol(P) <= (V - 4 - m/2) v_8 / 2; cited in KnotVolume/BARRIERS.md as external literature context for the atomic NervePolyhedronHyp / h_ortho hypotheses in Lemma 3 (not formalized in Lean)."
   - title: "Volume estimates for equiangular hyperbolic Coxeter polyhedra"
     authors:
       - "Christopher K. Atkinson"
     id: "https://doi.org/10.2140/agt.2009.9.1225"
     type: paper
-    location: "Algebr. Geom. Topol. 9 (2009), no. 2, 1225-1254"
+    location: "https://doi.org/10.2140/agt.2009.9.1225"
     relationship: background
-    note: >-
-      Provides Milnor's orthoscheme decomposition and 2*Lambda(pi/4) = G = v_8/4 used in
-      orthoscheme_sum_le_catalan and Lemma 3.
-  - title: "On volumes of hyperbolic right-angled polyhedra"
-    authors:
-      - "S. Alexandrov"
-      - "N. Bogachev"
-      - "A. Egorov"
-      - "A. Vesnin"
-    id: "https://arxiv.org/abs/2111.08789"
-    type: paper
-    location: "arXiv:2111.08789v2 (2023)"
-    relationship: background
-    note: >-
-      Lemma 3.2 gives the right-angled ideal polyhedron bound whose algebraic equivalence to the
-      general-t nerve bound is formalized in abev_lemma32_equiv.
-  - title: "The determinant and volume of 2-bridge links and alternating 3-braids"
-    authors:
-      - "Stephan D. Burton"
-    id: "https://arxiv.org/abs/1704.02344"
-    type: paper
-    location: "New York J. Math. 24 (2018), 293-316"
-    relationship: background
-    note: >-
-      Theorem 5.1 establishes asymptotic crossing thresholds c >= 16,178 (t = 7) and c >= 81,399
-      (t = 8), verified in pure-kernel Lean 4 in burton_thresholds_t7_t8.
-  - title: "A census of planar maps"
-    authors:
-      - "W. T. Tutte"
-    id: "https://doi.org/10.4153/CJM-1963-029-x"
-    type: paper
-    location: "Canad. J. Math. 15 (1963), 249-271"
-    relationship: background
-    note: >-
-      Rooted nonseparable planar map formula R(E) = 2(3E-3)!/(E!(2E-1)!) (read via OEIS A000139
-      [to check]); exact divisibility and R(2..8) are proved in tutte_dvd_all and tutteRooted_values.
+    note: "Algebr. Geom. Topol. 9(2) (2009), 1225-1254 (arXiv:0804.2682v3). Relation v_8 = 8 Lambda(pi/4) = 4G (p. 3) and orthoscheme decomposition (p. 13); cited in KnotVolume/BARRIERS.md as external literature supplying the atomic orthoscheme volume bound hypothesis h_ortho in Lemma 3 (not formalized in Lean)."
   - title: "The volume of hyperbolic alternating link complements"
     authors:
       - "Marc Lackenby"
     id: "https://doi.org/10.1112/s0024611503014291"
     type: paper
-    location: "Proc. Lond. Math. Soc. (3) 88 (2004), no. 1, 204-224"
+    location: "https://doi.org/10.1112/s0024611503014291"
     relationship: background
-    note: >-
-      Twist-region invariants and the Agol-D. Thurston right-angled ideal polyhedron appendix
-      underlying TwistReducedAtlasHyp and NervePolyhedronHyp.
+    note: "Proc. Lond. Math. Soc. (3) 88(1) (2004), 204-224 (arXiv:math/0012185v2; appendix by Ian Agol and Dylan Thurston). Twist-reduced diagram reduction (p. 6) and appendix polyhedral decomposition of fully augmented links into two right-angled ideal polyhedra; cited in KnotVolume/BARRIERS.md as external literature supplying the atomic diagram and polyhedral decomposition hypotheses (not formalized in Lean)."
+  - title: "Dehn filling, volume, and the Jones polynomial"
+    authors:
+      - "David Futer"
+      - "Efstratia Kalfagianni"
+      - "Jessica S. Purcell"
+    id: "https://arxiv.org/abs/math/0612138"
+    type: paper
+    location: "https://arxiv.org/abs/math/0612138"
+    relationship: background
+    note: "J. Diff. Geom. 78(3) (2008), 429-464 (arXiv:math/0612138v4). Prime, twist-reduced alternating diagram conventions and twist-number invariance (p. 5); cited in KnotVolume/BARRIERS.md as external literature supplying the atomic diagram realization hypotheses (not formalized in Lean)."
   - title: "A survey of hyperbolic knot theory"
     authors:
       - "David Futer"
@@ -118,356 +117,130 @@ sources:
       - "Jessica S. Purcell"
     id: "https://doi.org/10.1007/978-3-030-16031-9_1"
     type: paper
-    location: "Springer Proc. Math. Stat. 284 (2019), 1-30"
+    location: "https://doi.org/10.1007/978-3-030-16031-9_1"
     relationship: background
-    note: >-
-      Fully augmented link structure and Thurston Dehn-filling monotonicity underlying Lemma 3.
-
+    note: "Springer Proceedings in Mathematics & Statistics 284 (2019), 1-30 (arXiv:1708.07201v1). Definitions 2.1, 2.3, 2.4, Section 3.1.2 (right-angled ideal polyhedron and triangulation nerve), and Theorem 4.3 (Dehn filling volume decrease); cited in KnotVolume/BARRIERS.md as external literature supplying the atomic hyperbolic geometry hypotheses (not formalized in Lean)."
   - title: "Graphs, determinants of knots and hyperbolic volume"
     authors:
       - "Alexander Stoimenow"
     id: "https://doi.org/10.2140/pjm.2007.232.423"
     type: paper
-    location: "Pacific J. Math. 232 (2007), no. 2, 423-451"
+    location: "https://doi.org/10.2140/pjm.2007.232.423"
     relationship: background
-    note: >-
-      Spanning-tree determinant identity det(K) = tau(G) (cited via Burton 2018 [to check])
-      underlying hatlas and weightedTauNat.
+    note: "Pacific J. Math. 232(2) (2007), 423-451. Lemmas 3.12-3.14 relating prime/reduced alternating diagrams to 2-connected loop-free checkerboard graphs and det(L) = tau(G); cited in KnotVolume/BARRIERS.md as external literature supplying the atomic Tait-graph realization hypotheses (not formalized in Lean)."
+  - title: "Closed incompressible surfaces in alternating knot and link complements"
+    authors:
+      - "William Menasco"
+    id: "https://doi.org/10.1016/0040-9383(84)90023-5"
+    type: paper
+    location: "Topology (1984), Zbl 0525.57003"
+    relationship: background
+    note: "Background reference on prime alternating link complements cited in KnotVolume/BARRIERS.md alongside Lackenby (2004), Futer-Kalfagianni-Purcell (2008), and Stoimenow (2007) as external literature context for the atomic alternating-diagram realization hypotheses (not formalized in Lean)."
+  - title: "Mahler measure and the Vol-Det Conjecture"
+    authors:
+      - "Abhijit Champanerkar"
+      - "Ilya Kofman"
+      - "Matilde Lalín"
+    id: "https://doi.org/10.1112/jlms.12200"
+    type: paper
+    location: "J. Lond. Math. Soc. (2) 99 (2019), no. 3, 872-900; https://arxiv.org/abs/1805.05490"
+    relationship: background
+    note: "Background reference on Mahler measure and the Vol-Det Conjecture cited in the companion paper."
+  - title: "A refined upper bound for the hyperbolic volume of alternating links and the colored Jones polynomial"
+    authors:
+      - "Oliver T. Dasbach"
+      - "Anastasiia Tsvietkova"
+    id: "https://arxiv.org/abs/1310.0788"
+    type: paper
+    location: "Math. Res. Lett. 22 (2015), no. 4, 1047-1060; arXiv:1310.0788v5"
+    relationship: background
+    note: "Full text read (arXiv v5 PDF). Background refined upper bound on the hyperbolic volume of alternating links cited in the companion paper."
+  - title: "The Vol-Det Conjecture for highly twisted alternating links"
+    authors:
+      - "Andrei Egorov"
+      - "Andrei Vesnin"
+    id: "https://doi.org/10.1134/S0001434626600274"
+    type: paper
+    location: "Math. Notes 119 (2026), 21-28; https://arxiv.org/abs/2411.11711"
+    relationship: background
+    note: "Full text of arXiv v2 PDF read. Background reference on the Vol-Det Conjecture for highly twisted alternating links cited in the companion paper."
+  - title: "On the component number of links from plane graphs"
+    authors:
+      - "Daniel S. Silver"
+      - "Susan G. Williams"
+    id: "https://doi.org/10.1142/S0218216515200023"
+    type: paper
+    location: "J. Knot Theory Ramifications 24 (2015), no. 1, 1520002; https://arxiv.org/abs/1408.6815"
+    relationship: background
+    note: "Background reference on the component number of links from plane graphs cited in the companion paper."
+  - title: "Vol-Det, Fox, Hoste and a conjecture of Hirasawa-Murasugi for all prime alternating knots with at most 19 crossings"
+    authors:
+      - "W. A. Stanggassinger"
+    id: "https://doi.org/10.5281/zenodo.23568623"
+    type: paper
+    location: "Zenodo Preprint v4 (2026); https://doi.org/10.5281/zenodo.23568623"
+    relationship: background
+    note: "Unrefereed Zenodo deposit (Section 2 and Remark 2 inspected; code and data tables not re-executed) reporting a computational verification of the Vol-Det inequality for all 51,280,967 prime alternating hyperbolic knots through 19 crossings, overlapping the c in {17, 18, 19} range of Theorems 1-2."
+
+related_formalizations: []
 
 status:
-  scope: >-
-    All 69 compared theorems in comparator.json (and all KnotVolume modules in this repository)
-    compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
-    and only standard axioms [propext, Classical.choice, Quot.sound]; all 161/161 public
-    theorems and lemmas of the companion manuscript snapshot are axiom-audited in the downloadable
-    verification archive at mathdiscoveries.org. sorry_count does not count the sorry bodies of
-    the statements in Challenge.lean, which Solution.lean proves. Theorems 1-2 are conditional
-    assembly theorems parameterized strictly by atomic published geometric hypotheses
-    (TwistReducedAtlasHyp, PublishedVolumeBoundsHyp), external cell-elimination sweep certificates
-    (EliminationSweepCert), and SnapPy verified volume enclosures (simultaneous singleton-model satisfiability of the five model-dependent premises proved on E7.21 and E8.76).
-    Links, c <= 16, and T_J >= 9 remain open or unclaimed.
+  scope: "8 of 9 cataloged paper claims formalized in pure-kernel Lean 4 + Mathlib — 5 unconditionally (Lemmas 4–5, Propositions 6–7 via prop_t7_reduction_unconditional / prop_t8_first_stage_unconditional, and Proposition 9), plus unconditional pure-kernel proofs of Tutte's counts R(7) = 408 (tutteCountSeven) and R(8) = 1,938 (tutteCountEight), and 3 conditional theorems (Lemma 3, Theorem 1 via thm_tj7_unconditional_census, and Theorem 2 via paper_thm2_tj8_unconditional_census); 14 compared theorems in Challenge.lean/Solution.lean/comparator.json (preserving all 8 legacy signatures verbatim alongside the 6 new unconditional / Tutte-free signatures), 1,265 explicitly listed declarations in KnotVolume/Verify.lean; Solution.lean and the audited KnotVolume library contain 0 sorry, 0 native_decide, and standard axioms only, while Challenge.lean holds the 14 intentional Palomar Comparator sorry placeholders. Specifically: tutteCountSeven and tutteCountEight prove rootedPNSCount 7 = 408 and rootedPNSCount 8 = 1938 unconditionally via deletion-contraction induction and heap-code uniqueness; prop_t7_reduction_unconditional and prop_t8_first_stage_unconditional verify the complete 408-map t = 7 census/sweep (72,373 checks, 300 residual upper-bound comparisons) and complete 1,938-map 62-class t = 8 census and first-stage sweep (eliminating 4,860,736 of 4,867,828 cells into the 717-part / 7,092-cell survivor table) with zero external hypotheses; Theorem 1 (thm_tj7_unconditional_census) assumes only atomic hyperbolic-geometry/diagram literature hypotheses and external SnapPy volume enclosures (h_snappy) for the 300 residual knot entries; Theorem 2 (paper_thm2_tj8_unconditional_census) assumes only atomic hyperbolic-geometry/diagram literature hypotheses, the narrowed external terminal-expansion hypothesis on the 7,092 survivor critical cells, and volume-enclosure/bound hypotheses over an arbitrary parameterized residual set Residual8 : Set (TaitDatum 8) and function certVolHi (without formalizing finiteness of Residual8 or identifying it with the companion paper's externally reported Proposition 8 count of 2,213,178 rows / 417,798 residual rows / 173,628 SnapPy knot entries). All remaining external literature and computational barriers (whose geometric certification artifacts are absent from this standalone package) are documented in KnotVolume/BARRIERS.md."
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems produced the reductions, Lean 4.35 formalization, and external enumeration/SnapPy runs; an independent blind read-only OpenAI Codex audit verified statement fidelity against the Google-authored Lean formalization across all 5 Lean-credited main results, the abstract inventory, and the 161-declaration axiom transcript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine + cloud compute for external SnapPy passes"
-      prompting_notes: "Statement-first pure-kernel formalization separating unconditional combinatorial/analytic lemmas and witness checks from separated external geometric and certificate hypotheses."
+        hardware: "cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: >-
-    Partial Lean coverage by design: (1) Lemma 3's hyperbolic-polyhedron reduction (Dehn-filling
-    monotonicity and Agol-D. Thurston ideal polyhedron decomposition) remains a written proof
-    citing published theorems (while orthoscheme maximization, hemisphere edge count, ABEV
-    Lemma 3.2 equivalence, threshold implication from NervePolyhedronHyp, and all 25 thresholds
-    B_t(D) are proved unconditionally in Lean 4); (2) Theorems 1 and 2 (paper_thm1_tj7_conditional
-    and paper_thm2_tj8_conditional) are proved in Lean 4 conditionally on separated external
-    hypotheses corresponding to published geometric reductions (TwistReducedAtlasHyp,
-    PublishedVolumeBoundsHyp), archived t = 7 and t = 8 cell-elimination sweeps
-    (EliminationSweepCert, reported in Propositions 6-7), and archived SageMath 10.10 / SnapPy
-    3.3.2 verified volume enclosures on the 300 (t = 7) and 173,628 (t = 8) residual knots;
-    (3) multi-component alternating links, c <= 16, and T_J >= 9 are outside the claimed scope.
+  divergences: "Of the 9 cataloged paper claims (Theorems 1-2, Lemmas 3-5, Propositions 6-9; Conjecture 10 is open), 8 are formalized in pure-kernel Lean 4 + Mathlib — 5 unconditionally (Lemmas 4-5, Propositions 6-7 via prop_t7_reduction_unconditional / prop_t8_first_stage_unconditional, and Proposition 9) alongside unconditional pure-kernel proofs of Tutte's counts R(7) = 408 (tutteCountSeven) and R(8) = 1,938 (tutteCountEight), and 3 conditionally on explicit atomic hypotheses (Lemma 3, Theorem 1 via thm_tj7_unconditional_census, and Theorem 2 via paper_thm2_tj8_unconditional_census) — while 1 (Proposition 8: the companion paper's externally reported t = 8 terminal placement expansion of 7,092 survivor cells across 2,213,178 rows / 417,798 residual rows / 173,628 SnapPy knot entries) remains entirely outside Lean. All 8 earlier compared theorem signatures (including the 4 legacy signatures retaining explicit TutteCountSeven / TutteCountEight hypotheses) are preserved verbatim alongside the 6 new unconditional / Tutte-free signatures (14 compared theorems total). Inside the Lean 4 kernel, Tutte's rooted nonseparable planar map counts R(7) = 408 and R(8) = 1,938, census exhaustiveness for both t = 7 and t = 8, nerve-polyhedron hemisphere-edge counting, twist-reduced admissibility, medial-strand knot-parity equivalence (Odd tau <-> linkComponentCount = 1), and the finite enumeration certificates and elimination checks themselves (408 rooted t = 7 maps, 18 class maps, 72,373 checks, and 300 residual numerical upper-bound comparisons; 1,938 rooted t = 8 maps, 62 class maps, 56,362 parts, 7,991 signatures, and 734,603 checks eliminating 4,860,736 of 4,867,828 cells down to 717 survivor parts / 7,092 cells) are discharged unconditionally; the full geometric conclusions of Theorems 1 and 2 remain conditional on atomic external literature hypotheses (Tait diagram realization, hyperbolic Dehn filling, polyhedral decomposition, orthoscheme bound over explicit hemisphereEdges, Adams BCB) and external computational obligations whose geometric certification artifacts are absent from this standalone package: namely the external SnapPy hyperbolic volume enclosures h_snappy on the 300 residual t = 7 entries (Theorem 1), and in Theorem 2 the narrowed terminal-expansion hypothesis on the 7,092 survivor cells together with enclosure/bound hypotheses on an arbitrary parameterized set Residual8 : Set (TaitDatum 8) and function certVolHi (the formal theorem establishes conditional assembly over an arbitrary Residual8 without formalizing finiteness of Residual8 or identifying it with the companion paper's externally reported 173,628 residual knot entries). The last item of Proposition 9 (paper_prop3_kernel_checks) proves only that the configuration-level hypothesis bundles over TwistReducedConfig 7/8 are satisfiable on pointed models; TwistReducedConfig is a weaker combinatorial record that does not enforce twistReduced = true, so this item does not establish hypothesis-satisfiability of the premises of thm_tj7 / thm_tj7_unconditional_census / paper_thm2_tj8_conditional / paper_thm2_tj8_unconditional_census, and its statement asserts neither a finite model nor a binding to the E7.21 / E8.76 maps (the hypothesis-satisfiability witnesses for all 11 binder-bearing compared theorems are in KnotVolume/Sanity.lean). See KnotVolume/BARRIERS.md for the full barrier ledger."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
-  notes: >-
-    All 5/5 Lean-credited main results (3 unconditional pure-kernel + 2 conditional assembly)
-    and the full abstract inventory passed an independent blind read-only cross-family OpenAI
-    Codex statement-fidelity audit against the Google-authored Lean formalization, plus axiom
-    verification across all 69 compared theorems in Palomar CI and all 161/161 public theorems and lemmas in
-    the companion verification archive's axiom receipt. No human mathematician has yet refereed
-    the proof.
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via KnotVolume/Verify.lean (1,265 explicitly listed declarations) and KnotVolume/Sanity.lean (35 named sanity theorems: 11 hypothesis-satisfiability witnesses for all 11 binder-bearing compared theorems — inhabiting TutteCountSeven and TutteCountEight directly via tutteCountSeven and tutteCountEight, while establishing abstract consistency of the remaining geometric/SnapPy premises using artificial abstract volume values such as -1 rather than geometric realizability by genuine hyperbolic knots — plus 12 affirmative and 12 negative definition tests covering all headline definitions; 14 compared theorems in Challenge.lean/Solution.lean/comparator.json; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 14 intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped all 14 formal Lean theorem statements against their informal mathematical statements; the pinned KnotVolume/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (note: external terminal placement records, SnapPy verifier artifacts, and route-level certification receipts referenced in KnotVolume/fidelity.json are absent from this standalone Lean package and are not independently established by this package; the 14 E8.76 interval literals check only numerical overlap of recorded rational bounds). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "KnotVolume"
-  statements:
-    - source: "bcbPrinted_le_bcbUpper"
-      lean: "KnotVolume.bcbPrinted_le_bcbUpper"
-      module: "Solution"
-      status: proved
-    - source: "prod_trees_active_free_eq"
-      lean: "KnotVolume.prod_trees_active_free_eq"
-      module: "Solution"
-      status: proved
-    - source: "rpow_prod_trees_eq"
-      lean: "KnotVolume.rpow_prod_trees_eq"
-      module: "Solution"
-      status: proved
-    - source: "boundA_le_tau"
-      lean: "KnotVolume.boundA_le_tau"
-      module: "Solution"
-      status: proved
-    - source: "boundB_le_tau"
-      lean: "KnotVolume.boundB_le_tau"
-      module: "Solution"
-      status: proved
-    - source: "placement_minimization"
-      lean: "KnotVolume.placement_minimization"
-      module: "Solution"
-      status: proved
-    - source: "boundA_min_placement_le_tau"
-      lean: "KnotVolume.boundA_min_placement_le_tau"
-      module: "Solution"
-      status: proved
-    - source: "boundA_nat_root_le_tau"
-      lean: "KnotVolume.boundA_nat_root_le_tau"
-      module: "Solution"
-      status: proved
-    - source: "boundB_nat_root_le_tau"
-      lean: "KnotVolume.boundB_nat_root_le_tau"
-      module: "Solution"
-      status: proved
-    - source: "lem_tau_bounds"
-      lean: "KnotVolume.lem_tau_bounds"
-      module: "Solution"
-      status: proved
-    - source: "weightedTauNat_update_eq"
-      lean: "KnotVolume.weightedTauNat_update_eq"
-      module: "Solution"
-      status: proved
-    - source: "coeffActiveNat_pos"
-      lean: "KnotVolume.coeffActiveNat_pos"
-      module: "Solution"
-      status: proved
-    - source: "weightedTauNat_update_succ_ge"
-      lean: "KnotVolume.weightedTauNat_update_succ_ge"
-      module: "Solution"
-      status: proved
-    - source: "weightedTauNat_mono"
-      lean: "KnotVolume.weightedTauNat_mono"
-      module: "Solution"
-      status: proved
-    - source: "weightedTauNat_add_diff_le"
-      lean: "KnotVolume.weightedTauNat_add_diff_le"
-      module: "Solution"
-      status: proved
-    - source: "weightedTauNat_pos"
-      lean: "KnotVolume.weightedTauNat_pos"
-      module: "Solution"
-      status: proved
-    - source: "bcbUpper_eq_of_ge_five_mod"
-      lean: "KnotVolume.bcbUpper_eq_of_ge_five_mod"
-      module: "Solution"
-      status: proved
-    - source: "bcbPrinted_eq_of_ge_five_mod"
-      lean: "KnotVolume.bcbPrinted_eq_of_ge_five_mod"
-      module: "Solution"
-      status: proved
-    - source: "bcbUpper_update_ge_five"
-      lean: "KnotVolume.bcbUpper_update_ge_five"
-      module: "Solution"
-      status: proved
-    - source: "critical_cell_lowering"
-      lean: "KnotVolume.critical_cell_lowering"
-      module: "Solution"
-      status: proved
-    - source: "vol_det_lift_from_lowered"
-      lean: "KnotVolume.vol_det_lift_from_lowered"
-      module: "Solution"
-      status: proved
-    - source: "upward_expansion_bound"
-      lean: "KnotVolume.upward_expansion_bound"
-      module: "Solution"
-      status: proved
-    - source: "upward_expansion_finite"
-      lean: "KnotVolume.upward_expansion_finite"
-      module: "Solution"
-      status: proved
-    - source: "lem_critical_lowering"
-      lean: "KnotVolume.lem_critical_lowering"
-      module: "Solution"
-      status: proved
-    - source: "catalanG_bounds"
-      lean: "KnotVolume.catalanG_bounds"
-      module: "Solution"
-      status: proved
-    - source: "v8_bounds"
-      lean: "KnotVolume.v8_bounds"
-      module: "Solution"
-      status: proved
-    - source: "v3_bounds"
-      lean: "KnotVolume.v3_bounds"
-      module: "Solution"
-      status: proved
-    - source: "catalanG_div_pi_bounds"
-      lean: "KnotVolume.catalanG_div_pi_bounds"
-      module: "Solution"
-      status: proved
-    - source: "exp_catalanG_div_pi_bounds"
-      lean: "KnotVolume.exp_catalanG_div_pi_bounds"
-      module: "Solution"
-      status: proved
-    - source: "orthoscheme_sum_le_catalan"
-      lean: "KnotVolume.orthoscheme_sum_le_catalan"
-      module: "Solution"
-      status: proved
-    - source: "hemisphere_edge_count"
-      lean: "KnotVolume.hemisphere_edge_count"
-      module: "Solution"
-      status: proved
-    - source: "abev_lemma32_equiv"
-      lean: "KnotVolume.abev_lemma32_equiv"
-      module: "Solution"
-      status: proved
-    - source: "nerveThreshold_shift"
-      lean: "KnotVolume.nerveThreshold_shift"
-      module: "Solution"
-      status: proved
-    - source: "lem_nerve_bound"
-      lean: "KnotVolume.lem_nerve_bound"
-      module: "Solution"
-      status: proved
-    - source: "nerveThresholds_t5"
-      lean: "KnotVolume.nerveThresholds_t5"
-      module: "Solution"
-      status: proved
-    - source: "nerveThresholds_t6"
-      lean: "KnotVolume.nerveThresholds_t6"
-      module: "Solution"
-      status: proved
-    - source: "nerveThresholds_t7_and_margin"
-      lean: "KnotVolume.nerveThresholds_t7_and_margin"
-      module: "Solution"
-      status: proved
-    - source: "nerveThresholds_t8_and_margin"
-      lean: "KnotVolume.nerveThresholds_t8_and_margin"
-      module: "Solution"
-      status: proved
-    - source: "tutte_dvd_all"
-      lean: "KnotVolume.tutte_dvd_all"
-      module: "Solution"
-      status: proved
-    - source: "tutteRooted_values"
-      lean: "KnotVolume.tutteRooted_values"
-      module: "Solution"
-      status: proved
-    - source: "tutte_e6_orbit_sum_and_fault1"
-      lean: "KnotVolume.tutte_e6_orbit_sum_and_fault1"
-      module: "Solution"
-      status: proved
-    - source: "bondGraph_spanningTrees_eq"
-      lean: "KnotVolume.bondGraph_spanningTrees_eq"
-      module: "Solution"
-      status: proved
-    - source: "bondGraph_spanningTrees_card"
-      lean: "KnotVolume.bondGraph_spanningTrees_card"
-      module: "Solution"
-      status: proved
-    - source: "bondGraph_weightedTau_all_paths"
-      lean: "KnotVolume.bondGraph_weightedTau_all_paths"
-      module: "Solution"
-      status: proved
-    - source: "worked_7bond_check"
-      lean: "KnotVolume.worked_7bond_check"
-      module: "Solution"
-      status: proved
-    - source: "worked_8bond_check"
-      lean: "KnotVolume.worked_8bond_check"
-      module: "Solution"
-      status: proved
-    - source: "witness_E7_21_complete"
-      lean: "KnotVolume.witness_E7_21_complete"
-      module: "Solution"
-      status: proved
-    - source: "witness_E8_76_complete"
-      lean: "KnotVolume.witness_E8_76_complete"
-      module: "Solution"
-      status: proved
-    - source: "witness_E8_143_ratio"
-      lean: "KnotVolume.witness_E8_143_ratio"
-      module: "Solution"
-      status: proved
-    - source: "sweep_tallies_exact"
-      lean: "KnotVolume.sweep_tallies_exact"
-      module: "Solution"
-      status: proved
-    - source: "exp_v3_div_pi_bounds"
-      lean: "KnotVolume.exp_v3_div_pi_bounds"
-      module: "Solution"
-      status: proved
-    - source: "burton_thresholds_t7_t8"
-      lean: "KnotVolume.burton_thresholds_t7_t8"
-      module: "Solution"
-      status: proved
-    - source: "vol_det_of_criticalCellDecided"
-      lean: "KnotVolume.vol_det_of_criticalCellDecided"
-      module: "Solution"
-      status: proved
-    - source: "vol_det_of_rowDecided"
-      lean: "KnotVolume.vol_det_of_rowDecided"
-      module: "Solution"
-      status: proved
-    - source: "vol_det_of_critical_reduction"
-      lean: "KnotVolume.vol_det_of_critical_reduction"
-      module: "Solution"
-      status: proved
-    - source: "prop_t7_reduction_conditional"
-      lean: "KnotVolume.prop_t7_reduction_conditional"
-      module: "Solution"
-      status: proved
-    - source: "thm_tj7_conditional"
-      lean: "KnotVolume.thm_tj7_conditional"
-      module: "Solution"
-      status: proved
-    - source: "prop_t8_reduction_conditional"
-      lean: "KnotVolume.prop_t8_reduction_conditional"
-      module: "Solution"
-      status: proved
-    - source: "thm_tj8_conditional"
-      lean: "KnotVolume.thm_tj8_conditional"
-      module: "Solution"
-      status: proved
-    - source: "paper_lem2_tau_bounds"
-      lean: "KnotVolume.paper_lem2_tau_bounds"
-      module: "Solution"
-      status: proved
-    - source: "paper_lem3_critical_lowering"
-      lean: "KnotVolume.paper_lem3_critical_lowering"
-      module: "Solution"
-      status: proved
-    - source: "paper_prop3_kernel_checks"
-      lean: "KnotVolume.paper_prop3_kernel_checks"
-      module: "Solution"
-      status: proved
-    - source: "paper_thm1_tj7_conditional"
-      lean: "KnotVolume.paper_thm1_tj7_conditional"
-      module: "Solution"
-      status: proved
-    - source: "paper_thm2_tj8_conditional"
-      lean: "KnotVolume.paper_thm2_tj8_conditional"
-      module: "Solution"
-      status: proved
-    - source: "mem_activeSet_iff"
-      lean: "KnotVolume.mem_activeSet_iff"
-      module: "Solution"
-      status: proved
-    - source: "weightedTauNat_cast"
-      lean: "KnotVolume.weightedTauNat_cast"
-      module: "Solution"
-      status: proved
-    - source: "bcbWeightCons_eq_of_ge_five"
-      lean: "KnotVolume.bcbWeightCons_eq_of_ge_five"
-      module: "Solution"
-      status: proved
-    - source: "bcbCutCons_eq_of_ge_five"
-      lean: "KnotVolume.bcbCutCons_eq_of_ge_five"
-      module: "Solution"
-      status: proved
-    - source: "catalanG_pos"
-      lean: "KnotVolume.catalanG_pos"
-      module: "Solution"
-      status: proved
-
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Abhijit Champanerkar, Colin Adams, Christopher K. Atkinson, and S. Alexandrov and cited authors in sources."
+  theorems:
+    - name: "lem_nerve_bound"
+      informal: "Lemma 3: Nerve polyhedron orthoscheme volume bound vol < 2(6t - 2 - (d1 + d2))G and threshold implication det > B_t(d1 + d2) => vol < 2*pi*log(det)."
+    - name: "paper_lem2_tau_bounds"
+      informal: "Lemma 4: Unconditional Bound A, Bound B, rearrangement placement minimization, and exact integer N-th / p_k-th root lower bounds for tau(a)."
+    - name: "paper_lem3_critical_lowering"
+      informal: "Lemma 5: Unconditional multi-affinity, strict monotonicity, Adams BCB saturation (>= 5), critical-cell lowering at c_min = 17, and finite upward expansion."
+    - name: "paper_prop3_kernel_checks"
+      informal: "Proposition 9: Unconditional kernel verification of orthoscheme maximization, certified constants, all 25 nerve thresholds (t = 5..8), Tutte counts, worked bonds, E7.21/E8.76/E8.143 witnesses, sweep tallies, Burton thresholds, and satisfiability of the configuration-level hypothesis bundles over TwistReducedConfig 7/8 on pointed models (TwistReducedConfig does not enforce twistReduced = true, so these bundles are not the premises of thm_tj7 / paper_thm2_tj8_conditional; the statement asserts an abstract carrier with a distinguished point carrying the E7.21 / E8.76 values, not a finite model and not a binding to the E7.21 / E8.76 maps)."
+    - name: "prop_t7_reduction"
+      informal: "Proposition 6 (legacy signature): Pure-kernel 7-twist-region 408-map census reduction to 18 class maps and complete elimination sweep down to 300 residual SnapPy knot entries, preserving the earlier explicit TutteCountSeven binder for backward compatibility alongside prop_t7_reduction_unconditional."
+    - name: "prop_t8_first_stage"
+      informal: "Proposition 7 (legacy signature): Pure-kernel 8-twist-region 1,938-map census reduction to 62 class maps and grouped first-stage elimination sweep (56,362 parts, 7,991 signatures, 734,603 checks) proving coverage into the recorded 717 survivor parts / 7,092 part-weighted survivor critical cells across 37 map classes (table not certified minimal; 4,860,736 + 7,092 = 4,867,828 is the recorded tally), preserving the earlier explicit TutteCountEight binder for backward compatibility alongside prop_t8_first_stage_unconditional."
+    - name: "thm_tj7"
+      informal: "Theorem 1 (legacy conditional signature): vol(K) < 2*pi*log(det(K)) for all alternating hyperbolic knots with 7 twist regions and >= 17 crossings, discharging the 408-map census, 72,373-check sweep, and 300 residual numerical upper-bound comparisons in the Lean 4 kernel conditional on atomic external literature hypotheses, external SnapPy hyperbolic volume enclosures (h_snappy) for the 300 residual knot entries, and the preserved legacy TutteCountSeven binder (discharged unconditionally in thm_tj7_unconditional_census)."
+    - name: "paper_thm2_tj8_conditional"
+      informal: "Theorem 2 (legacy conditional assembly): vol(K) < 2*pi*log(det(K)) for all alternating hyperbolic knots with 8 twist regions and >= 17 crossings, preserving the earlier explicit TutteCountEight binder for backward compatibility alongside paper_thm2_tj8_unconditional_census."
+    - name: "tutteCountSeven"
+      informal: "Unconditional pure-kernel proof of Tutte's rooted nonseparable planar map count at 7 edges: rootedPNSCount 7 = 408 (via deletion-contraction induction and heap-code uniqueness; prior formula published in Tutte 1963)."
+    - name: "tutteCountEight"
+      informal: "Unconditional pure-kernel proof of Tutte's rooted nonseparable planar map count at 8 edges: rootedPNSCount 8 = 1938 (via deletion-contraction induction and heap-code uniqueness; prior formula published in Tutte 1963)."
+    - name: "prop_t7_reduction_unconditional"
+      informal: "Proposition 6 (unconditional): Pure-kernel 7-twist-region 408-map census reduction to 18 class maps (exhaustiveness discharged via tutteCountSeven, zero external hypotheses) and complete elimination sweep down to 300 residual SnapPy knot entries."
+    - name: "prop_t8_first_stage_unconditional"
+      informal: "Proposition 7 (unconditional): Pure-kernel 8-twist-region 1,938-map census reduction to 62 class maps (exhaustiveness discharged via tutteCountEight, zero external hypotheses) and grouped first-stage elimination sweep (56,362 parts, 7,991 signatures, 734,603 checks) proving coverage into the recorded 717 survivor parts / 7,092 part-weighted survivor critical cells across 37 map classes."
+    - name: "thm_tj7_unconditional_census"
+      informal: "Theorem 1 (unconditional census): vol(K) < 2*pi*log(det(K)) for all alternating hyperbolic knots with 7 twist regions and >= 17 crossings, discharging TutteCountSeven, the 408-map census, the 72,373-check sweep, and all 300 residual numerical upper-bound comparisons in the Lean 4 kernel conditional only on atomic hyperbolic-geometry/diagram literature hypotheses and external SnapPy hyperbolic volume enclosures (h_snappy)."
+    - name: "paper_thm2_tj8_unconditional_census"
+      informal: "Theorem 2 (unconditional census + narrowed terminal assembly): vol(K) < 2*pi*log(det(K)) for all alternating hyperbolic knots with 8 twist regions and >= 17 crossings, discharging TutteCountEight and composing prop_t8_first_stage_unconditional inside the Lean 4 kernel, conditional only on atomic hyperbolic-geometry/diagram literature hypotheses, the narrowed terminal-expansion hypothesis on the 7,092 survivor critical cells, and volume-enclosure/bound hypotheses over an arbitrary parameterized residual set Residual8 : Set (TaitDatum 8) and function certVolHi."

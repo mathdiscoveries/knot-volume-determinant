@@ -38,9 +38,25 @@ open Finset
 
 variable {E : Type*} [Fintype E] [DecidableEq E]
 
+/-- Number of trees `T ∈ trees` in which edge `e` is active (`m_e`). -/
+def edgeActiveCount (trees : Finset (Finset E)) (s : E → EdgeLabel) (e : E) : ℕ :=
+  (trees.filter (fun T => e ∈ activeSet s T)).card
 
+/-- Active-count class `𝒯_k = {T ∈ trees : |A(T) ∩ F| = k}` for free-edge set `F = S₁ᶜ`. -/
+def activeCountClass (trees : Finset (Finset E)) (s : E → EdgeLabel) (F : Finset E)
+    (k : ℕ) : Finset (Finset E) :=
+  trees.filter (fun T => (activeSet s T ∩ F).card = k)
 
+/-- Bound A real expression `N · ∏_{e ∈ F} a_e^{m_e / N}`. -/
+noncomputable def boundAReal (trees : Finset (Finset E)) (s : E → EdgeLabel)
+    (F : Finset E) (a : E → ℝ) : ℝ :=
+  (trees.card : ℝ) * ∏ e ∈ F, (a e) ^ ((edgeActiveCount trees s e : ℝ) / (trees.card : ℝ))
 
+/-- Bound B real expression `∑_{k ∈ activeCounts} p_k · ∏_{e ∈ F} a_e^{m_{k,e} / p_k}`. -/
+noncomputable def boundBReal (trees : Finset (Finset E)) (s : E → EdgeLabel)
+    (F : Finset E) (a : E → ℝ) : ℝ :=
+  ∑ k ∈ trees.image (fun T => (activeSet s T ∩ F).card),
+    boundAReal (activeCountClass trees s F k) s F a
 
 /-- Double-counting identity for finite products over trees and free edges:
 `∏_{T ∈ trees} ∏_{e ∈ A(T) ∩ F} a_e = ∏_{e ∈ F} a_e^{m_e}`. -/

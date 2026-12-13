@@ -15,8 +15,8 @@ import Mathlib.Tactic
 # Sweep Tallies, Burton Thresholds, and Negative-Mutation Controls
 
 100% pure-kernel Lean 4 formalization (`0 sorry`, `0 native_decide`, standard 3 axioms only) of
-every combinatorial, topological, exact-arithmetic, and reflection-symmetry check in Sections 1, 2,
-and 4 of the manuscript (matching and upgrading `recompute.py` to kernel-checked proofs):
+combinatorial, topological, exact-arithmetic, and reflection-symmetry checks from the companion
+manuscript (external hyperbolic volume computations remain outside Lean; see `BARRIERS.md`):
 
 1. **Tutte's rooted nonseparable planar map formula (`eq:tutte`)**:
    - General exact divisibility theorem `tutte_dvd_all : ∀ E ≥ 2, E! * (2E - 1)! ∣ 2 * (3E - 3)!`,
@@ -30,19 +30,22 @@ and 4 of the manuscript (matching and upgrading `recompute.py` to kernel-checked
      `1472 ≤ B_8(12) = 20192`.
 3. **Fast pure-kernel branch-and-bound list bridge (`listReach`, `listTreeCountAndSum`)** proving exact
    spanning-tree counts and `weightedTauNat` on arbitrary `FinMultigraph n m`.
-4. **Residual witness maps `E7.21`, `E8.76`, and `E8.143`**:
+4. **Combinatorial and recorded-numeral checks for externally reported residual witnesses `E7.21`, `E8.76`, and `E8.143`**
+   (verifying map combinatorics, determinants, and arithmetic on externally reported volume literals;
+   hyperbolic volume enclosures and global extremality among knots are not proved inside Lean):
    - `E7.21`: exact rotation system, Euler `5 - 7 + 4 = 2`, degrees `(2,3,3,3,3)`, faces `(3,3,4,4)`,
-     `24` spanning trees, `τ = 1855` (plant knot, odd), `τ = 1845` (tightest knot, odd,
-     `28.032822531009273 / (2π log 1845) ∈ (0.59325, 0.59335)`), `τ = 1372` (plant link, even),
-     and negative control #3.
+     `24` spanning trees, `τ = 1855` (plant knot, odd), `τ = 1845` (reported `t = 7` witness, odd,
+     recorded-volume ratio `28.032822531009273 / (2π log 1845) ∈ (0.59325, 0.59335)`), `τ = 1372`
+     (plant link, even), and negative control #3.
    - `E8.76`: exact rotation system, Euler `6 - 8 + 4 = 2`, degrees `(2,2,3,3,3,3)`, faces `(3,4,4,5)`,
      `35` spanning trees, explicit sphere reflection `σ = (0 2)(3 5)(1)(4)` reversing every vertex
      cyclic dart order and sending `U = (4,6,4,6,2,2,3,7)` to twin `W = (6,4,6,4,2,2,3,7)`,
      `τ(U) = τ(W) = 8393` (odd), exact nerve gap `62G - 2π log 8393 ∈ (0.0203, 0.0204)`,
-     all 14 direct SnapPy intervals pairwise intersecting with exact common interval
-     `[34.06806413878211, 34.06806413898797]` strictly inside mirror interval `W`, ratio `0.6001`,
+     arithmetic overlap of the 14 externally reported SnapPy interval literals on common interval
+     `[34.06806413878211, 34.06806413898797]` inside recorded mirror interval `W`, ratio `0.6001`,
      and negative controls #4, #5, #6.
-   - `E8.143`: tightest `t = 8` knot (`τ = 6897`, `35.70710403562563 / (2π log 6897) ∈ (0.64295, 0.64305)`).
+   - `E8.143`: recorded-numeral parity and ratio check for externally reported `t = 8` witness
+     (`τ = 6897`, `35.70710403562563 / (2π log 6897) ∈ (0.64295, 0.64305)`).
 5. **Archived sweep tallies (`t = 6, 7, 8`)** and **Burton Theorem 5.1 thresholds**
    (`⌈7 + ξ⁶ - 2γ⁶⌉ = 16178`, `⌈8 + ξ⁷ - 2γ⁷⌉ = 81399`).
 -/
@@ -55,6 +58,9 @@ open Finset
 
 /-! ### 1. Tutte Rooted Nonseparable Planar Map Formula & Counts (`E = 2..8`) -/
 
+/-- Tutte's (1963) rooted nonseparable planar map count `R(E) = 2 (3E - 3)! / (E! (2E - 1)!)`. -/
+def tutteRooted (E : ℕ) : ℕ :=
+  2 * (3 * E - 3).factorial / (E.factorial * (2 * E - 1).factorial)
 
 /-- **General exact divisibility of Tutte's formula**: For every `E ≥ 2`,
 `E! * (2E - 1)! ∣ 2 * (3E - 3)!`. Proved purely from binomial identities and
@@ -245,6 +251,9 @@ theorem log_8393_bounds :
 
 /-! ### 3. General `t`-Bond Spanning Trees and Worked 7-Bond / 8-Bond Examples -/
 
+/-- The `t`-bond `B_t`: two vertices joined by `t` parallel edges. -/
+def bondGraph (t : ℕ) : FinMultigraph 2 t :=
+  ⟨fun _ => (0, 1)⟩
 
 /-- Exact characterization of spanning trees of the `t`-bond: singletons `{e}`. -/
 theorem bondGraph_spanningTrees_eq (t : ℕ) :
@@ -283,7 +292,11 @@ theorem bondGraph_weightedTau_all_paths (t : ℕ) (a : Fin t → ℕ) :
   rw [mem_activeSet_iff, mem_erase]
   simp [ne_comm]
 
+/-- Worked 7-bond size vector `(5, 2, 2, 2, 2, 2, 2)`. -/
+def bond7Sizes : Fin 7 → ℕ := ![5, 2, 2, 2, 2, 2, 2]
 
+/-- Worked 8-bond size vector `(3, 2, 2, 2, 2, 2, 2, 2)`. -/
+def bond8Sizes : Fin 8 → ℕ := ![3, 2, 2, 2, 2, 2, 2, 2]
 
 /-- **Worked 7-bond example (Section 1 & Section 2)** plus negative control #2:
 - `c = 17`, `τ = 1024`, `BCB(cons) < 2π log τ < nerve(D=11)`, `τ ≤ B_7(11) = 4699`,
@@ -717,12 +730,30 @@ theorem spanningTrees_card_and_tau_via_list {n m : ℕ} (hn : 0 < n) (H : FinMul
 
 /-! ### 5. Residual Witness Maps `E7.21`, `E8.76`, and `E8.143` -/
 
-/-- **Complete pure-kernel verification of residual map `E7.21` (Proposition 1)**:
+/-- Residual map `E7.21` (5 vertices, 7 edges) with its exact planar rotation system. -/
+def mapE7_21 : RotationSystem 5 7 where
+  edges := ![(0, 4), (0, 1), (2, 1), (3, 2), (4, 3), (0, 2), (1, 3)]
+  rot := ![
+    [(5, false), (0, false), (1, false)],
+    [(1, true), (6, false), (2, true)],
+    [(3, true), (5, true), (2, false)],
+    [(6, true), (4, true), (3, false)],
+    [(0, true), (4, false)]
+  ]
+
+def labE7_ppppbpp : Fin 7 → EdgeLabel :=
+  ![.path, .path, .path, .path, .bundle, .path, .path]
+
+def labE7_bbppppp : Fin 7 → EdgeLabel :=
+  ![.bundle, .bundle, .path, .path, .path, .path, .path]
+
+/-- **Pure-kernel combinatorial, determinant, and recorded-ratio arithmetic checks for externally
+reported residual map `E7.21`** (does not establish hyperbolic volumes or extremality inside Lean):
 - Planar Euler formula `5 - 7 + 4 = 2`, vertex degrees `(2,3,3,3,3)`, face sizes `(3,3,4,4)`,
 - Exactly `24` spanning trees,
-- Exact determinants: plant knot `τ = 1855` (odd), tightest knot `τ = 1845` (odd),
+- Exact determinants: plant knot `τ = 1855` (odd), reported `t = 7` witness `τ = 1845` (odd),
   plant link `τ = 1372` (even), and negative control #3 (`1855 ≠ 1857`),
-- Certified tightest volume-to-bound ratio `28.032822531009273 / (2π log 1845) ∈ (0.59325, 0.59335)`. -/
+- Recorded-numeral ratio arithmetic `28.032822531009273 / (2π log 1845) ∈ (0.59325, 0.59335)`. -/
 theorem witness_E7_21_complete :
     mapE7_21.vertexDegrees = [2, 3, 3, 3, 3] ∧
     mapE7_21.faceSizes = [3, 3, 4, 4] ∧
@@ -758,18 +789,74 @@ theorem witness_E7_21_complete :
   · rw [lt_div_iff₀ hden_pos]; nlinarith
   · rw [div_lt_iff₀ hden_pos]; nlinarith
 
+/-- Residual map `E8.76` (6 vertices, 8 edges: hexagon `0..5` with chords `0-2`, `1-4`)
+with its exact planar rotation system from `vt8.out`. -/
+def mapE8_76 : RotationSystem 6 8 where
+  edges := ![(0, 5), (0, 1), (2, 1), (3, 2), (4, 3), (5, 4), (0, 2), (1, 4)]
+  rot := ![
+    [(6, false), (0, false), (1, false)],
+    [(1, true), (7, false), (2, true)],
+    [(3, true), (6, true), (2, false)],
+    [(4, true), (3, false)],
+    [(7, true), (5, true), (4, false)],
+    [(0, true), (5, false)]
+  ]
 
-/-- **Complete pure-kernel verification of final knot `U` and reflection twin `W` on `E8.76`
-(Proposition 2 & negative controls #4, #5, #6)**:
+def labE8_ppppbbpp : Fin 8 → EdgeLabel :=
+  ![.path, .path, .path, .path, .bundle, .bundle, .path, .path]
+
+/-- Reflection involution `σ = (0 2)(3 5)(1)(4)` on the 6 vertices of `E8.76`. -/
+def sigmaE8_76 : Fin 6 → Fin 6 := ![2, 1, 0, 5, 4, 3]
+
+/-- Induced edge involution `(0 3)(1 2)(4 5)(6)(7)` of `σ` on `E8.76`. -/
+def edgeSigmaE8_76 : Fin 8 → Fin 8 := ![3, 2, 1, 0, 5, 4, 6, 7]
+
+/-- Orientation-flip flags of `σ` on `E8.76`'s 8 edges. -/
+def flipSigmaE8_76 : Fin 8 → Bool := ![true, false, false, true, true, true, true, false]
+
+/-- Negative-mutation faulty map swapping only `0 ↔ 2` (leaving `3, 5` fixed). -/
+def badSigmaE8_76 : Fin 6 → Fin 6 := ![2, 1, 0, 3, 4, 5]
+
+def sizesE8_76_U : Fin 8 → ℕ := ![4, 6, 4, 6, 2, 2, 3, 7]
+def sizesE8_76_W : Fin 8 → ℕ := ![6, 4, 6, 4, 2, 2, 3, 7]
+
+/-- Externally reported 14 SnapPy volume-interval endpoint literals scaled by `10¹⁵` (exact `ℕ`
+endpoints for witness `U` on `E8.76`; hyperbolic volume certification itself is external). -/
+def cert14E8_76_scaled : List (ℕ × ℕ) := [
+  (34068064137825340, 34068064139944750),
+  (34068064137835610, 34068064139934480),
+  (34068064114156350, 34068064163613730),
+  (34068064135078230, 34068064142691846),
+  (34068064122457436, 34068064155312640),
+  (34068064138782110, 34068064138987970),
+  (34068064138163150, 34068064139606946),
+  (34068064138272330, 34068064139497770),
+  (34068064133896996, 34068064143873070),
+  (34068063828723390, 34068064449046666),
+  (34068064115166560, 34068064162603520),
+  (34068064138507320, 34068064139262766),
+  (34068064128856840, 34068064148913250),
+  (34068064138055090, 34068064139714990)
+]
+
+/-- Externally reported mirror-twin `W` SnapPy volume-interval endpoint literal scaled by `10¹⁵`. -/
+def mirrorIntervalE8_76_scaled : ℕ × ℕ :=
+  (34068064138668310, 34068064139101770)
+
+/-- **Pure-kernel combinatorial, reflection-symmetry, determinant, and recorded-interval arithmetic
+checks for externally reported witness `U` and reflection twin `W` on `E8.76`** (verifies the map
+combinatorics, determinant equality, and arithmetic on the recorded interval literals below; does
+not certify the external hyperbolic volume enclosures themselves — see `BARRIERS.md`):
 - Planar Euler `6 - 8 + 4 = 2`, degrees `(2,2,3,3,3,3)`, faces `(3,4,4,5)`, `35` spanning trees,
 - Sphere reflection `σ = (0 2)(3 5)(1)(4)` verified to reverse every vertex cyclic dart order,
   preserve `ppppbbpp`, and map `U = (4,6,4,6,2,2,3,7)` to `W = (6,4,6,4,2,2,3,7)`,
 - Negative control #5: swapping only `0 ↔ 2` is NOT a sphere reflection,
 - `τ(U) = τ(W) = 8393` (odd), negative control #4 (`8393 ≠ 8395`),
 - Nerve gap `62G - 2π log 8393 ∈ (0.0203, 0.0204)`,
-- All 14 direct certificates intersect in `[34.06806413878211, 34.06806413898797]` strictly
-  inside mirror interval `W`, with every upper bound `< 2π log 8393` and common ratio `0.6001`,
-- Negative control #6: shifting common interval by `+0.01` breaks overlap with mirror interval `W`. -/
+- All 14 recorded interval literals contain common interval `[34.06806413878211, 34.06806413898797]`
+  (lying strictly inside recorded mirror interval `W`), with individual upper endpoints `≤ 34.068064449046666`
+  and recorded common-endpoint ratio in `(0.60005, 0.60015)`,
+- Negative control #6: shifting the common lower endpoint by `+0.01` exceeds recorded mirror interval `W`. -/
 theorem witness_E8_76_complete :
     mapE8_76.vertexDegrees = [2, 2, 3, 3, 3, 3] ∧
     mapE8_76.faceSizes = [3, 4, 4, 5] ∧
@@ -835,8 +922,10 @@ theorem witness_E8_76_complete :
   · rw [lt_div_iff₀ hden_pos]; nlinarith
   · rw [div_lt_iff₀ hden_pos]; nlinarith
 
-/-- Tightest `t = 8` residual knot (`E8.143`, `τ = 6897`, odd) volume-to-bound ratio
-`35.70710403562563 / (2π log 6897) ∈ (0.64295, 0.64305)` (rounds to `0.6430`). -/
+/-- Parity (`Odd 6897`) and recorded-numeral ratio arithmetic
+`35.70710403562563 / (2π log 6897) ∈ (0.64295, 0.64305)` (rounds to `0.6430`) for externally
+reported `t = 8` residual witness `E8.143` (does not establish extremality or the hyperbolic volume
+itself inside Lean). -/
 theorem witness_E8_143_ratio :
     Odd (6897 : ℕ) ∧
     (64295 : ℝ) / 100000 < (3570710403562563 : ℝ) / 100000000000000 / (2 * Real.pi * Real.log (6897 : ℝ)) ∧
@@ -851,8 +940,8 @@ theorem witness_E8_143_ratio :
 
 /-! ### 6. Archived Sweep Tallies (`t = 6, 7, 8`) & Burton Theorem 5.1 Thresholds -/
 
-/-- Exact accounting tally identities for `t = 6` (regression control), `t = 7`, and `t = 8`
-(matching Table 2, Propositions 1–2, and Section 5 of `recompute.py`). -/
+/-- Exact accounting tally identities on externally reported sweep counts for `t = 6`, `t = 7`,
+and `t = 8` (arithmetic identities on recorded literals; see `BARRIERS.md`). -/
 theorem sweep_tallies_exact :
     -- t = 6 regression control
     ([13, 45, 49, 105, 125, 125, 125, 225, 729] : List ℕ).sum = 1541 ∧

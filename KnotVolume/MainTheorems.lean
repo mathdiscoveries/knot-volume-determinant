@@ -10,7 +10,7 @@ import Mathlib.Tactic
 
 /-!
 # Main Theorems (`thm:tj7`, `thm:tj8`, `prop:t7-reduction`, `prop:t8-reduction`):
-# Atomic External-Hypothesis Assembly & Non-Vacuity Witnesses
+# Atomic External-Hypothesis Assembly & Hypothesis-Satisfiability Witnesses
 
 Assembles the full proof architecture of `papers/knot-volume-determinant/draft1/` in pure-kernel
 Lean 4 by chaining **Lemma 1 (`lem_nerve_bound`)**, **Lemma 2 (`lem_tau_bounds`)**, and
@@ -32,7 +32,7 @@ external compute certificate):
    on every residual knot.
 
 ZERO original algebraic, analytical, or combinatorial glue is hidden inside any hypothesis.
-We also construct an explicit **non-vacuity witness** (`external_hypotheses_nonvacuous`)
+We also construct an explicit **hypothesis-satisfiability witness** (`external_hypotheses_nonvacuous`)
 confirming the hypothesis bundle is satisfiable.
 -/
 
@@ -44,15 +44,174 @@ open Finset
 
 /-! ### 1. Knot Record and Atomic External Hypotheses -/
 
+/-- Minimal mathematical invariants of an alternating hyperbolic knot `K`. -/
+structure AlternatingHyperbolicKnot where
+  twistNumber : ℕ
+  crossingNumber : ℕ
+  vol : ℝ
+  det : ℕ
+  det_odd : Odd det
 
+/-- Combinatorial configuration record `(H, σ, lab, S₁, sizes, diag, nerveEdge)` packaging a
+2-connected (connected, loopless, bridgeless) multigraph `H` with `t` edges, a nonseparable planar
+rotation system `σ` (`H.spanningTrees = mapTrees σ`), a compatible diagonal choice `diag`, and a
+distinguished nerve edge `nerveEdge : NerveEdgeId t` (whose endpoint degrees `d₁, d₂` are derived
+combinatorially from `(σ, diag, nerveEdge)`). Note that this weaker combinatorial record does NOT
+itself enforce the `twistReduced = true` condition (parallel edges could still share incompatible
+labels/sizes), so configuration-level models built from `TwistReducedConfig` alone do not establish
+twist-reducedness; the compared headline knot theorems (`thm_tj7`, `paper_thm2_tj8_conditional`)
+separately enforce `twistReduced = true` via `h_twist_reduced`. -/
+structure TwistReducedConfig (t : ℕ) where
+  nVerts : ℕ
+  nVerts_pos : 0 < nVerts
+  H : FinMultigraph nVerts t
+  connected : H.ConnectedOn Finset.univ
+  loopless : H.IsLoopless
+  bridgeless : H.HasNoBridges
+  σ : Equiv.Perm (Dart t)
+  planar : PlanarNonsep σ
+  trees_eq : H.spanningTrees = mapTrees σ
+  lab : Fin t → EdgeLabel
+  S₁ : Finset (Fin t)
+  sizes : Fin t → ℕ
+  matchesPart : MatchesPart S₁ sizes
+  diag : Fin t → Bool
+  compatDiag : ∀ e, e ∉ S₁ → diag e = decide (lab e = .bundle)
+  nerveEdge : NerveEdgeId t
 
+/-- Every twist-reduced configuration on a nonseparable planar map has at least `2` twist regions
+(`t = 0` violates `PlanarNonsep`, and `t = 1` violates loopless + bridgeless). -/
+theorem TwistReducedConfig.two_le {t : ℕ} (cfg : TwistReducedConfig t) : 2 ≤ t := by
+  have hpos : 0 < t := by
+    by_contra ht0
+    have h0 : t = 0 := by omega
+    subst h0
+    have heul := euler_of_planarNonsep cfg.planar
+    have hv : numVertices cfg.σ = 0 := by unfold numVertices vertexIds allDarts; simp
+    have hf : numFaces cfg.σ = 0 := by unfold numFaces faceIds allDarts; simp
+    omega
+  by_contra hlt
+  have ht1 : t = 1 := by omega
+  subst ht1
+  have hne := cfg.loopless 0
+  have hconn := cfg.bridgeless 0 (cfg.H.endpoints 0).1 (cfg.H.endpoints 0).2
+  have herase : (Finset.univ : Finset (Fin 1)).erase 0 = ∅ := by decide
+  rw [herase] at hconn
+  have hEq : ∀ a b, Relation.ReflTransGen (cfg.H.adjOn ∅) a b → a = b := by
+    intro a b hr
+    induction hr with
+    | refl => rfl
+    | tail _ hadj _ => rcases hadj with ⟨e, he, _⟩; exact absurd he (Finset.notMem_empty e)
+  exact hne (hEq _ _ hconn)
 
+/-- Derived degree of the first endpoint of the chosen nerve edge `cfg.nerveEdge`. -/
+def TwistReducedConfig.d₁ {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
+  nerveDeg cfg.σ cfg.diag (nerveEdgeEndpoints cfg.σ cfg.diag cfg.nerveEdge).1
 
+/-- Derived degree of the second endpoint of the chosen nerve edge `cfg.nerveEdge`. -/
+def TwistReducedConfig.d₂ {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
+  nerveDeg cfg.σ cfg.diag (nerveEdgeEndpoints cfg.σ cfg.diag cfg.nerveEdge).2
 
+/-- Determinant `τ(cfg)` of a twist-reduced configuration. -/
+def TwistReducedConfig.tau {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
+  weightedTauNat cfg.H.spanningTrees cfg.lab cfg.sizes
 
+/-- Total crossing number `c(cfg) = ∑ a_e` of a twist-reduced configuration. -/
+def TwistReducedConfig.crossings {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
+  ∑ e : Fin t, cfg.sizes e
 
+/-- Underlying `TaitDatum` of a twist-reduced configuration. -/
+def TwistReducedConfig.toTaitDatum {t : ℕ} (cfg : TwistReducedConfig t) : TaitDatum t :=
+  ⟨cfg.σ, cfg.lab, cfg.sizes⟩
 
+/-- The determinant `τ` of `cfg.toTaitDatum` equals `cfg.tau`. -/
+theorem TwistReducedConfig.toTaitDatum_tau {t : ℕ} (cfg : TwistReducedConfig t) :
+    cfg.toTaitDatum.tau = cfg.tau := by
+  unfold TaitDatum.tau TwistReducedConfig.tau toTaitDatum
+  rw [cfg.trees_eq]
 
+/-- A single-component twist-reduced knot configuration has odd determinant `τ`. -/
+theorem TwistReducedConfig.odd_tau_of_linkComponentCount_eq_one {t : ℕ}
+    (cfg : TwistReducedConfig t) (hknot : linkComponentCount cfg.toTaitDatum = 1) :
+    Odd cfg.tau := by
+  have ht : 0 < t := lt_of_lt_of_le (by omega) cfg.two_le
+  rw [← cfg.toTaitDatum_tau]
+  exact (odd_tau_iff_linkComponentCount_eq_one ht cfg.toTaitDatum cfg.planar).mpr hknot
+
+/-- **Atomic External Hypothesis 1 (Menasco + Lackenby 2004 + FKP 2008 + Stoimenow 2007)**:
+Every alternating hyperbolic knot `K` with `T_J(K) = t` and `c(K) ≥ 17` admits a twist-reduced
+configuration `cfg` on a connected, loopless, bridgeless `t`-edge plane map with
+`cfg.crossings = K.crossingNumber` and `K.det = cfg.tau`. -/
+structure TwistReducedAtlasHyp (t : ℕ) (K : AlternatingHyperbolicKnot) : Prop where
+  ht : K.twistNumber = t
+  hc : 17 ≤ K.crossingNumber
+  exists_config : ∃ cfg : TwistReducedConfig t,
+    cfg.crossings = K.crossingNumber ∧ K.det = cfg.tau
+
+/-- **Atomic External Hypothesis 2 (FKP 2019 + Lackenby 2004 + Atkinson 2009 / ABEV 2023 +
+Adams 2017 Thm. 3.1)**: For any alternating hyperbolic knot `K` represented by a twist-reduced
+configuration `cfg`, both the polyhedral orthoscheme bound (`NervePolyhedronHyp`) and Adams's
+conservative bigon-chain bound (`bcbUpper`) hold. -/
+structure PublishedVolumeBoundsHyp (t : ℕ) (Λ : ℝ → ℝ)
+    (K : AlternatingHyperbolicKnot) (cfg : TwistReducedConfig t) : Prop where
+  nerve_polyhedron : NervePolyhedronHyp K.vol cfg.σ cfg.diag cfg.nerveEdge Λ
+  adams_bcb : K.vol < bcbUpper v3 v8 cfg.sizes
+
+/-- **Decision predicate for a lowered critical cell via Lemma 2 (Bound A or Bound B)**:
+Either Bound A or Bound B (evaluated at an antivarying permutation of `a₀`'s free multiset, or
+directly at `a₀`) exceeds the nerve threshold or Adams BCB at `a₀`. -/
+def CriticalCellDecidedByBounds {t : ℕ} (cfg : TwistReducedConfig t) (a₀ : Fin t → ℕ) : Prop :=
+  (∃ σ : Equiv.Perm (Fin t),
+      {x | σ x ≠ x} ⊆ ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) ∧
+      AntivaryOn (fun e => (edgeActiveCount cfg.H.spanningTrees cfg.lab e : ℝ) /
+        (cfg.H.spanningTrees.card : ℝ)) (fun e => (a₀ (σ e) : ℝ))
+        ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) ∧
+      ((nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) <
+          boundAReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ (σ e) : ℝ)) ∨
+       bcbUpper v3 v8 a₀ <
+          ((2 : ℕ) : ℝ) * Real.pi * Real.log (boundAReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ
+            (fun e => (a₀ (σ e) : ℝ))))) ∨
+  ((nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) <
+      boundBReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ e : ℝ)) ∨
+   bcbUpper v3 v8 a₀ <
+      ((2 : ℕ) : ℝ) * Real.pi * Real.log (boundBReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ
+        (fun e => (a₀ e : ℝ))))
+
+/-- **Decision predicate for an upward-expanded row `a₁` below `cfg.sizes`**:
+`a₁` lies between the lowered critical cell and `cfg.sizes` (only entries `≥ 5` increased from
+`a₁` to `cfg.sizes`), and exact `τ(a₁)` clears either the nerve threshold or Adams BCB. -/
+def RowDecidedInExpansion {t : ℕ} (cfg : TwistReducedConfig t) : Prop :=
+  ∃ a₁ : Fin t → ℕ,
+    MatchesPart cfg.S₁ a₁ ∧
+    (∀ e, a₁ e ≤ cfg.sizes e) ∧
+    (∀ e, a₁ e = cfg.sizes e ∨ (5 ≤ a₁ e ∧ a₁ e < cfg.sizes e)) ∧
+    (nerveThreshold t (cfg.d₁ + cfg.d₂) < weightedTauNat cfg.H.spanningTrees cfg.lab a₁ ∨
+     bcbUpper v3 v8 a₁ < ((2 : ℕ) : ℝ) * Real.pi * Real.log (weightedTauNat cfg.H.spanningTrees cfg.lab a₁ : ℝ))
+
+/-- **Atomic External Hypothesis 3 (Elimination sweep completeness for `t`)**:
+For any odd-determinant configuration `cfg` with `cfg.crossings ≥ 17`, after Lean lowers
+`cfg.sizes` to ANY critical cell `a₀`, either `a₀` is decided by Bounds A/B, or `cfg` is decided
+along upward expansion, or `cfg` lies in the finite residual knot set `Residual`. -/
+def EliminationSweepCert (t : ℕ) (Residual : Set (TwistReducedConfig t)) : Prop :=
+  ∀ cfg : TwistReducedConfig t,
+    17 ≤ cfg.crossings → Odd cfg.tau →
+    ∀ a₀ : Fin t → ℕ,
+      IsCriticalCell 17 cfg.S₁ a₀ →
+      (∀ e, a₀ e ≤ cfg.sizes e) →
+      (∀ e, a₀ e = cfg.sizes e ∨ (5 ≤ a₀ e ∧ a₀ e < cfg.sizes e)) →
+      CriticalCellDecidedByBounds cfg a₀ ∨
+      RowDecidedInExpansion cfg ∨
+      cfg ∈ Residual
+
+/-- **Atomic External Hypothesis 4 (SnapPy verified volume enclosure soundness)**:
+Every knot `K` whose configuration lies in `Residual` has a SnapPy-certified upper volume
+enclosure `vol_hi` satisfying `K.vol ≤ vol_hi < 2π log K.det` (bounded by `maxRatio`). -/
+def SnapPyEnclosureCert (t : ℕ) (Residual : Set (TwistReducedConfig t)) (maxRatio : ℝ) : Prop :=
+  ∀ (K : AlternatingHyperbolicKnot) (cfg : TwistReducedConfig t),
+    cfg ∈ Residual → K.det = cfg.tau →
+    ∃ vol_hi : ℝ, K.vol ≤ vol_hi ∧
+      vol_hi < 2 * Real.pi * Real.log (K.det : ℝ) ∧
+      vol_hi ≤ maxRatio * (2 * Real.pi * Real.log (K.det : ℝ))
 
 /-! ### 2. Pure-Kernel Lifting of Bounds A/B & Upward Decisions to Vol–Det -/
 
@@ -70,10 +229,12 @@ theorem vol_det_of_criticalCellDecided {t : ℕ} (Λ : ℝ → ℝ)
     (hmod : ∀ e, a₀ e = cfg.sizes e ∨ (5 ≤ a₀ e ∧ a₀ e < cfg.sizes e))
     (hdec : CriticalCellDecidedByBounds cfg a₀) :
     K.vol < 2 * Real.pi * Real.log (K.det : ℝ) := by
+  simp only [CriticalCellDecidedByBounds, Nat.cast_ofNat] at hdec
   have hne : cfg.H.spanningTrees.Nonempty := by
     obtain ⟨T, hT⟩ := cfg.H.exists_spanningTree cfg.nVerts_pos cfg.connected
     exact ⟨T, (cfg.H.mem_spanningTrees_iff T).mpr hT⟩
-  have hnerve := lem_nerve_bound K.vol t cfg.d₁ cfg.d₂ K.det Λ hderiv hpi4 hbds.nerve_polyhedron
+  have hnerve := lem_nerve_bound cfg.two_le K.vol cfg.σ cfg.planar cfg.diag cfg.nerveEdge K.det Λ
+    hderiv hpi4 hbds.nerve_polyhedron
   have hlift := vol_det_lift_from_lowered cfg.H.spanningTrees hne cfg.lab v3 v8
     hcrit.1.pos hle hmod
   have htau0_le_det : weightedTauNat cfg.H.spanningTrees cfg.lab a₀ ≤ K.det := by
@@ -109,7 +270,7 @@ theorem vol_det_of_criticalCellDecided {t : ℕ} (Λ : ℝ → ℝ)
           Nat.cast_le.mpr htau0_le_det
         linarith
       exact_mod_cast hltR
-    exact hnerve.2 hdet_gt
+    exact hnerve.2.2 hdet_gt
   · -- Bound A via Adams BCB
     have hσinv_supp : {x | σ⁻¹ x ≠ x} ⊆ ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) := by
       intro x hx
@@ -160,7 +321,7 @@ theorem vol_det_of_criticalCellDecided {t : ℕ} (Λ : ℝ → ℝ)
         Nat.cast_le.mpr htau0_le_det
       have hltR : (nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) < (K.det : ℝ) := by linarith
       exact_mod_cast hltR
-    exact hnerve.2 hdet_gt
+    exact hnerve.2.2 hdet_gt
   · -- Bound B via Adams BCB
     have hboundB := boundB_le_tau cfg.H.spanningTrees cfg.lab cfg.S₁ (fun e => (a₀ e : ℝ))
       (fun e he => by simp [hcrit.1.1 e he]) (fun e _ => Nat.cast_nonneg _)
@@ -212,16 +373,18 @@ theorem vol_det_of_rowDecided {t : ℕ} (Λ : ℝ → ℝ)
     (hbds : PublishedVolumeBoundsHyp t Λ K cfg)
     (hdec : RowDecidedInExpansion cfg) :
     K.vol < 2 * Real.pi * Real.log (K.det : ℝ) := by
+  simp only [RowDecidedInExpansion, Nat.cast_ofNat] at hdec
   have hne : cfg.H.spanningTrees.Nonempty := by
     obtain ⟨T, hT⟩ := cfg.H.exists_spanningTree cfg.nVerts_pos cfg.connected
     exact ⟨T, (cfg.H.mem_spanningTrees_iff T).mpr hT⟩
-  have hnerve := lem_nerve_bound K.vol t cfg.d₁ cfg.d₂ K.det Λ hderiv hpi4 hbds.nerve_polyhedron
+  have hnerve := lem_nerve_bound cfg.two_le K.vol cfg.σ cfg.planar cfg.diag cfg.nerveEdge K.det Λ
+    hderiv hpi4 hbds.nerve_polyhedron
   rcases hdec with ⟨a₁, hpart₁, hle₁, hmod₁, hnerve₁ | hbcb₁⟩
   · have hlift := vol_det_lift_from_lowered cfg.H.spanningTrees hne cfg.lab v3 v8
       hpart₁.pos hle₁ hmod₁
     have hdet_gt : nerveThreshold t (cfg.d₁ + cfg.d₂) < K.det := by
       rw [hdet]; exact lt_of_lt_of_le hnerve₁ hlift.1
-    exact hnerve.2 hdet_gt
+    exact hnerve.2.2 hdet_gt
   · have hlift := vol_det_lift_from_lowered cfg.H.spanningTrees hne cfg.lab v3 v8
       hpart₁.pos hle₁ hmod₁
     have hvol_bcb : K.vol < bcbUpper v3 v8 a₁ := by
@@ -378,10 +541,131 @@ theorem thm_tj8_conditional (Λ : ℝ → ℝ)
   vol_det_of_critical_reduction 8 Λ Residual8 ((64305 : ℝ) / 100000)
     hderiv hpi4 hatlas hbds hsweep hsnappy
 
-/-! ### 4. Non-Vacuity Witness (Confirming External Hypotheses Are Satisfiable) -/
+/-! ### 4. Plane-Map Witness Permutations & Hypothesis-Satisfiability Witness -/
+
+/-- Build a computable dart permutation `Equiv.Perm (Dart E)` from explicit forward and inverse
+code tables on `Fin (2 * E)`. -/
+def dartPermOfTables {E : ℕ} (_hE : 0 < E) (fwd inv : Fin (2 * E) → Fin (2 * E))
+    (hl : ∀ i, inv (fwd i) = i) (hr : ∀ i, fwd (inv i) = i) : Equiv.Perm (Dart E) :=
+  let toFin : Dart E → Fin (2 * E) := fun d => ⟨dartCode d, dartCode_lt_two_mul d⟩
+  let ofFin : Fin (2 * E) → Dart E := fun k =>
+    (⟨k.val / 2, Nat.div_lt_of_lt_mul (by omega)⟩, k.val % 2 == 1)
+  have hof_to : ∀ d : Dart E, ofFin (toFin d) = d := by
+    rintro ⟨e, b⟩
+    cases b
+    · apply Prod.ext
+      · apply Fin.ext; dsimp only [toFin, ofFin, dartCode, Bool.toNat_false]; omega
+      · simp [toFin, ofFin, dartCode]
+    · apply Prod.ext
+      · apply Fin.ext; dsimp only [toFin, ofFin, dartCode, Bool.toNat_true]; omega
+      · simp [toFin, ofFin, dartCode]
+  have hto_of : ∀ k : Fin (2 * E), toFin (ofFin k) = k := by
+    intro k
+    apply Fin.ext
+    dsimp only [toFin, ofFin, dartCode]
+    by_cases hmod : k.val % 2 = 1
+    · simp only [hmod, beq_self_eq_true, Bool.toNat_true]; omega
+    · have h0 : (k.val % 2 == 1) = false := by
+        rw [beq_eq_false_iff_ne]; exact hmod
+      simp only [h0, Bool.toNat_false]; omega
+  { toFun := fun d => ofFin (fwd (toFin d))
+    invFun := fun d => ofFin (inv (toFin d))
+    left_inv := fun d => by simp [hto_of, hl, hof_to]
+    right_inv := fun d => by simp [hto_of, hr, hof_to] }
+
+/-- If `vmap : Fin n → ℕ` is a bijection onto `vertexIds σ` preserving the edge endpoints of
+`H : FinMultigraph n m`, then `H.spanningTrees = mapTrees σ`. -/
+theorem spanningTrees_eq_mapTrees_of_iso {n m : ℕ} (H : FinMultigraph n m)
+    (σ : Equiv.Perm (Dart m)) (vmap : Fin n → ℕ)
+    (hinj : Function.Injective vmap)
+    (hmem : ∀ v : Fin n, vmap v ∈ vertexIds σ)
+    (hsurj : ∀ u ∈ vertexIds σ, ∃ v : Fin n, vmap v = u)
+    (hnum : numVertices σ = n)
+    (hvs : ∀ u ∈ vertexIds σ, u < 2 * m)
+    (hend : ∀ e : Fin m,
+      (vmap (H.endpoints e).1 = vertexOf σ (e, false) ∧
+        vmap (H.endpoints e).2 = vertexOf σ (e, true)) ∨
+      (vmap (H.endpoints e).1 = vertexOf σ (e, true) ∧
+        vmap (H.endpoints e).2 = vertexOf σ (e, false))) :
+    H.spanningTrees = mapTrees σ := by
+  ext T
+  rw [H.mem_spanningTrees_iff]
+  unfold FinMultigraph.IsSpanningTree mapTrees
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [hnum, connectsVertices_iff_rt σ _ (vertexIds σ) hvs]
+  constructor
+  · rintro ⟨hcard, hconn⟩
+    refine ⟨hcard, fun u hu v hv => ?_⟩
+    obtain ⟨u', rfl⟩ := hsurj u hu
+    obtain ⟨v', rfl⟩ := hsurj v hv
+    have hrt := hconn u' v'
+    suffices ∀ a b : Fin n, Relation.ReflTransGen (H.adjOn T) a b →
+        Relation.ReflTransGen (MapVAdj σ (fun e => decide (e ∈ T))) (vmap a) (vmap b) from
+      this u' v' hrt
+    intro a b hab
+    induction hab with
+    | refl => exact .refl
+    | @tail b c _ hadj ih =>
+      refine ih.tail ?_
+      rcases hadj with ⟨e, heT, ⟨hb, hc⟩ | ⟨hb, hc⟩⟩
+      · refine ⟨e, decide_eq_true heT, ?_⟩
+        rcases hend e with ⟨h1, h2⟩ | ⟨h1, h2⟩
+        · exact Or.inl ⟨hb ▸ h1, hc ▸ h2⟩
+        · exact Or.inr ⟨hb ▸ h1, hc ▸ h2⟩
+      · refine ⟨e, decide_eq_true heT, ?_⟩
+        rcases hend e with ⟨h1, h2⟩ | ⟨h1, h2⟩
+        · exact Or.inr ⟨hc ▸ h2, hb ▸ h1⟩
+        · exact Or.inl ⟨hc ▸ h2, hb ▸ h1⟩
+  · rintro ⟨hcard, hconn⟩
+    refine ⟨hcard, fun u' v' => ?_⟩
+    have hrt := hconn (vmap u') (hmem u') (vmap v') (hmem v')
+    suffices ∀ x y, Relation.ReflTransGen (MapVAdj σ (fun e => decide (e ∈ T))) x y →
+        ∀ a b : Fin n, vmap a = x → vmap b = y → Relation.ReflTransGen (H.adjOn T) a b from
+      this (vmap u') (vmap v') hrt u' v' rfl rfl
+    intro x y hxy
+    induction hxy with
+    | refl => intro a b ha hb; rw [hinj (ha.trans hb.symm)]
+    | @tail y z _ hadj ih =>
+      intro a c ha hc
+      rcases hadj with ⟨e, heT, ⟨hy, hz⟩ | ⟨hy, hz⟩⟩
+      · have heT' : e ∈ T := of_decide_eq_true heT
+        rcases hend e with ⟨h1, h2⟩ | ⟨h1, h2⟩
+        · have hb : vmap (H.endpoints e).1 = y := h1.trans hy.symm
+          have hceq : c = (H.endpoints e).2 := hinj (hc.trans (hz.trans h2.symm))
+          rw [hceq]
+          exact (ih a (H.endpoints e).1 ha hb).tail ⟨e, heT', Or.inl ⟨rfl, rfl⟩⟩
+        · have hb : vmap (H.endpoints e).2 = y := h2.trans hy.symm
+          have hceq : c = (H.endpoints e).1 := hinj (hc.trans (hz.trans h1.symm))
+          rw [hceq]
+          exact (ih a (H.endpoints e).2 ha hb).tail ⟨e, heT', Or.inr ⟨rfl, rfl⟩⟩
+      · have heT' : e ∈ T := of_decide_eq_true heT
+        rcases hend e with ⟨h1, h2⟩ | ⟨h1, h2⟩
+        · have hb : vmap (H.endpoints e).2 = y := h2.trans hy.symm
+          have hceq : c = (H.endpoints e).1 := hinj (hc.trans (hz.trans h1.symm))
+          rw [hceq]
+          exact (ih a (H.endpoints e).2 ha hb).tail ⟨e, heT', Or.inr ⟨rfl, rfl⟩⟩
+        · have hb : vmap (H.endpoints e).1 = y := h1.trans hy.symm
+          have hceq : c = (H.endpoints e).2 := hinj (hc.trans (hz.trans h2.symm))
+          rw [hceq]
+          exact (ih a (H.endpoints e).1 ha hb).tail ⟨e, heT', Or.inl ⟨rfl, rfl⟩⟩
+
+/-- Exact planar rotation system `Equiv.Perm (Dart 7)` for residual map `E7.21`. -/
+def permE7_21 : Equiv.Perm (Dart 7) :=
+  dartPermOfTables (by omega)
+    ![2, 8, 10, 12, 7, 3, 13, 11, 1, 6, 0, 4, 5, 9]
+    ![10, 8, 0, 5, 11, 12, 9, 4, 1, 13, 2, 7, 3, 6]
+    (by decide) (by decide)
+
+/-- Exact planar rotation system `Equiv.Perm (Dart 8)` for residual map `E8.76`. -/
+def permE8_76 : Equiv.Perm (Dart 8) :=
+  dartPermOfTables (by omega)
+    ![2, 10, 12, 14, 7, 3, 9, 13, 15, 6, 1, 8, 0, 4, 5, 11]
+    ![12, 10, 0, 5, 13, 14, 9, 4, 11, 6, 1, 15, 2, 7, 3, 8]
+    (by decide) (by decide)
 
 /-- Explicit concrete `TwistReducedConfig 7` realized by the tightest `t = 7` residual knot
-on map `E7.21` (`ppppbpp`, sizes `(3,3,3,4,3,3,4)`, `c = 23`, `τ = 1,845`, `D_max = 14 = 7 + 7`). -/
+on map `E7.21` (`ppppbpp`, sizes `(3,3,3,4,3,3,4)`, `c = 23`, `τ = 1,845`, nerve edge `.inr 0`
+with derived endpoint degrees `d₁ = 7, d₂ = 7, D = 14`). -/
 def configE7_21_closest : TwistReducedConfig 7 where
   nVerts := 5
   nVerts_pos := by omega
@@ -399,17 +683,23 @@ def configE7_21_closest : TwistReducedConfig 7 where
     rw [herase]
     exact (listReach_iff_connectedOn (by omega) mapE7_21.toMultigraph
       ((List.finRange 7).filter (fun e' => decide (e' ≠ e)))).mp (by revert e; decide)
+  σ := permE7_21
+  planar := by unfold PlanarNonsep; decide +kernel
+  trees_eq := spanningTrees_eq_mapTrees_of_iso mapE7_21.toMultigraph permE7_21 ![0, 3, 4, 6, 1]
+    (by intro u v h; fin_cases u <;> fin_cases v <;> simp_all)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
   lab := labE7_ppppbpp
   S₁ := ∅
   sizes := ![3, 3, 3, 4, 3, 3, 4]
   matchesPart := ⟨by simp, by intro e _; fin_cases e <;> decide⟩
-  d₁ := 7
-  d₂ := 7
+  diag := fun e => decide (labE7_ppppbpp e = .bundle)
+  compatDiag := fun _ _ => rfl
+  nerveEdge := .inr 0
 
-/-- **Non-vacuity witness**: The tightest `t = 7` residual knot (`E7.21`, `c = 23`, `τ = 1845`,
-`vol = 28.032822531009273`) satisfies `AlternatingHyperbolicKnot`, `TwistReducedAtlasHyp 7`,
-and `NervePolyhedronHyp` (for any Lobachevsky `Λ` with `2 Λ(π/4) = G`), demonstrating that our
-atomic hypothesis structures are concrete and non-vacuous. -/
+/-- **Hypothesis-satisfiability witness**: The tightest `t = 7` residual knot (`E7.21`, `c = 23`,
+`τ = 1845`, `vol = 28.032822531009273`) satisfies `AlternatingHyperbolicKnot`,
+`TwistReducedAtlasHyp 7`, and `NervePolyhedronHyp` (for any Lobachevsky `Λ` with `2 Λ(π/4) = G`),
+demonstrating that our atomic hypothesis structures are concrete and satisfiable. -/
 theorem external_hypotheses_nonvacuous (Λ : ℝ → ℝ) (hpi4 : 2 * Λ (Real.pi / 4) = catalanG) :
     let K : AlternatingHyperbolicKnot := {
       twistNumber := 7
@@ -428,16 +718,24 @@ theorem external_hypotheses_nonvacuous (Λ : ℝ → ℝ) (hpi4 : 2 * Λ (Real.p
   have ⟨hGlo, _⟩ := catalanG_bounds
   have ⟨hllo, _⟩ := log_1845_bounds
   have hplo : (3.14159265358979323846 : ℝ) < Real.pi := Real.pi_gt_d20
-  have hnerve : NervePolyhedronHyp ((28032822531009273 : ℝ) / 1000000000000000) 7 7 7 Λ := {
-    hd₁ := by omega
-    hd₂ := by omega
-    hbound := by omega
+  have hcard26 : (hemisphereEdges configE7_21_closest.σ configE7_21_closest.diag
+      configE7_21_closest.nerveEdge).card = 26 := by
+    have h := hemisphereEdges_card (by omega) configE7_21_closest.σ configE7_21_closest.planar
+      configE7_21_closest.diag configE7_21_closest.nerveEdge
+    have hd : nerveDeg configE7_21_closest.σ configE7_21_closest.diag
+        (nerveEdgeEndpoints configE7_21_closest.σ configE7_21_closest.diag
+          configE7_21_closest.nerveEdge).1 +
+        nerveDeg configE7_21_closest.σ configE7_21_closest.diag
+        (nerveEdgeEndpoints configE7_21_closest.σ configE7_21_closest.diag
+          configE7_21_closest.nerveEdge).2 = 14 := by decide +kernel
+    omega
+  have hnerve : NervePolyhedronHyp ((28032822531009273 : ℝ) / 1000000000000000)
+      configE7_21_closest.σ configE7_21_closest.diag configE7_21_closest.nerveEdge Λ := {
     exists_polyhedron := ⟨26 * catalanG, fun _ => Real.pi / 4, by linarith,
-      fun _ => ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩,
+      fun _ _ => ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩,
       by
         have hsub : Real.pi / 2 - Real.pi / 4 = Real.pi / 4 := by ring
-        simp only [hsub, ← two_mul, hpi4, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-          nsmul_eq_mul]
+        simp only [hsub, ← two_mul, hpi4, Finset.sum_const, nsmul_eq_mul, hcard26]
         norm_num⟩
   }
   have hbcb_eq : bcbUpper v3 v8 configE7_21_closest.sizes =

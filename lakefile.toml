@@ -1,4 +1,4 @@
-name = "knot_volume_determinant"
+name = "stable_knot_volume"
 version = "0.1.0"
 defaultTargets = ["KnotVolume", "Challenge", "Solution"]
 
