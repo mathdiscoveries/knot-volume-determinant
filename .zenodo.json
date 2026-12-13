@@ -6,7 +6,7 @@
     }
   ],
   "title": "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)",
-  "description": "Lean 4 + Mathlib formalization (knot-volume-determinant; 14 compared theorems, 1,265 explicitly listed declarations in KnotVolume/Verify.lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 14 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (knot-volume-determinant; 14 compared theorems, 1,265 explicitly listed declarations in KnotVolume/Verify.lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 14 intentional Palomar Comparator sorry placeholders). Proves unconditionally Tutte's counts R(7) = 408 and R(8) = 1,938, the algebraic and analytic bounds, the complete t = 7 map census and elimination sweep (with 300 numerical comparisons of externally reported SnapPy endpoints), and the t = 8 62-class census and first-stage coverage sweep into a recorded 717-part / 7,092-cell survivor table. Both knot volume-determinant inequalities (Theorems 1 and 2) remain conditional on external hyperbolic-geometry and diagram literature hypotheses and external SnapPy volume enclosures, and Theorem 2 also assumes external terminal placement expansion on the recorded 7,092-cell survivor table. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

@@ -30,11 +30,13 @@ external computation:
   (`h_mirror`, `h_mirror_vol`, `h_mirror_det`, `h_mirror_cross`);
 * volume bounds: Dehn filling (`h_dehn`), the decomposition of the augmented link complement
   into two copies of a right-angled polyhedron (`h_decomp`), the atomic orthoscheme bound
-  (`h_ortho`) over the combinatorially derived hemisphere edge set `hemisphereEdges`, Adams's
-  bigon-chain bound (`h_adams`);
+  (`h_ortho`) indexed by the combinatorial incidence set `hemisphereEdges` (interpreted externally
+  as edges of the geometric polyhedron), Adams's bigon-chain bound (`h_adams`);
 * Tutte's count of rooted nonseparable planar maps with 7 edges (`h_tutte`, stated for the maps
   of realized data, which is all the proof uses);
-* SnapPy's verified volume enclosures on the 300 knot rows left by the sweep (`h_snappy`).
+* the external hypothesis `h_snappy` that each knot's volume is enclosed by the externally reported
+  SnapPy rational upper endpoint on the 300 knot rows left by the sweep (the kernel sweep checks
+  only the rational endpoint inequalities `U / 10^6 < 2π log τ`).
 
 The elimination sweep itself is no longer a hypothesis.
 -/
@@ -44,8 +46,9 @@ The elimination sweep itself is no longer a hypothesis.
 namespace KnotVolume
 namespace Sweep
 
-/-- The rows left on class map `i` have even `τ` (they are links) or a SnapPy bound `U` with
-`U / 10^6 < 2π log τ`. -/
+/-- The rows left on class map `i` have even `τ` (they are links) or an externally reported SnapPy
+rational upper endpoint `U` with `U / 10^6 < 2π log τ` (geometric enclosure validity is assumed
+via `h_snappy` in Theorem 1). -/
 noncomputable def leftsOK (i : ℕ) : Bool :=
   (lefts7.getD i []).all fun x => x.2.2.all fun row =>
     decide (tauL (rep7 i) x.1 (rowFun row) % 2 = 0) ||

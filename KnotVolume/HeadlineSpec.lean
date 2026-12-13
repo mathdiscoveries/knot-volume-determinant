@@ -110,10 +110,11 @@ Given Tutte's rooted map count `TutteCountSeven` (`rootedPNSCount 7 = 408`):
    `Sweep.rep7Tables`;
 2. Every twist-reduced 7-edge Tait datum `X` on any of those 18 class maps with positive twist
    sizes, single crossings labelled `.bundle`, and at least 17 crossings is eliminated in the Lean 4
-   kernel by the nerve bound (with explicit hemisphere edge set cardinality `6 * 7 - 2 - D`),
+   kernel by the nerve bound (with combinatorial hemisphere-edge incidence set cardinality `6 * 7 - 2 - D`),
    Adams's bigon-chain bound, multi-component link parity (`X.tau % 2 = 0 ∧ linkComponentCount X ≠ 1`),
-   or one of the 300 residual knot entries of `Sweep.snappy7` whose certified upper bound is
-   strictly below `2π log τ(X)`. -/
+   or one of the 300 residual knot entries of `Sweep.snappy7` whose externally reported rational
+   upper endpoint `s.2.2.2 / 10^6` is strictly below `2π log τ(X)` (numerical endpoint comparison
+   only; geometric SnapPy enclosure validity is assumed via `h_snappy` in Theorem 1). -/
 theorem prop_t7_reduction (h_tutte : TutteCountSeven) (σ : Equiv.Perm (Dart 7))
     (h_planar : PlanarNonsep σ) :
     (∃ i < 18, ∃ op < 4, ∃ f : Equiv.Perm (Dart 7),
@@ -308,10 +309,11 @@ Given Tutte's rooted map count `TutteCountEight` (`rootedPNSCount 8 = 1938`):
    `Sweep.rep8Tables`;
 2. Every twist-reduced 8-edge Tait datum `X` on any of those 62 class maps with positive twist
    sizes, single crossings labelled `.bundle`, and at least 17 crossings is eliminated in the Lean 4
-   kernel by the nerve bound (with explicit hemisphere edge set cardinality `6 * 8 - 2 - D`),
+   kernel by the nerve bound (with combinatorial hemisphere-edge incidence set cardinality `6 * 8 - 2 - D`),
    by Adams's bigon-chain bound, or lowers to a critical cell `a₀` whose part `(i, lab, S₁)` and
-   free-size multiset appear among the 717 survivor parts / 7,092 survivor critical cells recorded
-   in `Sweep.survivorParts8` and `Sweep.survivorCellGroups8`. -/
+   free-size multiset appear in the recorded 717-part / 7,092-cell survivor table in
+   `Sweep.survivorParts8` and `Sweep.survivorCellGroups8` (a coverage guarantee; 7,092 is the
+   table size and an upper bound on undecided cells). -/
 theorem prop_t8_first_stage (h_tutte : TutteCountEight) (σ : Equiv.Perm (Dart 8))
     (h_planar : PlanarNonsep σ) :
     (∃ i < 62, ∃ op < 4, ∃ f : Equiv.Perm (Dart 8),
