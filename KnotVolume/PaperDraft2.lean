@@ -161,22 +161,26 @@ Complete pure-kernel verification of:
    of the recorded counts only; the sweep's formal guarantee is the coverage statement of
    `prop_t7_reduction` / `prop_t8_first_stage`, not an exact classification of survivors.
    For every `Λ` satisfying only the normalization `2 * Λ (π / 4) = catalanG`, the last conjunct
-   asserts the existence of a carrier type with a distinguished point, invariant maps, a
-   representation relation into `TwistReducedConfig`, and residual data satisfying the
-   configuration-dependent premises (representation, volume-bound, sweep, and residual clauses)
-   of `paper_thm1_tj7_conditional` (`t = 7`) and the corresponding `t = 8` configuration-level
-   premises, with the stated numerical invariants at the point; it does not supply the analytic
-   derivative law `HasDerivAt Λ (-log (2 sin u)) u` required by the assembly theorems (which can
-   fail for an arbitrary normalized `Λ` such as a constant function; see
-   `KnotVolume/RelabelInv.lean`, `lobachevskyFn`, `lobachevskyFn_deriv`, and `lobachevskyFn_pi4`
-   for a concrete `Λ` satisfying both analytic requirements). The statement exposes only this
-   existence: it does not assert that the carrier is finite, nor that the representing
-   configurations are the `E7.21` / `E8.76` maps. (The proof builds its witnesses on `Unit` from
-   `E7.21` and `E8.76` with their recorded volume upper endpoints, but those are properties of the
-   proof term, not of the compared statement.) `TwistReducedConfig` is a weaker combinatorial
-   record that does not itself enforce `twistReduced = true`, so these bundles are not the premise
-   lists of the headline knot theorems `thm_tj7` and `paper_thm2_tj8_conditional`, which
-   separately require `h_twist_reduced`. -/
+   asserts two separately quantified existence claims: there exists a carrier type with its own
+   invariant maps, representation relation into `TwistReducedConfig 7`, residual data, and
+   distinguished point satisfying the `t = 7` configuration-dependent premises (representation,
+   volume-bound, sweep, and residual clauses) of `paper_thm1_tj7_conditional` with the stated
+   `t = 7` numerical invariants at the distinguished point, and separately there exists a carrier
+   type with its own invariant maps, representation relation into `TwistReducedConfig 8` (including
+   `linkComponentCount cfg.toTaitDatum = 1`), residual data, and distinguished point satisfying the
+   corresponding `t = 8` configuration-dependent premises with the stated `t = 8` numerical
+   invariants at its distinguished point. Neither clause supplies the analytic derivative law
+   `HasDerivAt Λ (-log (2 sin u)) u` required by the assembly theorems (which can fail for an
+   arbitrary normalized `Λ` such as a constant function; see `KnotVolume/RelabelInv.lean`,
+   `lobachevskyFn`, `lobachevskyFn_deriv`, and `lobachevskyFn_pi4` for a concrete `Λ` satisfying
+   both analytic requirements). The statement exposes only these two separate existence claims: it
+   does not assert that either carrier is finite or a singleton, nor that the representing
+   configurations are the `E7.21` / `E8.76` maps. (The proof builds each witness on `Unit` from
+   `E7.21` and `E8.76` respectively with their recorded volume upper endpoints, but those are
+   properties of the proof term, not of the compared statement.) `TwistReducedConfig` is a weaker
+   combinatorial record that does not itself enforce `twistReduced = true`, so these bundles are
+   not the premise lists of the headline knot theorems `thm_tj7` and `paper_thm2_tj8_conditional`,
+   which separately require `h_twist_reduced`. -/
 theorem paper_prop3_kernel_checks :
     (∀ (Λ : ℝ → ℝ),
       (∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u) →
