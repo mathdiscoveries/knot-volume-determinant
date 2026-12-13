@@ -12,20 +12,29 @@ public import KnotVolume.TutteCount
 import Mathlib.Tactic
 
 /-!
-# Headline Pure-Kernel Statements for `t = 7` (`prop_t7_reduction` and `thm_tj7`)
+# Headline Pure-Kernel Statements for `t = 7` and `t = 8`
 
-Exposes the two `t = 7` headline theorems with a compact, transparent definition surface:
-* `TutteCountSeven` / `TutteCountEight`: Tutte's rooted nonseparable planar map counts
+Exposes the compared census, elimination-sweep, and conditional knot-inequality theorems with a
+compact, transparent definition surface:
+* `TutteCountSeven` / `TutteCountEight`: Tutte's global rooted nonseparable planar map counts
   `rootedPNSCount 7 = 408` and `rootedPNSCount 8 = 1938` (proved unconditionally in
   `KnotVolume.TutteCount` and exposed as `tutteCountSeven` and `tutteCountEight`);
-* `MatchesRepTable i σ`: the rotation system `σ` matches the `i`-th class-map dart table in
-  `Sweep.rep7Tables`;
-* `prop_t7_reduction`: pure-kernel completeness of the 18-class census and complete pure-kernel
-  elimination of all admissible 7-edge Tait data with `c ≥ 17` down to the 300 residual knot
-  entries of `Sweep.snappy7`;
-* `thm_tj7`: every alternating hyperbolic knot with 7 twist regions and at least 17 crossings
-  satisfies `vol(K) < 2π log det(K)`, with the entire `t = 7` elimination sweep discharged in the
-  Lean 4 kernel (`Sweep.checks7`).
+* `MatchesRepTable i σ` / `MatchesRepTable8 i σ`: the rotation system `σ` matches the `i`-th
+  class-map dart table in `Sweep.rep7Tables` / `Sweep.rep8Tables`;
+* `prop_t7_reduction` / `prop_t7_reduction_unconditional`: pure-kernel completeness of the
+  18-class census and complete pure-kernel elimination of all twist-reduced 7-edge Tait data
+  with `c ≥ 17` down to the 300 recorded rational upper endpoints in `Sweep.snappy7`;
+* `prop_t8_first_stage` / `prop_t8_first_stage_unconditional`: pure-kernel completeness of the
+  62-class census and grouped first-stage coverage into the 717-part / 7,092-cell survivor table
+  (`Sweep.survivorParts8` / `Sweep.survivorCellGroups8`);
+* `thm_tj7` / `thm_tj7_unconditional_census`: **conditional** `t = 7` knot-inequality assembly —
+  assuming the disclosed diagram-realization and hyperbolic-geometry premises (`h_diagram`..`h_adams`),
+  the external SnapPy volume-enclosure premise `h_snappy` on the 300 recorded `Sweep.snappy7`
+  entries, and (in `thm_tj7`) `TutteCountSeven` (discharged unconditionally in
+  `thm_tj7_unconditional_census` via `tutteCountSeven`), every `K` with `twistNumber K = 7` and
+  `17 ≤ crossingNumber K` satisfies `vol K < 2π log (det K)` (the 7-edge census and elimination
+  sweep `Sweep.checks7` are discharged in the Lean 4 kernel; the geometric inequality itself
+  remains conditional on those disclosed premises).
 -/
 
 @[expose] public section
@@ -186,15 +195,15 @@ theorem prop_t7_reduction (h_tutte : TutteCountSeven) (σ : Equiv.Perm (Dart 7))
         refine Or.inr (Or.inr (Or.inr ⟨s, hs, hs1, ?_, hs3.symm, Sweep.floorCert_sound hs4⟩))
         rw [hs2, hxl]
 
-/-- **Theorem 1 (`thm:tj7`, kernel-checked elimination sweep)**:
-Every alternating hyperbolic knot `K` with 7 twist regions and at least 17 crossings satisfies
-`vol(K) < 2π log det(K)`, conditional only on atomic external hypotheses (Tait diagram
-realization with primitive twist-reducedness and 1-component knot condition, hyperbolic Dehn
-filling, polyhedral decomposition, atomic orthoscheme bound over `hemisphereEdges`, Adams's
-bigon-chain bound, Tutte's 7-edge rooted map count `TutteCountSeven`, and SnapPy's verified
-volume upper bounds on the 300 residual knot entries of `Sweep.snappy7`). Both `Admissible`,
-`Odd (det K)`, the hemisphere edge count `6 * 7 - 2 - D`, and the entire 7-twist elimination
-sweep are proved in the Lean 4 kernel (`Sweep.checks7`). -/
+/-- **Theorem 1 (`thm:tj7`, conditional assembly with kernel-checked elimination sweep)**:
+Conditional on the disclosed diagram-realization premises (`h_diagram`..`h_mirror_cross`),
+hyperbolic-geometry premises (`h_dehn`, `h_decomp`, atomic orthoscheme bound `h_ortho` over
+`hemisphereEdges`, Adams's bigon-chain bound `h_adams`), Tutte's 7-edge global rooted map count
+`TutteCountSeven`, and the external SnapPy volume-enclosure premise `h_snappy` on the 300
+recorded entries of `Sweep.snappy7`, every `K` with `twistNumber K = 7` and `17 ≤ crossingNumber K`
+satisfies `vol K < 2π log (det K)`. Inside the Lean 4 kernel, `Admissible`, `Odd (det K)`, the
+hemisphere-edge incidence count `6 * 7 - 2 - D`, and the entire 7-twist elimination sweep
+(`Sweep.checks7`) are proved unconditionally. -/
 theorem thm_tj7 {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
     (Realizes : Knot → TaitDatum 7 → Prop) (mirrorKnot : Knot → Knot)
@@ -450,8 +459,12 @@ theorem prop_t8_first_stage_unconditional (σ : Equiv.Perm (Dart 8))
             (cell ++ List.replicate S₁.card 1).Perm (List.ofFn a₀)) :=
   prop_t8_first_stage tutteCountEight σ h_planar
 
-/-- Theorem 1 (`thm:tj7`) with unconditional 7-edge rooted-map census: discharges
-`TutteCountSeven` inside the Lean 4 kernel via `tutteCountSeven`. -/
+/-- **Conditional Theorem 1 (`thm:tj7`) with unconditional 7-edge rooted-map census**:
+Discharges `TutteCountSeven` inside the Lean 4 kernel via `tutteCountSeven`; assuming the
+disclosed diagram-realization and hyperbolic-geometry premises (`h_diagram`..`h_adams`) and the
+external SnapPy volume-enclosure premise `h_snappy` on the 300 recorded `Sweep.snappy7` entries,
+derives `vol K < 2π log (det K)` for every `K` with `twistNumber K = 7` and
+`17 ≤ crossingNumber K`. -/
 theorem thm_tj7_unconditional_census {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
     (Realizes : Knot → TaitDatum 7 → Prop) (mirrorKnot : Knot → Knot)

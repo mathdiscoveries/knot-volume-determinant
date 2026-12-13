@@ -16,10 +16,13 @@ Pure-kernel alignment theorems for `KnotVolume`:
 - `paper_lem2_tau_bounds` (Lemma 4, `lem:tau-bounds`, 100% unconditional)
 - `paper_lem3_critical_lowering` (Lemma 5, `lem:critical-lowering`, 100% unconditional)
 - `paper_prop3_kernel_checks` (Proposition 9, `prop:kernel-checks`, 100% unconditional)
-- `paper_thm1_tj7_conditional` (configuration-level `t = 7` conditional assembly)
-- `paper_thm2_tj8_conditional` (Theorem 2, `thm:tj8`, composing pure-kernel `prop_t8_first_stage`
-  directly on primitive 8-edge Tait data and narrowing terminal expansion strictly to the 7,092
-  survivor entries of `Sweep.survivorParts8` / `Sweep.survivorCellGroups8`)
+- `paper_thm1_tj7_conditional` (legacy configuration-level `t = 7` conditional assembly)
+- `paper_thm2_tj8_conditional` / `paper_thm2_tj8_unconditional_census` (Theorem 2, `thm:tj8`,
+  conditional knot-inequality assembly assuming diagram-realization and hyperbolic-geometry
+  premises, external terminal-expansion `h_terminal` narrowed to the 717-part / 7,092-cell
+  survivor table of `Sweep.survivorParts8` / `Sweep.survivorCellGroups8`, and external volume
+  enclosures on `Residual8`, composing pure-kernel `prop_t8_first_stage` — and, in the
+  unconditional-census wrapper, `tutteCountEight` — inside Lean 4)
 -/
 
 @[expose] public section
@@ -719,17 +722,20 @@ theorem paper_thm1_tj7_conditional {Knot : Type}
     rw [hdet]
     exact lt_of_le_of_lt h1 h2
 
-/-- **Theorem 2 (`thm:tj8`, pure-kernel first-stage composition + narrowed terminal certificate)**:
-Every alternating hyperbolic knot `K` with `8` twist regions and at least `17` crossings satisfies
+/-- **Conditional Theorem 2 (`thm:tj8`, pure-kernel first-stage composition + narrowed terminal
+certificate)**: Conditional on the disclosed diagram-realization premises
+(`h_diagram`..`h_mirror_cross`), hyperbolic-geometry premises (`h_dehn`, `h_decomp`, atomic
+orthoscheme bound `h_ortho` over `hemisphereEdges`, Adams's bigon-chain bound `h_adams`),
+Tutte's 8-edge global rooted-map count `TutteCountEight`, the external terminal-expansion
+premise `h_terminal` narrowed to the recorded 717-part / 7,092-cell survivor table
+(`Sweep.survivorParts8` / `Sweep.survivorCellGroups8`), and the separated external SnapPy
+volume-enclosure (`hsnappy_enclose`) and upper-end comparison (`hsnappy_bound`) premises on
+`Residual8`, every `K` with `twistNumber K = 8` and `17 ≤ crossingNumber K` satisfies
 `vol K < 2π log (det K)`. Inside the Lean 4 kernel, `prop_t8_first_stage` transports any realized
 8-edge Tait datum to one of the 62 canonical class maps (`Sweep.rep8Tables`) via `h_relabel`,
 `h_dual`, and `h_mirror`, derives `Odd X'.tau` from `linkComponentCount X' = 1` via
-`odd_tau_iff_linkComponentCount_eq_one`, and discharges the nerve-bound branch (via
-`lem_nerve_bound`, `h_dehn`, `h_decomp`, `h_ortho`) and Adams's bigon-chain branch (via `h_adams`).
-The external terminal-expansion hypothesis `h_terminal` is invoked strictly on the `7,092` survivor
-critical cells recorded in `Sweep.survivorParts8` and `Sweep.survivorCellGroups8`, followed by
-separated SnapPy volume enclosure (`hsnappy_enclose`) and upper-end comparison (`hsnappy_bound`)
-on `Residual8`. -/
+`odd_tau_iff_linkComponentCount_eq_one`, and discharges the nerve-bound and Adams bigon-chain
+branches outside the recorded survivor table. -/
 theorem paper_thm2_tj8_conditional {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
     (Realizes : Knot → TaitDatum 8 → Prop) (mirrorKnot : Knot → Knot)
@@ -857,8 +863,13 @@ theorem paper_thm2_tj8_conditional {Knot : Type}
     · rw [hdet₂]
       exact lt_of_le_of_lt (hsnappy_enclose K₂ X₂ hX₂ hres) (hsnappy_bound X₂ hres)
 
-/-- Theorem 2 (`thm:tj8`) with unconditional 8-edge rooted-map census: discharges
-`TutteCountEight` inside the Lean 4 kernel via `tutteCountEight`. -/
+/-- **Conditional Theorem 2 (`thm:tj8`) with unconditional 8-edge rooted-map census**:
+Discharges `TutteCountEight` inside the Lean 4 kernel via `tutteCountEight`; assuming the
+disclosed diagram-realization and hyperbolic-geometry premises (`h_diagram`..`h_adams`), the
+external terminal-expansion premise `h_terminal` on the recorded 717-part / 7,092-cell survivor
+table, and the separated external volume-enclosure (`hsnappy_enclose`) and upper-end comparison
+(`hsnappy_bound`) premises on `Residual8`, derives `vol K < 2π log (det K)` for every `K` with
+`twistNumber K = 8` and `17 ≤ crossingNumber K`. -/
 theorem paper_thm2_tj8_unconditional_census {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
     (Realizes : Knot → TaitDatum 8 → Prop) (mirrorKnot : Knot → Knot)

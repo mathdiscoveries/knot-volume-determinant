@@ -11,12 +11,12 @@ public import KnotVolume.SnapPy7
 import Mathlib.Tactic
 
 /-!
-# Theorem 1 (T_J = 7) from the kernel checks and atomic external hypotheses
+# Conditional Theorem 1 (`T_J = 7`) Helper from Kernel Checks and Atomic External Premises
 
-`thm_tj7_of_checks`: given the kernel checks of the t = 7 sweep (`Checks7`, proved by
-`decide +kernel` in `Sweep7Checks`), every knot with 7 twist regions and at least 17 crossings
-satisfies `vol < 2π log det`, under hypotheses that are each one external theorem or one
-external computation:
+`thm_tj7_of_checks`: conditional on the diagram-realization, hyperbolic-geometry, global
+Tutte-count, and external SnapPy volume-enclosure premises below, combines the kernel checks of
+the `t = 7` sweep (`Checks7`, proved by `decide +kernel` in `Sweep7Checks`) to derive
+`vol K < 2π log (det K)` for every `K` with 7 twist regions and at least 17 crossings:
 
 * knot diagrams (not in Mathlib): a knot with twist number 7 is realized by a 7-edge Tait datum
   (`h_diagram`); every realizing datum is a nonseparable planar map (`h_planar`), with positive
@@ -32,8 +32,12 @@ external computation:
   into two copies of a right-angled polyhedron (`h_decomp`), the atomic orthoscheme bound
   (`h_ortho`) indexed by the combinatorial incidence set `hemisphereEdges` (interpreted externally
   as edges of the geometric polyhedron), Adams's bigon-chain bound (`h_adams`);
-* Tutte's count of rooted nonseparable planar maps with 7 edges (`h_tutte`, stated for the maps
-  of realized data, which is all the proof uses);
+* Tutte's global rooted-map count (`h_tutte : ∀ K X, Realizes K X → rootedPNSCount 7 = 408`):
+  although a realized datum `(K, X)` triggers the implication, its conclusion
+  `rootedPNSCount 7 = 408` is the global count of all rooted nonseparable planar maps with
+  7 edges (not merely maps of realized data), and that global count is what supplies
+  exhaustiveness of the 18-class list in `census7_complete` (proved unconditionally as
+  `KnotVolume.tutteCountSeven` and discharged in `thm_tj7_unconditional_census`);
 * the external hypothesis `h_snappy` that each knot's volume is enclosed by the externally reported
   SnapPy rational upper endpoint on the 300 knot rows left by the sweep (the kernel sweep checks
   only the rational endpoint inequalities `U / 10^6 < 2π log τ`).
@@ -115,7 +119,12 @@ theorem reduce_to_rep {Knot : Type} (crossingNumber det : Knot → ℕ) (vol : K
       rw [mirrorPerm_mirrorPerm, dualPerm_dualPerm]
   exact ⟨c.1, hbd.1, key c.2.1 hbd.2 _ (h_relabel K X f hf hX) hσ1⟩
 
-/-- **Theorem 1 (`thm:tj7`) from the kernel checks.** -/
+/-- **Conditional Theorem 1 (`thm:tj7`) helper from the kernel checks (`Checks7`)**:
+Conditional on the disclosed diagram-realization, hyperbolic-geometry, global Tutte-count
+(`h_tutte`, triggered by a realized datum and concluding `rootedPNSCount 7 = 408` for all rooted
+nonseparable 7-edge planar maps), and external SnapPy volume-enclosure (`h_snappy`) premises,
+derives `vol K < 2π log (det K)` for every `K` with `twistNumber K = 7` and
+`17 ≤ crossingNumber K`. -/
 theorem thm_tj7_of_checks (hchk : Checks7) {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
     (Realizes : Knot → TaitDatum 7 → Prop) (mirrorKnot : Knot → Knot)
