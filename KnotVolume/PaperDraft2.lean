@@ -138,8 +138,13 @@ Complete pure-kernel verification of:
 2. Certified enclosures for `G`, `v₈ = 4G`, `v₃` (Dirichlet series), `exp(G/π)`, and
    `exp(v₃/π)`, and all 25 exact nerve thresholds `B_t(D)` for `t ∈ {5, 6, 7, 8}` with
    integer-distance margins `> 0.1389` (`t = 7`) and `> 0.0809` (`t = 8`);
-3. General Tutte divisibility (`∀ E ≥ 2`), exact counts `R(2..8) = 1, 2, 6, 22, 91, 408, 1938`,
-   and the recorded 16-entry `E = 6` orbit-stabilizer sum (`91`) with negative control #1;
+3. General divisibility (`∀ E ≥ 2`) and formula evaluation of Tutte's factorial expression
+   `tutteRooted 2..8 = 1, 2, 6, 22, 91, 408, 1938` (separate from the compared map-cardinality
+   theorems `tutteCountSeven` and `tutteCountEight`, which prove `rootedPNSCount 7 = 408` and
+   `rootedPNSCount 8 = 1938`), plus arithmetic on a recorded 16-entry list of `E = 6`
+   automorphism orders whose `12 / a` sum equals `tutteRooted 6 = 91` and breaks equality upon
+   dropping the leading entry (arithmetic on the literal list only; does not certify `E = 6`
+   map-census completeness or identify the leading entry with `K₄`);
 4. General `t`-bond formula and worked 7-bond (`τ = 1,024`, negative control #2) and 8-bond
    (`τ = 1,472`, even) checks;
 5. Exact residual witness maps `E7.21` (`24` trees, `τ = 1855, 1845, 1372`, recorded ratio
@@ -151,22 +156,27 @@ Complete pure-kernel verification of:
    and recorded `E8.143` numeral/ratio arithmetic (`Odd 6897`, ratio in `(0.64295, 0.64305)`);
 6. 17 arithmetic identities on recorded sweep tallies (`t = 6, 7, 8`), Burton Theorem 5.1
    thresholds (`16,178`, `81,399`) proved directly for Burton's exact algebraic root
-   `γ > 0, γ^5 = (γ + 1)^2`, and satisfiability (non-vacuity) of the configuration-level
-   `TwistReducedConfig` hypotheses on pointed models. The tally identities check the arithmetic
+   `γ > 0, γ^5 = (γ + 1)^2`, and satisfiability of the configuration-dependent
+   `TwistReducedConfig` premises on pointed models. The tally identities check the arithmetic
    of the recorded counts only; the sweep's formal guarantee is the coverage statement of
    `prop_t7_reduction` / `prop_t8_first_stage`, not an exact classification of survivors.
-   For every normalized `Λ`, the last conjunct asserts the existence of a carrier type with a
-   distinguished point, invariant maps, a representation relation into `TwistReducedConfig`,
-   and residual data satisfying the premise bundle of `paper_thm1_tj7_conditional` (`t = 7`)
-   and the configuration-level `t = 8` bundle, with the stated numerical invariants at the
-   point. The statement exposes only this existence: it does not assert that the carrier is
-   finite, nor that the representing configurations are the `E7.21` / `E8.76` maps. (The proof
-   builds its witnesses on `Unit` from `E7.21` and `E8.76` with their recorded volume upper
-   endpoints, but those are properties of the proof term, not of the compared statement.)
-   `TwistReducedConfig` is a weaker combinatorial record that does not itself enforce
-   `twistReduced = true`, so these bundles are not the premise lists of the headline knot
-   theorems `thm_tj7` and `paper_thm2_tj8_conditional`, which separately require
-   `h_twist_reduced`. -/
+   For every `Λ` satisfying only the normalization `2 * Λ (π / 4) = catalanG`, the last conjunct
+   asserts the existence of a carrier type with a distinguished point, invariant maps, a
+   representation relation into `TwistReducedConfig`, and residual data satisfying the
+   configuration-dependent premises (representation, volume-bound, sweep, and residual clauses)
+   of `paper_thm1_tj7_conditional` (`t = 7`) and the corresponding `t = 8` configuration-level
+   premises, with the stated numerical invariants at the point; it does not supply the analytic
+   derivative law `HasDerivAt Λ (-log (2 sin u)) u` required by the assembly theorems (which can
+   fail for an arbitrary normalized `Λ` such as a constant function; see
+   `KnotVolume/RelabelInv.lean`, `lobachevskyFn`, `lobachevskyFn_deriv`, and `lobachevskyFn_pi4`
+   for a concrete `Λ` satisfying both analytic requirements). The statement exposes only this
+   existence: it does not assert that the carrier is finite, nor that the representing
+   configurations are the `E7.21` / `E8.76` maps. (The proof builds its witnesses on `Unit` from
+   `E7.21` and `E8.76` with their recorded volume upper endpoints, but those are properties of the
+   proof term, not of the compared statement.) `TwistReducedConfig` is a weaker combinatorial
+   record that does not itself enforce `twistReduced = true`, so these bundles are not the premise
+   lists of the headline knot theorems `thm_tj7` and `paper_thm2_tj8_conditional`, which
+   separately require `h_twist_reduced`. -/
 theorem paper_prop3_kernel_checks :
     (∀ (Λ : ℝ → ℝ),
       (∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u) →

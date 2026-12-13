@@ -18,10 +18,15 @@ import Mathlib.Tactic
 combinatorial, topological, exact-arithmetic, and reflection-symmetry checks from the companion
 manuscript (external hyperbolic volume computations remain outside Lean; see `BARRIERS.md`):
 
-1. **Tutte's rooted nonseparable planar map formula (`eq:tutte`)**:
+1. **Tutte's factorial formula (`eq:tutte`) and `E = 6` automorphism-order arithmetic**:
    - General exact divisibility theorem `tutte_dvd_all : ∀ E ≥ 2, E! * (2E - 1)! ∣ 2 * (3E - 3)!`,
-   - Exact counts `R(2..8) = 1, 2, 6, 22, 91, 408, 1938`,
-   - `E = 6` orbit-stabilizer sum `∑_{16 sensed maps} 12 / |Aut⁺| = 91` and negative control #1.
+   - Formula evaluations `tutteRooted 2..8 = 1, 2, 6, 22, 91, 408, 1938` (formula evaluation only;
+     the rooted nonseparable planar map cardinalities `rootedPNSCount 7 = 408` and
+     `rootedPNSCount 8 = 1938` are proved separately in `KnotVolume/TutteCount.lean` as
+     `tutteCountSeven` and `tutteCountEight`),
+   - Arithmetic on a recorded 16-entry `E = 6` automorphism-order list (`∑ 12 / a = tutteRooted 6 = 91`,
+     and dropping the leading entry breaks equality; does not certify `E = 6` map-census
+     completeness or identify the leading entry with `K₄`).
 2. **General `t`-bond spanning-tree formula and worked 7-bond / 8-bond examples**:
    - Exact theorem `bondGraph_weightedTau_all_paths` for all `t ≥ 1`,
    - 7-bond `(5,2,2,2,2,2,2)`: `τ = 1024`, `BCB < 2π log τ < nerve(D=11)`, `1024 ≤ B_7(11) = 4699`,
@@ -127,8 +132,10 @@ theorem tutte_dvd_all (E : ℕ) (hE : 2 ≤ E) :
     zify [hle] at hrec ⊢
     linarith
 
-/-- Exact Tutte rooted nonseparable planar map counts for `E = 2..8`:
-`1, 2, 6, 22, 91, 408, 1938`. -/
+/-- Evaluation of Tutte's factorial formula `tutteRooted E = 2(3E-3)! / (E!(2E-1)!)` for
+`E = 2..8`: `1, 2, 6, 22, 91, 408, 1938` (formula evaluation only; the actual rooted nonseparable
+planar map cardinalities `rootedPNSCount 7 = 408` and `rootedPNSCount 8 = 1938` are proved
+separately in `KnotVolume/TutteCount.lean` as `tutteCountSeven` and `tutteCountEight`). -/
 theorem tutteRooted_values :
     tutteRooted 2 = 1 ∧
     tutteRooted 3 = 2 ∧
@@ -139,8 +146,10 @@ theorem tutteRooted_values :
     tutteRooted 8 = 1938 := by
   decide
 
-/-- `E = 6` orbit-stabilizer sum over all 16 sensed nonseparable planar maps (`∑ 12 / |Aut⁺| = 91`)
-and negative mutation control #1 (dropping `K₄`, 1 rooting, breaks Tutte completeness `91`). -/
+/-- Arithmetic on a recorded 16-entry list of `E = 6` automorphism orders: the `12 / a` sum
+equals `tutteRooted 6 = 91`, and dropping the leading entry breaks equality (arithmetic on the
+literal list only; does not certify `E = 6` map-census completeness or identify the leading entry
+with `K₄`). -/
 theorem tutte_e6_orbit_sum_and_fault1 :
     let aut6 : List ℕ := [12, 12, 2, 1, 6, 2, 2, 4, 1, 12, 2, 1, 6, 2, 4, 1]
     aut6.length = 16 ∧
