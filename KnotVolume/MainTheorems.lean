@@ -9,31 +9,32 @@ public import KnotVolume.TutteAndWitnesses
 import Mathlib.Tactic
 
 /-!
-# Main Theorems (`thm:tj7`, `thm:tj8`, `prop:t7-reduction`, `prop:t8-reduction`):
-# Atomic External-Hypothesis Assembly & Hypothesis-Satisfiability Witnesses
+# Legacy Configuration-Level Assembly (`TwistReducedConfig`) & Satisfiability Witness
 
-Assembles the full proof architecture of `papers/knot-volume-determinant/draft1/` in pure-kernel
-Lean 4 by chaining **Lemma 1 (`lem_nerve_bound`)**, **Lemma 2 (`lem_tau_bounds`)**, and
-**Lemma 3 (`lem_critical_lowering`)** with **strictly atomic external hypotheses** (each
-corresponding 1-to-1 to either an external published theorem not in Mathlib or an irreducible
-external compute certificate):
+Retains the earlier `draft1` configuration-level assembly over `AlternatingHyperbolicKnot` and
+`TwistReducedConfig` (note `TwistReducedConfig` does not itself enforce `twistReduced = true`;
+the compared headline knot theorems live in `KnotVolume/HeadlineSpec.lean` /
+`KnotVolume/Headline7.lean` (`thm_tj7`, `thm_tj7_unconditional_census`) and
+`KnotVolume/PaperDraft2.lean` (`paper_thm2_tj8_conditional`,
+`paper_thm2_tj8_unconditional_census`), and the unconditional rooted-map census counts live in
+`KnotVolume/TutteCount.lean` (`tutteCountSeven`, `tutteCountEight`)):
 
-1. `TwistReducedConfig` & `TwistReducedAtlasHyp`: Menasco / Lackenby (2004) / FKP (2008) /
-   Stoimenow (2007) reduction to a connected, loopless, bridgeless `t`-edge plane map `H` with
-   `det(K) = τ(H, s, a)` and `∑ a_e = c(K)`.
-2. `NervePolyhedronHyp` (from `ConstantsAndNerve.lean`) + `AdamsBCB_Hyp`: FKP (2019),
-   Lackenby (2004) appendix, Atkinson (2009) / ABEV (2023), and Adams (2017, Thm. 3.1).
-3. `EliminationSweepCert`: External Tutte-complete cell-elimination certificate (`t = 7`:
-   recorded tally 351,521/351,593 cells; `t = 8`: recorded tally 4,860,736/4,867,828 cells) covering all `c ≥ 17` knot
-   configurations into (a) Bound-A / Bound-B critical-cell decisions (lifted in Lean by Lemmas 2–3),
-   (b) upward-expansion decisions (lifted in Lean by Lemma 3), or (c) finite residual knot lists.
-4. `SnapPyEnclosureCert`: The explicit software trust condition stated in Theorems 1 and 2 —
-   that SnapPy's verified volume computation encloses `vol(K)` below `vol_hi < 2π log det(K)`
-   on every residual knot.
+1. `TwistReducedConfig` & `TwistReducedAtlasHyp`: abstract configuration-record hypothesis
+   assigning a `TwistReducedConfig t` (connected, loopless, bridgeless `t`-edge plane map `H`
+   with `det(K) = τ(H, s, a)` and `∑ a_e = c(K)`).
+2. `NervePolyhedronHyp` (from `ConstantsAndNerve.lean`, indexed by the combinatorially defined
+   `hemisphereEdges` interpreted externally as polyhedron edges) + `PublishedVolumeBoundsHyp`:
+   polyhedral orthoscheme bound and Adams's conservative bigon-chain bound (`bcbUpper`).
+3. `EliminationSweepCert`: abstract coverage predicate into a supplied residual set
+   `Residual : Set (TwistReducedConfig t)` (either Bounds A/B on a lowered critical cell,
+   an upward-expansion decision, or membership in `Residual`; finiteness and knot membership of
+   `Residual` are not enforced by `EliminationSweepCert` itself and belong to separate
+   certificates where established).
+4. `SnapPyEnclosureCert`: supplied upper-bound hypothesis `K.vol ≤ vol_hi < 2π log K.det` on
+   configurations in `Residual`.
 
-ZERO original algebraic, analytical, or combinatorial glue is hidden inside any hypothesis.
-We also construct an explicit **hypothesis-satisfiability witness** (`external_hypotheses_nonvacuous`)
-confirming the hypothesis bundle is satisfiable.
+We also construct an explicit configuration-level witness (`external_hypotheses_nonvacuous`) on
+the supplied `E7.21` parameter tuple for any `Λ` with `2 * Λ (π / 4) = catalanG`.
 -/
 
 @[expose] public section
@@ -138,20 +139,22 @@ theorem TwistReducedConfig.odd_tau_of_linkComponentCount_eq_one {t : ℕ}
   rw [← cfg.toTaitDatum_tau]
   exact (odd_tau_iff_linkComponentCount_eq_one ht cfg.toTaitDatum cfg.planar).mpr hknot
 
-/-- **Atomic External Hypothesis 1 (Menasco + Lackenby 2004 + FKP 2008 + Stoimenow 2007)**:
-Every alternating hyperbolic knot `K` with `T_J(K) = t` and `c(K) ≥ 17` admits a twist-reduced
-configuration `cfg` on a connected, loopless, bridgeless `t`-edge plane map with
-`cfg.crossings = K.crossingNumber` and `K.det = cfg.tau`. -/
+/-- **Legacy Configuration-Level Hypothesis 1 (`TwistReducedAtlasHyp`)**:
+Asserts that `K` has `K.twistNumber = t`, `17 ≤ K.crossingNumber`, and admits a
+`TwistReducedConfig t` record `cfg` on a connected, loopless, bridgeless `t`-edge plane map with
+`cfg.crossings = K.crossingNumber` and `K.det = cfg.tau`. (Note `TwistReducedConfig` does not
+itself enforce `twistReduced = true`.) -/
 structure TwistReducedAtlasHyp (t : ℕ) (K : AlternatingHyperbolicKnot) : Prop where
   ht : K.twistNumber = t
   hc : 17 ≤ K.crossingNumber
   exists_config : ∃ cfg : TwistReducedConfig t,
     cfg.crossings = K.crossingNumber ∧ K.det = cfg.tau
 
-/-- **Atomic External Hypothesis 2 (FKP 2019 + Lackenby 2004 + Atkinson 2009 / ABEV 2023 +
-Adams 2017 Thm. 3.1)**: For any alternating hyperbolic knot `K` represented by a twist-reduced
-configuration `cfg`, both the polyhedral orthoscheme bound (`NervePolyhedronHyp`) and Adams's
-conservative bigon-chain bound (`bcbUpper`) hold. -/
+/-- **Legacy Configuration-Level Hypothesis 2 (`PublishedVolumeBoundsHyp`)**:
+For `K` paired with a configuration record `cfg : TwistReducedConfig t`, supplies both the
+polyhedral orthoscheme bound (`NervePolyhedronHyp`, indexed by the combinatorially defined
+`hemisphereEdges` interpreted externally as polyhedron edges) and Adams's conservative
+bigon-chain bound (`bcbUpper`). -/
 structure PublishedVolumeBoundsHyp (t : ℕ) (Λ : ℝ → ℝ)
     (K : AlternatingHyperbolicKnot) (cfg : TwistReducedConfig t) : Prop where
   nerve_polyhedron : NervePolyhedronHyp K.vol cfg.σ cfg.diag cfg.nerveEdge Λ
@@ -188,10 +191,16 @@ def RowDecidedInExpansion {t : ℕ} (cfg : TwistReducedConfig t) : Prop :=
     (nerveThreshold t (cfg.d₁ + cfg.d₂) < weightedTauNat cfg.H.spanningTrees cfg.lab a₁ ∨
      bcbUpper v3 v8 a₁ < ((2 : ℕ) : ℝ) * Real.pi * Real.log (weightedTauNat cfg.H.spanningTrees cfg.lab a₁ : ℝ))
 
-/-- **Atomic External Hypothesis 3 (Elimination sweep completeness for `t`)**:
-For any odd-determinant configuration `cfg` with `cfg.crossings ≥ 17`, after Lean lowers
-`cfg.sizes` to ANY critical cell `a₀`, either `a₀` is decided by Bounds A/B, or `cfg` is decided
-along upward expansion, or `cfg` lies in the finite residual knot set `Residual`. -/
+/-- **Legacy Configuration-Level Hypothesis 3 (`EliminationSweepCert`)**:
+Coverage predicate into a supplied residual set `Residual : Set (TwistReducedConfig t)`.
+For any odd-determinant configuration `cfg` with `cfg.crossings ≥ 17` and any critical cell `a₀`
+obtained by lowering `cfg.sizes`, either `a₀` is decided by Bounds A/B, or `cfg` is decided
+along upward expansion, or `cfg ∈ Residual`. Note that this definition accepts an arbitrary set
+`Residual` and enforces neither finiteness nor odd-determinant / knot membership on all members
+of `Residual` (taking `Residual = Set.univ` satisfies the predicate via its last branch);
+finiteness, knot membership, and concrete sweep certificates are established separately where
+proved (see `prop_t7_reduction_unconditional` and `prop_t8_first_stage_unconditional` in
+`KnotVolume/HeadlineSpec.lean`). -/
 def EliminationSweepCert (t : ℕ) (Residual : Set (TwistReducedConfig t)) : Prop :=
   ∀ cfg : TwistReducedConfig t,
     17 ≤ cfg.crossings → Odd cfg.tau →
@@ -203,9 +212,11 @@ def EliminationSweepCert (t : ℕ) (Residual : Set (TwistReducedConfig t)) : Pro
       RowDecidedInExpansion cfg ∨
       cfg ∈ Residual
 
-/-- **Atomic External Hypothesis 4 (SnapPy verified volume enclosure soundness)**:
-Every knot `K` whose configuration lies in `Residual` has a SnapPy-certified upper volume
-enclosure `vol_hi` satisfying `K.vol ≤ vol_hi < 2π log K.det` (bounded by `maxRatio`). -/
+/-- **Legacy Configuration-Level Hypothesis 4 (`SnapPyEnclosureCert`)**:
+Supplied upper-bound hypothesis asserting that every `(K, cfg)` with `cfg ∈ Residual` and
+`K.det = cfg.tau` admits a real upper bound `vol_hi` satisfying
+`K.vol ≤ vol_hi < 2π log K.det` and `vol_hi ≤ maxRatio * (2π log K.det)` (does not certify
+geometric SnapPy enclosures inside Lean). -/
 def SnapPyEnclosureCert (t : ℕ) (Residual : Set (TwistReducedConfig t)) (maxRatio : ℝ) : Prop :=
   ∀ (K : AlternatingHyperbolicKnot) (cfg : TwistReducedConfig t),
     cfg ∈ Residual → K.det = cfg.tau →
@@ -428,11 +439,18 @@ theorem vol_det_of_critical_reduction (t : ℕ) (Λ : ℝ → ℝ)
   · obtain ⟨vol_hi, hle_vol, hlt_bound, _⟩ := hsnappy K cfg hres hdet
     exact lt_of_le_of_lt hle_vol hlt_bound
 
-/-- **Proposition 1 (`prop:t7-reduction`) Conditional Assembly**: Combines the pure-kernel
-Tutte count (`R(7) = 408`), exact `t = 7` nerve thresholds (`B_7(10..16)` with margin `> 0.1389`),
-exact `E7.21` residual witness (`24` trees, `τ = 1845`, ratio `0.5933`), exact sweep tallies
-(`351,521 / 351,593` cells, `300` residual knots + `358` links = `658`), and the conditional
-reduction to `vol(K) < 2π log det(K)` for `T_J(K) = 7, c(K) ≥ 17`. -/
+/-- **Legacy `t = 7` Conditional Assembly (`prop_t7_reduction_conditional`)**: Combines
+evaluation of Tutte's factorial expression at 7 (`tutteRooted 7 = 408`), the single nerve
+threshold at `D = 14` (`nerveThreshold 7 14 = 1959`), the `E7.21` combinatorial graph checks
+(`24` spanning trees and `weightedTauNat ... = 1845`), three arithmetic identities on recorded
+sweep tallies (`182358 + 169163 = 351521`, `351521 + 72 = 351593`, `300 + 358 = 658`), and the
+conditional reduction to `K.vol < 2π log K.det` for `K.twistNumber = 7, 17 ≤ K.crossingNumber`
+under the abstract configuration-level hypotheses. For the unconditional 7-edge rooted-map
+cardinality proof `rootedPNSCount 7 = 408`, see `tutteCountSeven` (`KnotVolume/TutteCount.lean`);
+for the full `t = 7` census and elimination sweep, see `prop_t7_reduction_unconditional`
+(`KnotVolume/HeadlineSpec.lean`); and for the full nerve threshold range `B_7(10..16)` with its
+integer-distance margin `> 0.1389` and the recorded `E7.21` numerical ratio arithmetic, see
+`paper_prop3_kernel_checks` (`KnotVolume/PaperDraft2.lean`). -/
 theorem prop_t7_reduction_conditional (Λ : ℝ → ℝ)
     (Residual7 : Set (TwistReducedConfig 7))
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
@@ -462,10 +480,12 @@ theorem prop_t7_reduction_conditional (Λ : ℝ → ℝ)
    vol_det_of_critical_reduction 7 Λ Residual7 ((59335 : ℝ) / 100000)
      hderiv hpi4 hatlas hbds hsweep hsnappy⟩
 
-/-- **Theorem 1 (`thm:tj7`): Vol–Det for Seven Twist Regions (`c ≥ 17`)**:
-Every alternating hyperbolic knot `K` with `T_J(K) = 7` and `c(K) ≥ 17` satisfies
-`vol(K) < 2π log det(K)`, parameterized strictly by atomic published geometric bounds,
-the archived `t = 7` elimination sweep certificate, and SnapPy verified volume enclosure soundness. -/
+/-- **Legacy `t = 7` Configuration-Level Conditional Theorem (`thm_tj7_conditional`)**:
+Derives `K.vol < 2π log K.det` for `K.twistNumber = 7, 17 ≤ K.crossingNumber` from the abstract
+configuration-level hypotheses (`TwistReducedAtlasHyp 7`, `PublishedVolumeBoundsHyp 7`,
+`EliminationSweepCert 7 Residual7`, and `SnapPyEnclosureCert 7 Residual7`). For the compared
+headline theorem with pure-kernel 7-edge census and elimination sweep on primitive `TaitDatum 7`,
+see `thm_tj7_unconditional_census` (`KnotVolume/HeadlineSpec.lean`). -/
 theorem thm_tj7_conditional (Λ : ℝ → ℝ)
     (Residual7 : Set (TwistReducedConfig 7))
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
@@ -483,16 +503,20 @@ theorem thm_tj7_conditional (Λ : ℝ → ℝ)
   vol_det_of_critical_reduction 7 Λ Residual7 ((59335 : ℝ) / 100000)
     hderiv hpi4 hatlas hbds hsweep hsnappy
 
-/-- **Legacy `t = 8` Conditional Assembly**: Combines the pure-kernel Tutte formula value
-(`tutteRooted 8 = 1,938`), the nerve threshold `nerveThreshold 8 15 = 8,420`, the `E8.76`
-combinatorial map checks (`35` spanning trees, sphere reflection `σ`, and `τ = 8,393`),
-arithmetic on the externally reported sweep tallies (`1,666,548 + 3,194,188 = 4,860,736`,
-`4,860,736 + 7,092 = 4,867,828`, and `173,628 + 244,170 = 417,798`), and the conditional
-reduction to `vol(K) < 2π log det(K)` for `T_J(K) = 8, c(K) ≥ 17` under the abstract
-configuration-level hypotheses (the separate numerical overlap of the 14 supplied `E8.76`
-intervals and arithmetic on the supplied `E8.143` numerals are proved in
-`KnotVolume/TutteAndWitnesses.lean` and bundled in `paper_prop3_kernel_checks`, establishing
-neither geometric enclosure validity nor extremality). -/
+/-- **Legacy `t = 8` Conditional Assembly (`prop_t8_reduction_conditional`)**: Combines
+evaluation of Tutte's factorial expression at 8 (`tutteRooted 8 = 1,938`), the single nerve
+threshold at `D = 15` (`nerveThreshold 8 15 = 8,420`), the `E8.76` combinatorial map checks
+(`35` spanning trees, sphere reflection `σ`, and `τ = 8,393`), arithmetic on the externally
+reported sweep tallies (`1,666,548 + 3,194,188 = 4,860,736`, `4,860,736 + 7,092 = 4,867,828`,
+and `173,628 + 244,170 = 417,798`), and the conditional reduction to `K.vol < 2π log K.det` for
+`K.twistNumber = 8, 17 ≤ K.crossingNumber` under the abstract configuration-level hypotheses.
+For the unconditional 8-edge rooted-map cardinality proof `rootedPNSCount 8 = 1938`, see
+`tutteCountEight` (`KnotVolume/TutteCount.lean`); for the full `t = 8` census and first-stage
+grouped sweep, see `prop_t8_first_stage_unconditional` (`KnotVolume/HeadlineSpec.lean`); and for
+the full nerve threshold range `B_8(10..17)` with its margin, numerical overlap of the 14
+supplied `E8.76` intervals, and arithmetic on the supplied `E8.143` numerals (establishing
+neither geometric enclosure validity nor extremality), see `paper_prop3_kernel_checks`
+(`KnotVolume/PaperDraft2.lean`). -/
 theorem prop_t8_reduction_conditional (Λ : ℝ → ℝ)
     (Residual8 : Set (TwistReducedConfig 8))
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
@@ -524,10 +548,13 @@ theorem prop_t8_reduction_conditional (Λ : ℝ → ℝ)
    vol_det_of_critical_reduction 8 Λ Residual8 ((64305 : ℝ) / 100000)
      hderiv hpi4 hatlas hbds hsweep hsnappy⟩
 
-/-- **Theorem 2 (`thm:tj8`): Vol–Det for Eight Twist Regions (`c ≥ 17`)**:
-Every alternating hyperbolic knot `K` with `T_J(K) = 8` and `c(K) ≥ 17` satisfies
-`vol(K) < 2π log det(K)`, parameterized strictly by atomic published geometric bounds,
-the archived `t = 8` elimination sweep certificate, and SnapPy verified volume enclosure soundness. -/
+/-- **Legacy `t = 8` Configuration-Level Conditional Theorem (`thm_tj8_conditional`)**:
+Derives `K.vol < 2π log K.det` for `K.twistNumber = 8, 17 ≤ K.crossingNumber` from the abstract
+configuration-level hypotheses (`TwistReducedAtlasHyp 8`, `PublishedVolumeBoundsHyp 8`,
+`EliminationSweepCert 8 Residual8`, and `SnapPyEnclosureCert 8 Residual8`). For the compared
+headline theorem composing the pure-kernel 8-edge census and first-stage grouped sweep on
+primitive `TaitDatum 8`, see `paper_thm2_tj8_unconditional_census`
+(`KnotVolume/PaperDraft2.lean`). -/
 theorem thm_tj8_conditional (Λ : ℝ → ℝ)
     (Residual8 : Set (TwistReducedConfig 8))
     (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2),
@@ -701,12 +728,14 @@ def configE7_21_closest : TwistReducedConfig 7 where
   compatDiag := fun _ _ => rfl
   nerveEdge := .inr 0
 
-/-- **Hypothesis-satisfiability witness**: The concrete `E7.21` parameter tuple (`c = 23`,
-`τ = 1845`, supplied numeral `vol = 28.032822531009273`, corresponding to the externally reported
-closest `t = 7` residual knot) satisfies `AlternatingHyperbolicKnot`, `TwistReducedAtlasHyp 7`,
-and `NervePolyhedronHyp` (for any Lobachevsky `Λ` with `2 Λ(π/4) = G`), demonstrating that our
-atomic hypothesis structures are concrete and satisfiable (abstract satisfiability only, not
-geometric enclosure certification or extremality). -/
+/-- **Configuration-level hypothesis witness (`external_hypotheses_nonvacuous`)**: The concrete
+`E7.21` parameter tuple (`c = 23`, `τ = 1845`, supplied numeral `vol = 28.032822531009273`,
+corresponding to the externally reported closest `t = 7` residual knot) satisfies
+`TwistReducedAtlasHyp 7 K`, `PublishedVolumeBoundsHyp 7 Λ K configE7_21_closest`, and
+`K.vol < 2π log K.det` for any `Λ : ℝ → ℝ` with `2 * Λ (π / 4) = catalanG` (abstract
+satisfiability of those configuration-level structures only; does not supply `HasDerivAt Λ`,
+geometric enclosure certification, or extremality; see `KnotVolume/RelabelInv.lean` for
+`lobachevskyFn` and `KnotVolume/Sanity.lean` for witnesses of the compared headline theorems). -/
 theorem external_hypotheses_nonvacuous (Λ : ℝ → ℝ) (hpi4 : 2 * Λ (Real.pi / 4) = catalanG) :
     let K : AlternatingHyperbolicKnot := {
       twistNumber := 7

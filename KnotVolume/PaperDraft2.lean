@@ -662,8 +662,10 @@ representation relation `Represents : Knot → TwistReducedConfig 7 → Prop`, e
 4. Elimination sweep coverage on represented configurations (`hsweep`);
 5. External SnapPy volume enclosure soundness on represented residual pairs (`hsnappy_enclose`)
    separated from the numerical upper-end comparison on `certVolHi` (`hsnappy_bound`).
-Satisfiability of these configuration-level premises on a pointed model (no finiteness or
-specific-configuration claim) is proved in `paper_prop3_kernel_checks`. -/
+Satisfiability of the configuration-dependent premises (for any `Λ` with `2 * Λ (π / 4) = G`;
+see `KnotVolume/RelabelInv.lean` for `lobachevskyFn` satisfying both analytic requirements) on a
+pointed model (no finiteness or specific-configuration claim) is proved in
+`paper_prop3_kernel_checks`. -/
 theorem paper_thm1_tj7_conditional {Knot : Type}
     (twistNumber crossingNumber det : Knot → ℕ)
     (vol : Knot → ℝ)
