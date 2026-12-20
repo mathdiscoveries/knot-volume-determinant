@@ -35,12 +35,12 @@ sources:
   - title: "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/knot-volume-determinant"
+    id: "https://doi.org/10.5281/zenodo.25443164"
     type: paper
-    location: "https://mathdiscoveries.org/results/knot-volume-determinant"
+    location: "https://doi.org/10.5281/zenodo.25443164"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion archive and preprint. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion archive and preprint. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/knot-volume-determinant."
   - title: "Geometrically and diagrammatically maximal knots"
     authors:
       - "Abhijit Champanerkar"
