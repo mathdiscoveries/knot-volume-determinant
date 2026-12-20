@@ -45,9 +45,11 @@ and the upper-end comparison `hsnappy_bound`. The terminal-expansion premise `h_
 free residual set `Residual8` of `paper_thm2_tj8_unconditional_census` are gone. The even-`τ` rows
 drop out because `h_knot` makes `τ` odd.
 
-Two things stay outside Lean: the geometric validity of the volume enclosures, and the
-identification of `R_knot` with the rows of the archived certificate table (equal cardinality alone
-does not identify the two sets). -/
+Three things stay outside Lean for the eight-region certificate stage: the geometric validity of
+the volume enclosures (`hsnappy_enclose`), the strict numerical comparison of each certified upper
+endpoint against `2π log τ` (`hsnappy_bound`, unlike the seven-region table whose 300 recorded
+endpoint comparisons are checked inside Lean), and the identification of `R_knot` with the rows of
+the archived certificate table (equal cardinality alone does not identify the two sets). -/
 theorem paper_thm2_tj8_composed :
     ∃ R_all R_knot : Finset (ℕ × ℕ × ℕ × List ℕ),
       R_all.card = 417798 ∧ R_knot.card = 173628 ∧ R_knot ⊆ R_all ∧
