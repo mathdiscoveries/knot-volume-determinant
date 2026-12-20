@@ -8,7 +8,7 @@ public import KnotVolume.ConstantsAndNerve
 public import KnotVolume.CriticalLowering
 public import Mathlib.Data.Nat.Choose.Basic
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Tutte Rooted Map Counts, Worked Examples, Residual Witnesses (`E7.21`, `E8.76`, `E8.143`),

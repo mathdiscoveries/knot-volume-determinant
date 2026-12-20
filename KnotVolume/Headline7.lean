@@ -8,7 +8,7 @@ module
 public import KnotVolume.MapCensus7
 public import KnotVolume.SnapPy7
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Conditional Theorem 1 (`T_J = 7`) Helper from Kernel Checks and Atomic External Premises

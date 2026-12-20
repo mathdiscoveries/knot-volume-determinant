@@ -7,7 +7,7 @@ module
 
 public import KnotVolume.Sweep7
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # The census of rooted nonseparable planar maps with 7 edges

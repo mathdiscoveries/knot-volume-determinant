@@ -39,7 +39,7 @@ public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Logic.Relation
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Core Definitions: Multigraphs, Rotation Systems, Spanning-Tree Polynomial `τ`, and Adams BCB

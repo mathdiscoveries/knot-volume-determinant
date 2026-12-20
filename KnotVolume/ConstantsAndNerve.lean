@@ -14,10 +14,10 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecificLimits.Normed
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
-# Main Lemma 1 (`lem:nerve-bound`): Certified Constants, Orthoscheme Maximization, and Nerve Thresholds
+# Lemma 3 (`lem:nerve-bound`): Certified Constants, Orthoscheme Maximization, and Nerve Thresholds
 
 Pure-kernel Lean 4 formalization (`0 sorry`, `0 native_decide`, standard 3 axioms only) of:
 
@@ -35,7 +35,7 @@ Pure-kernel Lean 4 formalization (`0 sorry`, `0 native_decide`, standard 3 axiom
      `Real.exp_bound'`.
 3. **Calculus maximization of Milnor's orthoscheme sum** (`orthoscheme_sum_le_catalan`):
    `Λ(θ) + Λ(π/2 - θ) ≤ 2 Λ(π/4) = G` for all `θ ∈ (0, π/2)`.
-4. **Polyhedral edge-count algebra and Main Lemma 1 (`lem_nerve_bound`)**:
+4. **Polyhedral edge-count algebra and Lemma 3 (`lem_nerve_bound`)**:
    - Exact edge count `6t - 4 - 1 - 1 - (d₁ - 2) - (d₂ - 2) = 6t - 2 - (d₁ + d₂)` and ABEV
      Lemma 3.2 equivalence `(3t - 4 - m/2)(v₈/2) = (6t - 2 - D)G`,
    - Reduction from atomic published geometric hypotheses (`NervePolyhedronHyp`) to
@@ -908,7 +908,7 @@ theorem exp_catalanG_div_pi_bounds :
       simpa [QPair.toReal] using h1
     linarith
 
-/-! ### 6. Lobachevsky Orthoscheme Maximization and Main Lemma 1 (`lem:nerve-bound`) -/
+/-! ### 6. Lobachevsky Orthoscheme Maximization and Lemma 3 (`lem:nerve-bound`) -/
 
 /-- **Orthoscheme edge-angle maximization (Atkinson 2009 / ABEV 2023)**: For any function `Λ`
 whose derivative on `(0, π/2)` is `-log(2 sin u)` (Lobachevsky's function) with `2 Λ(π/4) = G`,
@@ -1018,7 +1018,7 @@ theorem nerveThreshold_shift (t D : ℕ) :
   have h : 6 * (t + 1) - 2 - (D + 6) = 6 * t - 2 - D := by omega
   rw [h]
 
-/-- **Main Lemma 3 (`lem:nerve-bound`)**: For any nonseparable planar map `σ` on `t ≥ 2` edges,
+/-- **Lemma 3 (`lem:nerve-bound`)**: For any nonseparable planar map `σ` on `t ≥ 2` edges,
 diagonal choice `diag`, and nerve edge `vStar` with endpoint degree sum `D = deg u + deg v`, from
 the atomic hyperbolic-geometry hypothesis `NervePolyhedronHyp` and Lobachevsky's derivative
 `Λ'(u) = -log(2 sin u)` with `2 Λ(π/4) = G`, proves in pure-kernel Lean 4:

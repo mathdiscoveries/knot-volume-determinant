@@ -8,7 +8,7 @@ module
 public import KnotVolume.MapCensus7
 public import KnotVolume.Sweep8Data
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Core definitions and soundness for the `t = 8` map census and first-stage sweep

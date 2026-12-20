@@ -11,7 +11,7 @@ public import KnotVolume.TutteAndWitnesses
 public import Mathlib.Data.List.Sublists
 public import Mathlib.Algebra.BigOperators.Fin
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # The elimination sweep as a kernel-checkable boolean function

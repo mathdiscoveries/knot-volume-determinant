@@ -6,7 +6,7 @@ module
 
 public import KnotVolume.TutteAndWitnesses
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Legacy Configuration-Level Assembly (`TwistReducedConfig`) & Satisfiability Witness

@@ -21,7 +21,7 @@ public import KnotVolume.Sweep7Reps7
 public import KnotVolume.Sweep7Reps8
 public import KnotVolume.Sweep7Reps9
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # The kernel checks of the t = 7 sweep

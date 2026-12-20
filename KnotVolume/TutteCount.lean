@@ -15,7 +15,7 @@ public import KnotVolume.Sweep8Census1
 public import KnotVolume.Sweep8Census2
 public import KnotVolume.Sweep8Census3
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Unconditional Pure-Kernel Proofs of Tutte's Counts `R(7) = 408` and `R(8) = 1938`

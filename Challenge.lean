@@ -43,9 +43,10 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 /-!
 # Palomar Challenge: Volume--Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)
-Standalone Palomar challenge specification exposing the public definitions and all 14 compared
+Standalone Palomar challenge specification exposing the public definitions and all 16 compared
 theorems of `KnotVolume` (the 8 original headline theorems preserved unchanged plus
-`tutteCountSeven`, `tutteCountEight`, and the 4 Tutte-free restatements) with zero proof-helper
+`tutteCountSeven`, `tutteCountEight`, the 4 Tutte-free restatements,
+`prop_t8_terminal_reduction`, and `paper_thm2_tj8_composed`) with zero proof-helper
 leakage and zero tactic blocks inside definitions.
 -/
 @[expose] public section
@@ -60,39 +61,19 @@ def isActiveBool {E : Type*} [DecidableEq E] (s : E → EdgeLabel) (T : Finset E
   match s e with
   | .bundle => decide (e ∈ T)
   | .path => decide (e ∉ T)
-def activeSet {E : Type*} [Fintype E] [DecidableEq E]
-    (s : E → EdgeLabel) (T : Finset E) : Finset E :=
-  Finset.univ.filter (fun e => isActiveBool s T e = true)
-def treeTermNat {E : Type*} [Fintype E] [DecidableEq E]
-    (s : E → EdgeLabel) (a : E → ℕ) (T : Finset E) : ℕ :=
-  ∏ e ∈ activeSet s T, a e
-def weightedTauNat {E : Type*} [Fintype E] [DecidableEq E]
-    (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) : ℕ :=
-  ∑ T ∈ trees, treeTermNat s a T
-def treeTermReal {E : Type*} [Fintype E] [DecidableEq E]
-    (s : E → EdgeLabel) (a : E → ℝ) (T : Finset E) : ℝ :=
-  ∏ e ∈ activeSet s T, a e
-def weightedTauReal {E : Type*} [Fintype E] [DecidableEq E]
-    (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℝ) : ℝ :=
-  ∑ T ∈ trees, treeTermReal s a T
+def activeSet {E : Type*} [Fintype E] [DecidableEq E] (s : E → EdgeLabel) (T : Finset E) : Finset E := Finset.univ.filter (fun e => isActiveBool s T e = true)
+def treeTermNat {E : Type*} [Fintype E] [DecidableEq E] (s : E → EdgeLabel) (a : E → ℕ) (T : Finset E) : ℕ := ∏ e ∈ activeSet s T, a e
+def weightedTauNat {E : Type*} [Fintype E] [DecidableEq E] (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) : ℕ := ∑ T ∈ trees, treeTermNat s a T
+def treeTermReal {E : Type*} [Fintype E] [DecidableEq E] (s : E → EdgeLabel) (a : E → ℝ) (T : Finset E) : ℝ := ∏ e ∈ activeSet s T, a e
+def weightedTauReal {E : Type*} [Fintype E] [DecidableEq E] (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℝ) : ℝ := ∑ T ∈ trees, treeTermReal s a T
 structure FinMultigraph (n m : ℕ) where
   endpoints : Fin m → Fin n × Fin n
-def FinMultigraph.IsLoopless {n m : ℕ} (H : FinMultigraph n m) : Prop :=
-  ∀ e : Fin m, (H.endpoints e).1 ≠ (H.endpoints e).2
-def FinMultigraph.adjOn {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
-    (u v : Fin n) : Prop :=
-  ∃ e ∈ T, ((H.endpoints e).1 = u ∧ (H.endpoints e).2 = v) ∨
-           ((H.endpoints e).1 = v ∧ (H.endpoints e).2 = u)
-def FinMultigraph.ConnectedOn {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Prop :=
-  ∀ u v : Fin n, Relation.ReflTransGen (H.adjOn T) u v
-def FinMultigraph.HasNoBridges {n m : ℕ} (H : FinMultigraph n m) : Prop :=
-  ∀ e : Fin m, H.ConnectedOn (Finset.univ.erase e)
-def FinMultigraph.IsSpanningTree {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Prop :=
-  T.card + 1 = n ∧ H.ConnectedOn T
-def FinMultigraph.adjOnBool {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
-    (u v : Fin n) : Bool :=
-  decide (∃ e ∈ T, ((H.endpoints e).1 = u ∧ (H.endpoints e).2 = v) ∨
-                   ((H.endpoints e).1 = v ∧ (H.endpoints e).2 = u))
+def FinMultigraph.IsLoopless {n m : ℕ} (H : FinMultigraph n m) : Prop := ∀ e : Fin m, (H.endpoints e).1 ≠ (H.endpoints e).2
+def FinMultigraph.adjOn {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) (u v : Fin n) : Prop := ∃ e ∈ T, ((H.endpoints e).1 = u ∧ (H.endpoints e).2 = v) ∨ ((H.endpoints e).1 = v ∧ (H.endpoints e).2 = u)
+def FinMultigraph.ConnectedOn {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Prop := ∀ u v : Fin n, Relation.ReflTransGen (H.adjOn T) u v
+def FinMultigraph.HasNoBridges {n m : ℕ} (H : FinMultigraph n m) : Prop := ∀ e : Fin m, H.ConnectedOn (Finset.univ.erase e)
+def FinMultigraph.IsSpanningTree {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) : Prop := T.card + 1 = n ∧ H.ConnectedOn T
+def FinMultigraph.adjOnBool {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m)) (u v : Fin n) : Bool := decide (∃ e ∈ T, ((H.endpoints e).1 = u ∧ (H.endpoints e).2 = v) ∨ ((H.endpoints e).1 = v ∧ (H.endpoints e).2 = u))
 def FinMultigraph.reachSet {n m : ℕ} (H : FinMultigraph n m) (T : Finset (Fin m))
     (v₀ : Fin n) : ℕ → Finset (Fin n)
   | 0 => {v₀}
@@ -112,8 +93,7 @@ def oppositeDart {m : ℕ} (d : Dart m) : Dart m := (d.1, !d.2)
 structure RotationSystem (n m : ℕ) where
   edges : Fin m → Fin n × Fin n
   rot : Fin n → List (Dart m)
-def RotationSystem.toMultigraph {n m : ℕ} (R : RotationSystem n m) : FinMultigraph n m :=
-  ⟨R.edges⟩
+def RotationSystem.toMultigraph {n m : ℕ} (R : RotationSystem n m) : FinMultigraph n m := ⟨R.edges⟩
 def cyclicNext? {α : Type*} [DecidableEq α] (cyc : List α) (d : α) : Option α :=
   match cyc with
   | [] => none
@@ -126,8 +106,7 @@ def cyclicNext? {α : Type*} [DecidableEq α] (cyc : List α) (d : α) : Option 
 def RotationSystem.sigmaDart {n m : ℕ} (R : RotationSystem n m) (d : Dart m) : Dart m :=
   let v := if d.2 then (R.edges d.1).2 else (R.edges d.1).1
   (cyclicNext? (R.rot v) d).getD d
-def RotationSystem.faceNext {n m : ℕ} (R : RotationSystem n m) (d : Dart m) : Dart m :=
-  R.sigmaDart (oppositeDart d)
+def RotationSystem.faceNext {n m : ℕ} (R : RotationSystem n m) (d : Dart m) : Dart m := R.sigmaDart (oppositeDart d)
 def RotationSystem.traceOrbit {n m : ℕ} (R : RotationSystem n m) (start : Dart m) :
     ℕ → Dart m → List (Dart m) → List (Dart m)
   | 0, _, acc => acc.reverse
@@ -136,8 +115,7 @@ def RotationSystem.traceOrbit {n m : ℕ} (R : RotationSystem n m) (start : Dart
       let nxt := R.faceNext cur
       if nxt = start then acc'.reverse
       else R.traceOrbit start fuel nxt acc'
-def allDarts (m : ℕ) : List (Dart m) :=
-  (List.finRange m).flatMap (fun e => [(e, false), (e, true)])
+def allDarts (m : ℕ) : List (Dart m) := (List.finRange m).flatMap (fun e => [(e, false), (e, true)])
 def RotationSystem.traceFaces {n m : ℕ} (R : RotationSystem n m) : List (List (Dart m)) :=
   let rec go : List (Dart m) → List (Dart m) → List (List (Dart m)) → List (List (Dart m))
     | [], _, faces => faces.reverse
@@ -153,10 +131,8 @@ def insertSortedNat (x : ℕ) : List ℕ → List ℕ
 def sortNatList : List ℕ → List ℕ
   | [] => []
   | x :: xs => insertSortedNat x (sortNatList xs)
-def RotationSystem.vertexDegrees {n m : ℕ} (R : RotationSystem n m) : List ℕ :=
-  sortNatList ((List.finRange n).map (fun v => (R.rot v).length))
-def RotationSystem.faceSizes {n m : ℕ} (R : RotationSystem n m) : List ℕ :=
-  sortNatList (R.traceFaces.map List.length)
+def RotationSystem.vertexDegrees {n m : ℕ} (R : RotationSystem n m) : List ℕ := sortNatList ((List.finRange n).map (fun v => (R.rot v).length))
+def RotationSystem.faceSizes {n m : ℕ} (R : RotationSystem n m) : List ℕ := sortNatList (R.traceFaces.map List.length)
 def isCyclicShift {α : Type*} [DecidableEq α] (xs ys : List α) : Bool :=
   if xs.length != ys.length then false
   else
@@ -225,37 +201,21 @@ noncomputable def bcbCutPrint (v3 : ℝ) : ℕ → ℝ
   | 3 => (10088 : ℝ) / 1000
   | 4 => (102873 : ℝ) / 10000
   | _ + 5 => (12111 : ℝ) / 1000
-def maxTwist {E : Type*} [Fintype E] (a : E → ℕ) : ℕ :=
-  Finset.univ.sup a
-noncomputable def bcbUpper {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → ℕ) : ℝ :=
-  (∑ e : E, bcbWeightCons v3 v8 (a e)) - bcbCutCons v3 (maxTwist a)
-noncomputable def bcbPrinted {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → ℕ) : ℝ :=
-  (∑ e : E, bcbWeightPrint v3 v8 (a e)) - bcbCutPrint v3 (maxTwist a)
-noncomputable def nerveBound (G : ℝ) (t D : ℕ) : ℝ :=
-  2 * ((6 * t - 2 - D : ℤ) : ℝ) * G
+def maxTwist {E : Type*} [Fintype E] (a : E → ℕ) : ℕ := Finset.univ.sup a
+noncomputable def bcbUpper {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → ℕ) : ℝ := (∑ e : E, bcbWeightCons v3 v8 (a e)) - bcbCutCons v3 (maxTwist a)
+noncomputable def bcbPrinted {E : Type*} [Fintype E] (v3 v8 : ℝ) (a : E → ℕ) : ℝ := (∑ e : E, bcbWeightPrint v3 v8 (a e)) - bcbCutPrint v3 (maxTwist a)
+noncomputable def nerveBound (G : ℝ) (t D : ℕ) : ℝ := 2 * ((6 * t - 2 - D : ℤ) : ℝ) * G
 /-! ### Tau Bounds and Critical-Cell Lowering (`TauBounds`, `CriticalLowering`) -/
 section GenericEdges
 variable {E : Type*} [Fintype E] [DecidableEq E]
-def edgeActiveCount (trees : Finset (Finset E)) (s : E → EdgeLabel) (e : E) : ℕ :=
-  (trees.filter (fun T => e ∈ activeSet s T)).card
-def activeCountClass (trees : Finset (Finset E)) (s : E → EdgeLabel) (F : Finset E)
-    (k : ℕ) : Finset (Finset E) :=
-  trees.filter (fun T => (activeSet s T ∩ F).card = k)
-noncomputable def boundAReal (trees : Finset (Finset E)) (s : E → EdgeLabel)
-    (F : Finset E) (a : E → ℝ) : ℝ :=
-  (trees.card : ℝ) * ∏ e ∈ F, (a e) ^ ((edgeActiveCount trees s e : ℝ) / (trees.card : ℝ))
-noncomputable def boundBReal (trees : Finset (Finset E)) (s : E → EdgeLabel)
-    (F : Finset E) (a : E → ℝ) : ℝ :=
-  ∑ k ∈ trees.image (fun T => (activeSet s T ∩ F).card),
-    boundAReal (activeCountClass trees s F k) s F a
-def coeffActiveNat (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) (e : E) : ℕ :=
-  ∑ T ∈ trees.filter (fun T => e ∈ activeSet s T), ∏ e' ∈ (activeSet s T).erase e, a e'
-def coeffInactiveNat (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) (e : E) : ℕ :=
-  ∑ T ∈ trees.filter (fun T => e ∉ activeSet s T), ∏ e' ∈ activeSet s T, a e'
-def MatchesPart (S₁ : Finset E) (a : E → ℕ) : Prop :=
-  (∀ e ∈ S₁, a e = 1) ∧ (∀ e ∈ S₁ᶜ, 2 ≤ a e)
-def IsCriticalCell (cMin : ℕ) (S₁ : Finset E) (a : E → ℕ) : Prop :=
-  MatchesPart S₁ a ∧ cMin ≤ ∑ e : E, a e ∧ ((∀ e ∈ S₁ᶜ, a e ≤ 5) ∨ ∑ e : E, a e = cMin)
+def edgeActiveCount (trees : Finset (Finset E)) (s : E → EdgeLabel) (e : E) : ℕ := (trees.filter (fun T => e ∈ activeSet s T)).card
+def activeCountClass (trees : Finset (Finset E)) (s : E → EdgeLabel) (F : Finset E) (k : ℕ) : Finset (Finset E) := trees.filter (fun T => (activeSet s T ∩ F).card = k)
+noncomputable def boundAReal (trees : Finset (Finset E)) (s : E → EdgeLabel) (F : Finset E) (a : E → ℝ) : ℝ := (trees.card : ℝ) * ∏ e ∈ F, (a e) ^ ((edgeActiveCount trees s e : ℝ) / (trees.card : ℝ))
+noncomputable def boundBReal (trees : Finset (Finset E)) (s : E → EdgeLabel) (F : Finset E) (a : E → ℝ) : ℝ := ∑ k ∈ trees.image (fun T => (activeSet s T ∩ F).card), boundAReal (activeCountClass trees s F k) s F a
+def coeffActiveNat (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) (e : E) : ℕ := ∑ T ∈ trees.filter (fun T => e ∈ activeSet s T), ∏ e' ∈ (activeSet s T).erase e, a e'
+def coeffInactiveNat (trees : Finset (Finset E)) (s : E → EdgeLabel) (a : E → ℕ) (e : E) : ℕ := ∑ T ∈ trees.filter (fun T => e ∉ activeSet s T), ∏ e' ∈ activeSet s T, a e'
+def MatchesPart (S₁ : Finset E) (a : E → ℕ) : Prop := (∀ e ∈ S₁, a e = 1) ∧ (∀ e ∈ S₁ᶜ, 2 ≤ a e)
+def IsCriticalCell (cMin : ℕ) (S₁ : Finset E) (a : E → ℕ) : Prop := MatchesPart S₁ a ∧ cMin ≤ ∑ e : E, a e ∧ ((∀ e ∈ S₁ᶜ, a e ≤ 5) ∨ ∑ e : E, a e = cMin)
 end GenericEdges
 /-! ### Plane Maps, Polyhedron Hemisphere Edges, and Tait Data (`PlaneMaps`) -/
 section PlaneMapDefs
@@ -264,55 +224,32 @@ def dartCode (d : Dart E) : ℕ := 2 * d.1.val + d.2.toNat
 def iterN (g : ℕ → ℕ) : ℕ → ℕ → ℕ
   | 0, x => x
   | n + 1, x => iterN g n (g x)
-def alphaPerm (E : ℕ) : Equiv.Perm (Dart E) :=
-  ⟨oppositeDart, oppositeDart,
-    fun ⟨_, b⟩ => Prod.ext rfl (Bool.not_not b),
-    fun ⟨_, b⟩ => Prod.ext rfl (Bool.not_not b)⟩
+def alphaPerm (E : ℕ) : Equiv.Perm (Dart E) := ⟨oppositeDart, oppositeDart, fun ⟨_, b⟩ => Prod.ext rfl (Bool.not_not b), fun ⟨_, b⟩ => Prod.ext rfl (Bool.not_not b)⟩
 def facePerm (σ : Equiv.Perm (Dart E)) : Equiv.Perm (Dart E) := σ * alphaPerm E
 def orbitMinAux (g : Dart E → Dart E) : ℕ → Dart E → ℕ → ℕ
   | 0, _, acc => acc
   | n + 1, x, acc => orbitMinAux g n (g x) (min acc (dartCode x))
-def orbitLabel (g : Dart E → Dart E) (d : Dart E) : ℕ :=
-  orbitMinAux g (2 * E) d (dartCode d)
+def orbitLabel (g : Dart E → Dart E) (d : Dart E) : ℕ := orbitMinAux g (2 * E) d (dartCode d)
 def vertexOf (σ : Equiv.Perm (Dart E)) (d : Dart E) : ℕ := orbitLabel σ d
 def faceOf (σ : Equiv.Perm (Dart E)) (d : Dart E) : ℕ := orbitLabel (facePerm σ) d
-def vertexIds (σ : Equiv.Perm (Dart E)) : List ℕ :=
-  ((allDarts E).filter fun d => vertexOf σ d == dartCode d).map dartCode
-def faceIds (σ : Equiv.Perm (Dart E)) : List ℕ :=
-  ((allDarts E).filter fun d => faceOf σ d == dartCode d).map dartCode
+def vertexIds (σ : Equiv.Perm (Dart E)) : List ℕ := ((allDarts E).filter fun d => vertexOf σ d == dartCode d).map dartCode
+def faceIds (σ : Equiv.Perm (Dart E)) : List ℕ := ((allDarts E).filter fun d => faceOf σ d == dartCode d).map dartCode
 def numVertices (σ : Equiv.Perm (Dart E)) : ℕ := (vertexIds σ).length
 def numFaces (σ : Equiv.Perm (Dart E)) : ℕ := (faceIds σ).length
-def dartReachStep (σ : Equiv.Perm (Dart E)) (m : ℕ) : ℕ :=
-  (allDarts E).foldl (fun acc d =>
-    if m.testBit (dartCode d) then
-      acc ||| 1 <<< dartCode (σ d) ||| 1 <<< dartCode (oppositeDart d)
-    else acc) m
-def isDartConnected (σ : Equiv.Perm (Dart E)) : Bool :=
-  iterN (dartReachStep σ) (2 * E) 1 == 2 ^ (2 * E) - 1
-def vertexReachStep (σ : Equiv.Perm (Dart E)) (ok : Fin E → Bool) (m : ℕ) : ℕ :=
-  (List.finRange E).foldl (fun acc e =>
-    if ok e && (m.testBit (vertexOf σ (e, false)) || m.testBit (vertexOf σ (e, true))) then
-      acc ||| 1 <<< vertexOf σ (e, false) ||| 1 <<< vertexOf σ (e, true)
-    else acc) m
+def dartReachStep (σ : Equiv.Perm (Dart E)) (m : ℕ) : ℕ := (allDarts E).foldl (fun acc d => if m.testBit (dartCode d) then acc ||| 1 <<< dartCode (σ d) ||| 1 <<< dartCode (oppositeDart d) else acc) m
+def isDartConnected (σ : Equiv.Perm (Dart E)) : Bool := iterN (dartReachStep σ) (2 * E) 1 == 2 ^ (2 * E) - 1
+def vertexReachStep (σ : Equiv.Perm (Dart E)) (ok : Fin E → Bool) (m : ℕ) : ℕ := (List.finRange E).foldl (fun acc e => if ok e && (m.testBit (vertexOf σ (e, false)) || m.testBit (vertexOf σ (e, true))) then acc ||| 1 <<< vertexOf σ (e, false) ||| 1 <<< vertexOf σ (e, true) else acc) m
 def connectsVertices (σ : Equiv.Perm (Dart E)) (ok : Fin E → Bool) (vs : List ℕ) : Bool :=
   List.casesOn vs true fun u _ =>
     let m := iterN (vertexReachStep σ ok) (2 * E) (1 <<< u)
     vs.all fun v => m.testBit v
-def isLoopless (σ : Equiv.Perm (Dart E)) : Bool :=
-  (List.finRange E).all fun e => vertexOf σ (e, false) != vertexOf σ (e, true)
-def hasNoCutVertex (σ : Equiv.Perm (Dart E)) : Bool :=
-  (vertexIds σ).all fun v =>
-    connectsVertices σ (fun e => vertexOf σ (e, false) != v && vertexOf σ (e, true) != v)
-      ((vertexIds σ).filter (· != v))
-def isPlanarNonsepB (σ : Equiv.Perm (Dart E)) : Bool :=
-  isDartConnected σ && numVertices σ + numFaces σ == E + 2 && isLoopless σ && hasNoCutVertex σ
+def isLoopless (σ : Equiv.Perm (Dart E)) : Bool := (List.finRange E).all fun e => vertexOf σ (e, false) != vertexOf σ (e, true)
+def hasNoCutVertex (σ : Equiv.Perm (Dart E)) : Bool := (vertexIds σ).all fun v => connectsVertices σ (fun e => vertexOf σ (e, false) != v && vertexOf σ (e, true) != v) ((vertexIds σ).filter (· != v))
+def isPlanarNonsepB (σ : Equiv.Perm (Dart E)) : Bool := isDartConnected σ && numVertices σ + numFaces σ == E + 2 && isLoopless σ && hasNoCutVertex σ
 def PlanarNonsep (σ : Equiv.Perm (Dart E)) : Prop := isPlanarNonsepB σ = true
-def mapTrees (σ : Equiv.Perm (Dart E)) : Finset (Finset (Fin E)) :=
-  (Finset.univ : Finset (Finset (Fin E))).filter fun T =>
-    T.card + 1 = numVertices σ ∧ connectsVertices σ (fun e => decide (e ∈ T)) (vertexIds σ) = true
+def mapTrees (σ : Equiv.Perm (Dart E)) : Finset (Finset (Fin E)) := (Finset.univ : Finset (Finset (Fin E))).filter fun T => T.card + 1 = numVertices σ ∧ connectsVertices σ (fun e => decide (e ∈ T)) (vertexIds σ) = true
 def CommutesAlpha (f : Equiv.Perm (Dart E)) : Prop := ∀ d, f (oppositeDart d) = oppositeDart (f d)
-def RootedIso (x y : Equiv.Perm (Dart E) × Dart E) : Prop :=
-  ∃ f : Equiv.Perm (Dart E), CommutesAlpha f ∧ (∀ d, f (x.1 d) = y.1 (f d)) ∧ f x.2 = y.2
+def RootedIso (x y : Equiv.Perm (Dart E) × Dart E) : Prop := ∃ f : Equiv.Perm (Dart E), CommutesAlpha f ∧ (∀ d, f (x.1 d) = y.1 (f d)) ∧ f x.2 = y.2
 def dualPerm (σ : Equiv.Perm (Dart E)) : Equiv.Perm (Dart E) := σ * alphaPerm E
 def mirrorPerm (σ : Equiv.Perm (Dart E)) : Equiv.Perm (Dart E) := σ⁻¹
 def classOp (op : ℕ) (σ : Equiv.Perm (Dart E)) : Equiv.Perm (Dart E) :=
@@ -322,15 +259,9 @@ def classOp (op : ℕ) (σ : Equiv.Perm (Dart E)) : Equiv.Perm (Dart E) :=
   | 2 => mirrorPerm σ
   | _ => mirrorPerm (dualPerm σ)
 def faceNode (E : ℕ) (f : ℕ) : ℕ := 2 * E + f
-def diagonalOf (σ : Equiv.Perm (Dart E)) (bundleSide : Bool) (e : Fin E) : ℕ × ℕ :=
-  if bundleSide then (vertexOf σ (e, false), vertexOf σ (e, true))
-  else (faceNode E (faceOf σ (e, false)), faceNode E (faceOf σ (e, true)))
-def nerveEdges (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) : List (ℕ × ℕ) :=
-  (allDarts E).map (fun d => (vertexOf σ d, faceNode E (faceOf σ d))) ++
-    (List.finRange E).map fun e => diagonalOf σ (diag e) e
-def nerveDeg (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) (x : ℕ) : ℕ :=
-  ((nerveEdges σ diag).filter fun uv => uv.1 == x).length +
-    ((nerveEdges σ diag).filter fun uv => uv.2 == x).length
+def diagonalOf (σ : Equiv.Perm (Dart E)) (bundleSide : Bool) (e : Fin E) : ℕ × ℕ := if bundleSide then (vertexOf σ (e, false), vertexOf σ (e, true)) else (faceNode E (faceOf σ (e, false)), faceNode E (faceOf σ (e, true)))
+def nerveEdges (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) : List (ℕ × ℕ) := (allDarts E).map (fun d => (vertexOf σ d, faceNode E (faceOf σ d))) ++ (List.finRange E).map fun e => diagonalOf σ (diag e) e
+def nerveDeg (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) (x : ℕ) : ℕ := ((nerveEdges σ diag).filter fun uv => uv.1 == x).length + ((nerveEdges σ diag).filter fun uv => uv.2 == x).length
 abbrev NerveEdgeId (E : ℕ) := Dart E ⊕ Fin E
 def nerveEdgeEndpoints (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) :
     NerveEdgeId E → ℕ × ℕ
@@ -350,15 +281,8 @@ def polyEdgeWhiteFace (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) (p : Po
       if diag p.1.1 then vertexOf σ (oppositeDart p.1)
       else faceNode E (faceOf σ (oppositeDart p.1))
   | 2 => if diag p.1.1 then vertexOf σ p.1 else faceNode E (faceOf σ p.1)
-def memDarkTri (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool)
-    (vStar : NerveEdgeId E) (τ : DarkTri E) : Bool :=
-  darkTriVerts σ diag τ 0 == vStar || darkTriVerts σ diag τ 1 == vStar || darkTriVerts σ diag τ 2 == vStar
-def hemisphereEdges (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool)
-    (vStar : NerveEdgeId E) : Finset (PolyEdge E) :=
-  Finset.univ.filter fun p =>
-    memDarkTri σ diag vStar p.1 = false ∧
-    polyEdgeWhiteFace σ diag p ≠ (nerveEdgeEndpoints σ diag vStar).1 ∧
-    polyEdgeWhiteFace σ diag p ≠ (nerveEdgeEndpoints σ diag vStar).2
+def memDarkTri (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) (vStar : NerveEdgeId E) (τ : DarkTri E) : Bool := darkTriVerts σ diag τ 0 == vStar || darkTriVerts σ diag τ 1 == vStar || darkTriVerts σ diag τ 2 == vStar
+def hemisphereEdges (σ : Equiv.Perm (Dart E)) (diag : Fin E → Bool) (vStar : NerveEdgeId E) : Finset (PolyEdge E) := Finset.univ.filter fun p => memDarkTri σ diag vStar p.1 = false ∧ polyEdgeWhiteFace σ diag p ≠ (nerveEdgeEndpoints σ diag vStar).1 ∧ polyEdgeWhiteFace σ diag p ≠ (nerveEdgeEndpoints σ diag vStar).2
 structure TaitDatum (E : ℕ) where
   σ : Equiv.Perm (Dart E)
   lab : Fin E → EdgeLabel
@@ -370,8 +294,7 @@ def relabel (f : Equiv.Perm (Dart E)) (X : TaitDatum E) : TaitDatum E where
   σ := f * X.σ * f⁻¹
   lab := fun e => X.lab (f⁻¹ (e, false)).1
   size := fun e => X.size (f⁻¹ (e, false)).1
-def dualLabel (l : EdgeLabel) (k : ℕ) : EdgeLabel :=
-  if k = 1 then .bundle else EdgeLabel.casesOn l .path .bundle
+def dualLabel (l : EdgeLabel) (k : ℕ) : EdgeLabel := if k = 1 then .bundle else EdgeLabel.casesOn l .path .bundle
 def dual (X : TaitDatum E) : TaitDatum E where
   σ := dualPerm X.σ
   lab := fun e => dualLabel (X.lab e) (X.size e)
@@ -381,33 +304,18 @@ def mirror (X : TaitDatum E) : TaitDatum E where
   lab := X.lab
   size := X.size
 end TaitDatum
-def canBundle (s : Fin E → EdgeLabel) (ones : Fin E → Bool) (e : Fin E) : Bool :=
-  decide (s e = .bundle) || ones e
-def canPath (s : Fin E → EdgeLabel) (ones : Fin E → Bool) (e : Fin E) : Bool :=
-  decide (s e = .path) || ones e
-def twistReduced (σ : Equiv.Perm (Dart E)) (s : Fin E → EdgeLabel) (ones : Fin E → Bool) :
-    Bool :=
-  (List.finRange E).all fun e => (List.finRange E).all fun f =>
-    e == f ||
-      !((canBundle s ones e && canBundle s ones f &&
-          (diagonalOf σ true e == diagonalOf σ true f ||
-            diagonalOf σ true e == (diagonalOf σ true f).swap)) ||
-        (canPath s ones e && canPath s ones f &&
-          (diagonalOf σ false e == diagonalOf σ false f ||
-            diagonalOf σ false e == (diagonalOf σ false f).swap)))
-def CompatibleDiag (X : TaitDatum E) (diag : Fin E → Bool) : Prop :=
-  ∀ e, X.size e ≠ 1 → diag e = decide (X.lab e = .bundle)
+def canBundle (s : Fin E → EdgeLabel) (ones : Fin E → Bool) (e : Fin E) : Bool := decide (s e = .bundle) || ones e
+def canPath (s : Fin E → EdgeLabel) (ones : Fin E → Bool) (e : Fin E) : Bool := decide (s e = .path) || ones e
+def twistReduced (σ : Equiv.Perm (Dart E)) (s : Fin E → EdgeLabel) (ones : Fin E → Bool) : Bool := (List.finRange E).all fun e => (List.finRange E).all fun f => e == f || !((canBundle s ones e && canBundle s ones f && (diagonalOf σ true e == diagonalOf σ true f || diagonalOf σ true e == (diagonalOf σ true f).swap)) || (canPath s ones e && canPath s ones f && (diagonalOf σ false e == diagonalOf σ false f || diagonalOf σ false e == (diagonalOf σ false f).swap)))
+def CompatibleDiag (X : TaitDatum E) (diag : Fin E → Bool) : Prop := ∀ e, X.size e ≠ 1 → diag e = decide (X.lab e = .bundle)
 inductive EdgeState where
   | cross
   | del
   | con
   deriving DecidableEq, Repr
-def edgeStateOf (X : TaitDatum E) (e : Fin E) : EdgeState :=
-  if X.size e % 2 = 1 then .cross
-  else EdgeLabel.casesOn (X.lab e) .del .con
+def edgeStateOf (X : TaitDatum E) (e : Fin E) : EdgeState := if X.size e % 2 = 1 then .cross else EdgeLabel.casesOn (X.lab e) .del .con
 def strandCode (p : Dart E × Bool) : ℕ := 2 * dartCode p.1 + p.2.toNat
-def allStrands (E : ℕ) : List (Dart E × Bool) :=
-  (allDarts E).flatMap fun d => [(d, false), (d, true)]
+def allStrands (E : ℕ) : List (Dart E × Bool) := (allDarts E).flatMap fun d => [(d, false), (d, true)]
 def medialCornerInv (σ : Equiv.Perm (Dart E)) : Equiv.Perm (Dart E × Bool) where
   toFun p := if p.2 then (σ p.1, false) else (σ⁻¹ p.1, true)
   invFun p := if p.2 then (σ p.1, false) else (σ⁻¹ p.1, true)
@@ -428,27 +336,19 @@ def medialEdgeInv (st : Fin E → EdgeState) : Equiv.Perm (Dart E × Bool) where
       (((e, match x with | .del => (match x with | .del => b | _ => !b) | _ => !(match x with | .del => b | _ => !b)),
         match x with | .cross => (match x with | .cross => s | _ => !s) | _ => !(match x with | .cross => s | _ => !s)) : Dart E × Bool) = ((e, b), s))
       (st e) (Prod.ext (Prod.ext rfl (Bool.not_not b)) rfl) (Prod.ext rfl (Bool.not_not s)) (Prod.ext (Prod.ext rfl (Bool.not_not b)) (Bool.not_not s))
-def medialPerm (σ : Equiv.Perm (Dart E)) (st : Fin E → EdgeState) :
-    Equiv.Perm (Dart E × Bool) :=
-  medialCornerInv σ * medialEdgeInv st
+def medialPerm (σ : Equiv.Perm (Dart E)) (st : Fin E → EdgeState) : Equiv.Perm (Dart E × Bool) := medialCornerInv σ * medialEdgeInv st
 def strandOrbitMinAux (g : Dart E × Bool → Dart E × Bool) :
     ℕ → Dart E × Bool → ℕ → ℕ
   | 0, _, acc => acc
   | n + 1, x, acc => strandOrbitMinAux g n (g x) (min acc (strandCode x))
-def strandOrbitLabel (g : Dart E × Bool → Dart E × Bool) (p : Dart E × Bool) : ℕ :=
-  strandOrbitMinAux g (4 * E) p (strandCode p)
-def medialOrbitCount (σ : Equiv.Perm (Dart E)) (st : Fin E → EdgeState) : ℕ :=
-  ((allStrands E).filter fun p => strandOrbitLabel (medialPerm σ st) p == strandCode p).length
-def linkComponentCount (X : TaitDatum E) : ℕ :=
-  medialOrbitCount X.σ (edgeStateOf X) / 2
+def strandOrbitLabel (g : Dart E × Bool → Dart E × Bool) (p : Dart E × Bool) : ℕ := strandOrbitMinAux g (4 * E) p (strandCode p)
+def medialOrbitCount (σ : Equiv.Perm (Dart E)) (st : Fin E → EdgeState) : ℕ := ((allStrands E).filter fun p => strandOrbitLabel (medialPerm σ st) p == strandCode p).length
+def linkComponentCount (X : TaitDatum E) : ℕ := medialOrbitCount X.σ (edgeStateOf X) / 2
 end PlaneMapDefs
 /-! ### Transcendental Constants and Nerve Bound (`ConstantsAndNerve`) -/
-noncomputable def catalanG : ℝ :=
-  ∑' k : ℕ, (-1 : ℝ) ^ k * (1 / (((2 : ℕ) : ℝ) * (k : ℝ) + 1) ^ 2)
+noncomputable def catalanG : ℝ := ∑' k : ℕ, (-1 : ℝ) ^ k * (1 / (((2 : ℕ) : ℝ) * (k : ℝ) + 1) ^ 2)
 noncomputable def v8 : ℝ := 4 * catalanG
-noncomputable def v3 : ℝ :=
-  (Real.sqrt 3 / ((2 : ℕ) : ℝ)) *
-    ∑' k : ℕ, (-1 : ℝ) ^ k * (1 / (3 * (k : ℝ) + 1) ^ 2 + 1 / (3 * (k : ℝ) + ((2 : ℕ) : ℝ)) ^ 2)
+noncomputable def v3 : ℝ := (Real.sqrt 3 / ((2 : ℕ) : ℝ)) * ∑' k : ℕ, (-1 : ℝ) ^ k * (1 / (3 * (k : ℝ) + 1) ^ 2 + 1 / (3 * (k : ℝ) + ((2 : ℕ) : ℝ)) ^ 2)
 structure NervePolyhedronHyp {t : ℕ} (vol : ℝ) (σ : Equiv.Perm (Dart t))
     (diag : Fin t → Bool) (vStar : NerveEdgeId t) (Λ : ℝ → ℝ) : Prop where
   exists_polyhedron :
@@ -456,13 +356,10 @@ structure NervePolyhedronHyp {t : ℕ} (vol : ℝ) (σ : Equiv.Perm (Dart t))
       vol < 2 * volP ∧
       (∀ p ∈ hemisphereEdges σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧
       volP ≤ ∑ p ∈ hemisphereEdges σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p))
-noncomputable def nerveThreshold (t D : ℕ) : ℕ :=
-  Nat.floor (Real.exp (((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi))
+noncomputable def nerveThreshold (t D : ℕ) : ℕ := Nat.floor (Real.exp (((6 * t - 2 - D : ℕ) : ℝ) * catalanG / Real.pi))
 /-! ### Tutte Counts and Residual Witnesses (`TutteAndWitnesses`) -/
-def tutteRooted (E : ℕ) : ℕ :=
-  2 * (3 * E - 3).factorial / (E.factorial * (2 * E - 1).factorial)
-def bondGraph (t : ℕ) : FinMultigraph 2 t :=
-  ⟨fun _ => (0, 1)⟩
+def tutteRooted (E : ℕ) : ℕ := 2 * (3 * E - 3).factorial / (E.factorial * (2 * E - 1).factorial)
+def bondGraph (t : ℕ) : FinMultigraph 2 t := ⟨fun _ => (0, 1)⟩
 def bond7Sizes : Fin 7 → ℕ := ![5, 2, 2, 2, 2, 2, 2]
 def bond8Sizes : Fin 8 → ℕ := ![3, 2, 2, 2, 2, 2, 2, 2]
 def mapE7_21 : RotationSystem 5 7 where
@@ -483,15 +380,7 @@ def flipSigmaE8_76 : Fin 8 → Bool := ![true, false, false, true, true, true, t
 def badSigmaE8_76 : Fin 6 → Fin 6 := ![2, 1, 0, 3, 4, 5]
 def sizesE8_76_U : Fin 8 → ℕ := ![4, 6, 4, 6, 2, 2, 3, 7]
 def sizesE8_76_W : Fin 8 → ℕ := ![6, 4, 6, 4, 2, 2, 3, 7]
-def cert14E8_76_scaled : List (ℕ × ℕ) := [
-  (34068064137825340, 34068064139944750), (34068064137835610, 34068064139934480),
-  (34068064114156350, 34068064163613730), (34068064135078230, 34068064142691846),
-  (34068064122457436, 34068064155312640), (34068064138782110, 34068064138987970),
-  (34068064138163150, 34068064139606946), (34068064138272330, 34068064139497770),
-  (34068064133896996, 34068064143873070), (34068063828723390, 34068064449046666),
-  (34068064115166560, 34068064162603520), (34068064138507320, 34068064139262766),
-  (34068064128856840, 34068064148913250), (34068064138055090, 34068064139714990)
-]
+def cert14E8_76_scaled : List (ℕ × ℕ) := [ (34068064137825340, 34068064139944750), (34068064137835610, 34068064139934480), (34068064114156350, 34068064163613730), (34068064135078230, 34068064142691846), (34068064122457436, 34068064155312640), (34068064138782110, 34068064138987970), (34068064138163150, 34068064139606946), (34068064138272330, 34068064139497770), (34068064133896996, 34068064143873070), (34068063828723390, 34068064449046666), (34068064115166560, 34068064162603520), (34068064138507320, 34068064139262766), (34068064128856840, 34068064148913250), (34068064138055090, 34068064139714990) ]
 def mirrorIntervalE8_76_scaled : ℕ × ℕ := (34068064138668310, 34068064139101770)
 /-! ### Twist-Reduced Configurations (`MainTheorems`) -/
 structure TwistReducedConfig (t : ℕ) where
@@ -511,39 +400,13 @@ structure TwistReducedConfig (t : ℕ) where
   diag : Fin t → Bool
   compatDiag : ∀ e, e ∉ S₁ → diag e = decide (lab e = .bundle)
   nerveEdge : NerveEdgeId t
-def TwistReducedConfig.d₁ {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
-  nerveDeg cfg.σ cfg.diag (nerveEdgeEndpoints cfg.σ cfg.diag cfg.nerveEdge).1
-def TwistReducedConfig.d₂ {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
-  nerveDeg cfg.σ cfg.diag (nerveEdgeEndpoints cfg.σ cfg.diag cfg.nerveEdge).2
-def TwistReducedConfig.tau {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
-  weightedTauNat cfg.H.spanningTrees cfg.lab cfg.sizes
-def TwistReducedConfig.crossings {t : ℕ} (cfg : TwistReducedConfig t) : ℕ :=
-  ∑ e : Fin t, cfg.sizes e
-def TwistReducedConfig.toTaitDatum {t : ℕ} (cfg : TwistReducedConfig t) : TaitDatum t :=
-  ⟨cfg.σ, cfg.lab, cfg.sizes⟩
-def CriticalCellDecidedByBounds {t : ℕ} (cfg : TwistReducedConfig t) (a₀ : Fin t → ℕ) : Prop :=
-  (∃ σ : Equiv.Perm (Fin t),
-      {x | σ x ≠ x} ⊆ ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) ∧
-      AntivaryOn (fun e => (edgeActiveCount cfg.H.spanningTrees cfg.lab e : ℝ) /
-        (cfg.H.spanningTrees.card : ℝ)) (fun e => (a₀ (σ e) : ℝ))
-        ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) ∧
-      ((nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) <
-          boundAReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ (σ e) : ℝ)) ∨
-       bcbUpper v3 v8 a₀ <
-          ((2 : ℕ) : ℝ) * Real.pi * Real.log (boundAReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ
-            (fun e => (a₀ (σ e) : ℝ))))) ∨
-  ((nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) <
-      boundBReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ e : ℝ)) ∨
-   bcbUpper v3 v8 a₀ <
-      ((2 : ℕ) : ℝ) * Real.pi * Real.log (boundBReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ
-        (fun e => (a₀ e : ℝ))))
-def RowDecidedInExpansion {t : ℕ} (cfg : TwistReducedConfig t) : Prop :=
-  ∃ a₁ : Fin t → ℕ,
-    MatchesPart cfg.S₁ a₁ ∧
-    (∀ e, a₁ e ≤ cfg.sizes e) ∧
-    (∀ e, a₁ e = cfg.sizes e ∨ (5 ≤ a₁ e ∧ a₁ e < cfg.sizes e)) ∧
-    (nerveThreshold t (cfg.d₁ + cfg.d₂) < weightedTauNat cfg.H.spanningTrees cfg.lab a₁ ∨
-     bcbUpper v3 v8 a₁ < ((2 : ℕ) : ℝ) * Real.pi * Real.log (weightedTauNat cfg.H.spanningTrees cfg.lab a₁ : ℝ))
+def TwistReducedConfig.d₁ {t : ℕ} (cfg : TwistReducedConfig t) : ℕ := nerveDeg cfg.σ cfg.diag (nerveEdgeEndpoints cfg.σ cfg.diag cfg.nerveEdge).1
+def TwistReducedConfig.d₂ {t : ℕ} (cfg : TwistReducedConfig t) : ℕ := nerveDeg cfg.σ cfg.diag (nerveEdgeEndpoints cfg.σ cfg.diag cfg.nerveEdge).2
+def TwistReducedConfig.tau {t : ℕ} (cfg : TwistReducedConfig t) : ℕ := weightedTauNat cfg.H.spanningTrees cfg.lab cfg.sizes
+def TwistReducedConfig.crossings {t : ℕ} (cfg : TwistReducedConfig t) : ℕ := ∑ e : Fin t, cfg.sizes e
+def TwistReducedConfig.toTaitDatum {t : ℕ} (cfg : TwistReducedConfig t) : TaitDatum t := ⟨cfg.σ, cfg.lab, cfg.sizes⟩
+def CriticalCellDecidedByBounds {t : ℕ} (cfg : TwistReducedConfig t) (a₀ : Fin t → ℕ) : Prop := (∃ σ : Equiv.Perm (Fin t), {x | σ x ≠ x} ⊆ ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) ∧ AntivaryOn (fun e => (edgeActiveCount cfg.H.spanningTrees cfg.lab e : ℝ) / (cfg.H.spanningTrees.card : ℝ)) (fun e => (a₀ (σ e) : ℝ)) ((cfg.S₁ᶜ : Finset (Fin t)) : Set (Fin t)) ∧ ((nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) < boundAReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ (σ e) : ℝ)) ∨ bcbUpper v3 v8 a₀ < ((2 : ℕ) : ℝ) * Real.pi * Real.log (boundAReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ (σ e) : ℝ))))) ∨ ((nerveThreshold t (cfg.d₁ + cfg.d₂) : ℝ) < boundBReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ e : ℝ)) ∨ bcbUpper v3 v8 a₀ < ((2 : ℕ) : ℝ) * Real.pi * Real.log (boundBReal cfg.H.spanningTrees cfg.lab cfg.S₁ᶜ (fun e => (a₀ e : ℝ))))
+def RowDecidedInExpansion {t : ℕ} (cfg : TwistReducedConfig t) : Prop := ∃ a₁ : Fin t → ℕ, MatchesPart cfg.S₁ a₁ ∧ (∀ e, a₁ e ≤ cfg.sizes e) ∧ (∀ e, a₁ e = cfg.sizes e ∨ (5 ≤ a₁ e ∧ a₁ e < cfg.sizes e)) ∧ (nerveThreshold t (cfg.d₁ + cfg.d₂) < weightedTauNat cfg.H.spanningTrees cfg.lab a₁ ∨ bcbUpper v3 v8 a₁ < ((2 : ℕ) : ℝ) * Real.pi * Real.log (weightedTauNat cfg.H.spanningTrees cfg.lab a₁ : ℝ))
 /-! ### Sweep Namespace Surface (`SweepLists`, `MapCensus7`, `SweepData7`, `SnapPy7`) -/
 namespace Sweep
 section SweepE
@@ -572,11 +435,9 @@ noncomputable def survivorParts8 : List (ℕ × ℕ × ℕ × ℕ) := [(5, 25, 0
 end Sweep
 /-! ### Headline Predicates (`HeadlineSpec`) -/
 def TutteCountSeven : Prop := Sweep.rootedPNSCount 7 = 408
-def MatchesRepTable (i : ℕ) (σ : Equiv.Perm (Dart 7)) : Prop :=
-  ∀ d : Dart 7, dartCode (σ d) = (Sweep.rep7Tables.getD i []).getD (dartCode d) 0
+def MatchesRepTable (i : ℕ) (σ : Equiv.Perm (Dart 7)) : Prop := ∀ d : Dart 7, dartCode (σ d) = (Sweep.rep7Tables.getD i []).getD (dartCode d) 0
 def TutteCountEight : Prop := Sweep.rootedPNSCount 8 = 1938
-def MatchesRepTable8 (i : ℕ) (σ : Equiv.Perm (Dart 8)) : Prop :=
-  ∀ d : Dart 8, dartCode (σ d) = (Sweep.rep8Tables.getD i []).getD (dartCode d) 0
+def MatchesRepTable8 (i : ℕ) (σ : Equiv.Perm (Dart 8)) : Prop := ∀ d : Dart 8, dartCode (σ d) = (Sweep.rep8Tables.getD i []).getD (dartCode d) 0
 /-! ### Frozen Headline Theorems -/
 theorem lem_nerve_bound {t : ℕ} (ht : 2 ≤ t) (vol : ℝ) (σ : Equiv.Perm (Dart t))
     (hσ : PlanarNonsep σ) (diag : Fin t → Bool) (vStar : NerveEdgeId t) (det : ℕ) (Λ : ℝ → ℝ)
@@ -985,5 +846,81 @@ theorem paper_thm2_tj8_unconditional_census {Knot : Type} (twistNumber crossingN
   IsCriticalCell 17 S₁ a₀ ∧ (∀ e, a₀ e ≤ X.size e) ∧ (∀ e, a₀ e = X.size e ∨ (5 ≤ a₀ e ∧ a₀ e < X.size e)) → ∀ p ∈ Sweep.survivorParts8, p.1 = i ∧ p.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) ∧ p.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) → ∀ cell ∈ Sweep.survivorCellGroups8.getD p.2.2.2 [], (cell ++ List.replicate S₁.card 1).Perm (List.ofFn a₀) → (∃ diag : Fin 8 → Bool, CompatibleDiag X diag ∧ ∃ vStar : NerveEdgeId 8, let uv := nerveEdgeEndpoints X.σ diag vStar
   let D := nerveDeg X.σ diag uv.1 + nerveDeg X.σ diag uv.2
   (hemisphereEdges X.σ diag vStar).card = 6 * 8 - 2 - D ∧ nerveThreshold 8 D < X.tau) ∨ bcbUpper v3 v8 X.size < 2 * Real.pi * Real.log (X.tau : ℝ) ∨ X ∈ Residual8) (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u) (hpi4 : 2 * Λ (Real.pi / 4) = catalanG) (h_diagram : ∀ K, twistNumber K = 8 → ∃ X, Realizes K X) (h_planar : ∀ K X, Realizes K X → PlanarNonsep X.σ) (h_size_pos : ∀ K X, Realizes K X → ∀ e, 1 ≤ X.size e) (h_one_bundle : ∀ K X, Realizes K X → ∀ e, X.size e = 1 → X.lab e = .bundle) (h_twist_reduced : ∀ K X, Realizes K X → twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true) (h_crossings : ∀ K X, Realizes K X → crossingNumber K = X.crossings) (h_det : ∀ K X, Realizes K X → det K = X.tau) (h_knot : ∀ K X, Realizes K X → linkComponentCount X = 1) (h_relabel : ∀ K X f, CommutesAlpha f → Realizes K X → Realizes K (X.relabel f)) (h_dual : ∀ K X, Realizes K X → Realizes K X.dual) (h_mirror : ∀ K X, Realizes K X → Realizes (mirrorKnot K) X.mirror) (h_mirror_vol : ∀ K, vol (mirrorKnot K) = vol K) (h_mirror_det : ∀ K, det (mirrorKnot K) = det K) (h_mirror_cross : ∀ K, crossingNumber (mirrorKnot K) = crossingNumber K) (h_dehn : ∀ K X diag, Realizes K X → CompatibleDiag X diag → vol K < augVol K X diag) (h_decomp : ∀ K X diag, Realizes K X → CompatibleDiag X diag → augVol K X diag = 2 * polyVol K X diag) (h_ortho : ∀ K X diag, Realizes K X → CompatibleDiag X diag → ∀ vStar : NerveEdgeId 8, ∃ θ : PolyEdge 8 → ℝ, (∀ p ∈ hemisphereEdges X.σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧ polyVol K X diag ≤ ∑ p ∈ hemisphereEdges X.σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p))) (h_adams : ∀ K X, Realizes K X → vol K < bcbUpper v3 v8 X.size) (hsnappy_enclose : ∀ K X, Realizes K X → X ∈ Residual8 → vol K ≤ certVolHi X) (hsnappy_bound : ∀ X, X ∈ Residual8 → certVolHi X < 2 * Real.pi * Real.log (X.tau : ℝ)) : ∀ K, twistNumber K = 8 → 17 ≤ crossingNumber K → vol K < 2 * Real.pi * Real.log (det K : ℝ) := by
+  sorry
+theorem prop_t8_terminal_reduction : ∃ R_all R_knot : Finset (ℕ × ℕ × ℕ × List ℕ), R_all.card = 417798 ∧ R_knot.card = 173628 ∧ R_knot ⊆ R_all ∧ (∀ r ∈ R_all, ∃ g, (r.1, r.2.1, r.2.2.1, g) ∈ Sweep.survivorParts8 ∧ r.2.2.2.length = 8 ∧ ∃ X : TaitDatum 8, MatchesRepTable8 r.1 X.σ ∧ r.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) ∧ r.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) ∧ List.ofFn X.size = r.2.2.2 ∧ (∀ e, 1 ≤ X.size e) ∧ 17 ≤ X.crossings ∧ (r ∈ R_knot ↔ Odd X.tau)) ∧ (∀ i < 62, ∀ X : TaitDatum 8, MatchesRepTable8 i X.σ → (∀ e, 1 ≤ X.size e) → (∀ e, X.size e = 1 → X.lab e = .bundle) → twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true → 17 ≤ X.crossings → ∀ a₀ : Fin 8 → ℕ, let S₁ : Finset (Fin 8) := Finset.univ.filter (fun e => X.size e = 1)
+  IsCriticalCell 17 S₁ a₀ → (∀ e, a₀ e ≤ X.size e) → (∀ e, a₀ e = X.size e ∨ (5 ≤ a₀ e ∧ a₀ e < X.size e)) → ∀ p ∈ Sweep.survivorParts8, p.1 = i → p.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) → p.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) → ∀ cell ∈ Sweep.survivorCellGroups8.getD p.2.2.2 [], (cell ++ List.replicate S₁.card 1).Perm (List.ofFn a₀) → (∃ diag : Fin 8 → Bool, CompatibleDiag X diag ∧ ∃ vStar : NerveEdgeId 8, let uv := nerveEdgeEndpoints X.σ diag vStar
+  let D := nerveDeg X.σ diag uv.1 + nerveDeg X.σ diag uv.2
+  (hemisphereEdges X.σ diag vStar).card = 6 * 8 - 2 - D ∧ nerveThreshold 8 D < X.tau) ∨ bcbUpper v3 v8 X.size < 2 * Real.pi * Real.log (X.tau : ℝ) ∨ ((i, p.2.1, p.2.2.1, List.ofFn X.size) ∈ R_all ∧ ((X.tau % 2 = 0 ∧ linkComponentCount X ≠ 1) ∨ (i, p.2.1, p.2.2.1, List.ofFn X.size) ∈ R_knot))) := by
+  sorry
+def terminalResidual8 (R : Finset (ℕ × ℕ × ℕ × List ℕ)) : Set (TaitDatum 8) := {X : TaitDatum 8 | ∃ i < 62, MatchesRepTable8 i X.σ ∧ (i, (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0), (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0), List.ofFn X.size) ∈ R}
+theorem paper_thm2_tj8_composed :
+    ∃ R_all R_knot : Finset (ℕ × ℕ × ℕ × List ℕ),
+      R_all.card = 417798 ∧ R_knot.card = 173628 ∧ R_knot ⊆ R_all ∧
+      (∀ r ∈ R_all, ∃ g, (r.1, r.2.1, r.2.2.1, g) ∈ Sweep.survivorParts8 ∧
+        r.2.2.2.length = 8 ∧
+        ∃ X : TaitDatum 8, MatchesRepTable8 r.1 X.σ ∧
+          r.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) ∧
+          r.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) ∧
+          List.ofFn X.size = r.2.2.2 ∧
+          (∀ e, 1 ≤ X.size e) ∧ 17 ≤ X.crossings ∧
+          (r ∈ R_knot ↔ Odd X.tau)) ∧
+      (∀ i < 62, ∀ X : TaitDatum 8, MatchesRepTable8 i X.σ →
+        (∀ e, 1 ≤ X.size e) → (∀ e, X.size e = 1 → X.lab e = .bundle) →
+        twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true →
+        17 ≤ X.crossings →
+        ∀ a₀ : Fin 8 → ℕ,
+          let S₁ : Finset (Fin 8) := Finset.univ.filter (fun e => X.size e = 1)
+          IsCriticalCell 17 S₁ a₀ → (∀ e, a₀ e ≤ X.size e) →
+          (∀ e, a₀ e = X.size e ∨ (5 ≤ a₀ e ∧ a₀ e < X.size e)) →
+          ∀ p ∈ Sweep.survivorParts8,
+            p.1 = i →
+            p.2.1 = (∑ e : Fin 8, if X.lab e = .bundle then 2 ^ e.val else 0) →
+            p.2.2.1 = (∑ e : Fin 8, if X.size e = 1 then 2 ^ e.val else 0) →
+            ∀ cell ∈ Sweep.survivorCellGroups8.getD p.2.2.2 [],
+              (cell ++ List.replicate S₁.card 1).Perm (List.ofFn a₀) →
+              (∃ diag : Fin 8 → Bool, CompatibleDiag X diag ∧
+                ∃ vStar : NerveEdgeId 8,
+                  let uv := nerveEdgeEndpoints X.σ diag vStar
+                  let D := nerveDeg X.σ diag uv.1 + nerveDeg X.σ diag uv.2
+                  (hemisphereEdges X.σ diag vStar).card = 6 * 8 - 2 - D ∧
+                  nerveThreshold 8 D < X.tau) ∨
+              bcbUpper v3 v8 X.size < 2 * Real.pi * Real.log (X.tau : ℝ) ∨
+              ((i, p.2.1, p.2.2.1, List.ofFn X.size) ∈ R_all ∧
+                ((X.tau % 2 = 0 ∧ linkComponentCount X ≠ 1) ∨
+                  (i, p.2.1, p.2.2.1, List.ofFn X.size) ∈ R_knot))) ∧
+      (∀ (Knot : Type) (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
+        (Realizes : Knot → TaitDatum 8 → Prop) (mirrorKnot : Knot → Knot)
+        (augVol polyVol : Knot → TaitDatum 8 → (Fin 8 → Bool) → ℝ) (Λ : ℝ → ℝ)
+        (certVolHi : TaitDatum 8 → ℝ)
+        (hderiv : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u)
+        (hpi4 : 2 * Λ (Real.pi / 4) = catalanG)
+        (h_diagram : ∀ K, twistNumber K = 8 → ∃ X, Realizes K X)
+        (h_planar : ∀ K X, Realizes K X → PlanarNonsep X.σ)
+        (h_size_pos : ∀ K X, Realizes K X → ∀ e, 1 ≤ X.size e)
+        (h_one_bundle : ∀ K X, Realizes K X → ∀ e, X.size e = 1 → X.lab e = .bundle)
+        (h_twist_reduced : ∀ K X, Realizes K X →
+          twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true)
+        (h_crossings : ∀ K X, Realizes K X → crossingNumber K = X.crossings)
+        (h_det : ∀ K X, Realizes K X → det K = X.tau)
+        (h_knot : ∀ K X, Realizes K X → linkComponentCount X = 1)
+        (h_relabel : ∀ K X f, CommutesAlpha f → Realizes K X → Realizes K (X.relabel f))
+        (h_dual : ∀ K X, Realizes K X → Realizes K X.dual)
+        (h_mirror : ∀ K X, Realizes K X → Realizes (mirrorKnot K) X.mirror)
+        (h_mirror_vol : ∀ K, vol (mirrorKnot K) = vol K)
+        (h_mirror_det : ∀ K, det (mirrorKnot K) = det K)
+        (h_mirror_cross : ∀ K, crossingNumber (mirrorKnot K) = crossingNumber K)
+        (h_dehn : ∀ K X diag, Realizes K X → CompatibleDiag X diag → vol K < augVol K X diag)
+        (h_decomp : ∀ K X diag, Realizes K X → CompatibleDiag X diag → augVol K X diag = 2 * polyVol K X diag)
+        (h_ortho : ∀ K X diag, Realizes K X → CompatibleDiag X diag → ∀ vStar : NerveEdgeId 8,
+          ∃ θ : PolyEdge 8 → ℝ,
+            (∀ p ∈ hemisphereEdges X.σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧
+            polyVol K X diag ≤ ∑ p ∈ hemisphereEdges X.σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p)))
+        (h_adams : ∀ K X, Realizes K X → vol K < bcbUpper v3 v8 X.size)
+        (hsnappy_enclose : ∀ K X, Realizes K X → X ∈ terminalResidual8 R_knot →
+          vol K ≤ certVolHi X)
+        (hsnappy_bound : ∀ X, X ∈ terminalResidual8 R_knot →
+          certVolHi X < 2 * Real.pi * Real.log (X.tau : ℝ)),
+        ∀ K, twistNumber K = 8 → 17 ≤ crossingNumber K →
+          vol K < 2 * Real.pi * Real.log (det K : ℝ)) := by
   sorry
 end KnotVolume

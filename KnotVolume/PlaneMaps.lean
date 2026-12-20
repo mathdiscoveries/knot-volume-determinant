@@ -11,7 +11,7 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Nat.Bitwise
 public import Mathlib.Data.Fintype.Powerset
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Plane maps as rotation systems on darts

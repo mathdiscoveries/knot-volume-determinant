@@ -7,7 +7,7 @@ module
 
 public import KnotVolume.PlaneMaps
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Permutation Cycle Counts, Induced Sub-Permutations, and the Connected Euler Inequality

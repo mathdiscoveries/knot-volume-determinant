@@ -7,7 +7,7 @@ module
 public import KnotVolume.MainTheorems
 public import KnotVolume.HeadlineSpec
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Headline Alignment Bundles for `KnotVolume`
@@ -31,7 +31,7 @@ namespace KnotVolume
 
 open Finset
 
-/-- **Draft 2 Lemma 2 (`lem:tau-bounds`, 100% unconditional pure-kernel)**:
+/-- **Lemma 4 (Draft 2 Lemma 2; `lem:tau-bounds`, 100% unconditional pure-kernel)**:
 Bound A, Bound B, rearrangement placement minimization (and Bound A placement corollary),
 plus exact integer `N`-th and `p_k`-th root forms on any connected nonempty finite multigraph `H`. -/
 theorem paper_lem2_tau_bounds {n t : ℕ} (hn : 0 < n) (H : FinMultigraph n t)
@@ -70,7 +70,7 @@ theorem paper_lem2_tau_bounds {n t : ℕ} (hn : 0 < n) (H : FinMultigraph n t)
   · intro a r hS₁ hroot
     exact boundB_nat_root_le_tau H.spanningTrees s S₁ a r hS₁ hroot
 
-/-- **Draft 2 Lemma 3 (`lem:critical-lowering`, 100% unconditional pure-kernel)**:
+/-- **Lemma 5 (Draft 2 Lemma 3; `lem:critical-lowering`, 100% unconditional pure-kernel)**:
 Multi-affinity of `τ(a)` (with positive linear coefficient `≥ 1` whenever all coordinates are `≥ 1`)
 and strict linear monotonicity on any connected, loopless, bridgeless multigraph `H`; Adams BCB
 saturation for twist sizes `≥ 5` (`bcbPrinted ≤ bcbUpper`); critical-cell lowering at `c_min = 17`
@@ -133,7 +133,7 @@ theorem paper_lem3_critical_lowering {n m : ℕ} (hn : 0 < n) (H : FinMultigraph
     exact ⟨upward_expansion_bound H.spanningTrees hne s hact a₀ hpart₀.pos B,
       upward_expansion_finite H.spanningTrees hne s hact a₀ hpart₀.pos B⟩
 
-/-- **Draft 2 Proposition 3 (`prop:kernel-checks`, 100% unconditional pure-kernel)**:
+/-- **Proposition 9 (Draft 2 Proposition 3; `prop:kernel-checks`, 100% unconditional pure-kernel)**:
 Complete pure-kernel verification of:
 1. Orthoscheme calculus maximization `Λ(θ) + Λ(π/2 - θ) ≤ G`, hemisphere edge count
    `6t - 2 - (d₁ + d₂)` on the admissible domain `2 ≤ d₁, 2 ≤ d₂, d₁ + d₂ ≤ 6t - 2`,

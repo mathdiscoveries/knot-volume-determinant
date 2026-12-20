@@ -8,7 +8,7 @@ module
 public import KnotVolume.TutteEuler
 public import KnotVolume.TutteIso
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Duality, Deletion–Contraction Dichotomy, and Inductive Completeness for Tutte's Census

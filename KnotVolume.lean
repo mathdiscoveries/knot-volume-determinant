@@ -18,3 +18,5 @@ public import KnotVolume.TutteCount
 public import KnotVolume.PaperDraft2
 public import KnotVolume.HeadlineSpec
 public import KnotVolume.RelabelInv
+public import KnotVolume.T8Terminal
+public import KnotVolume.Theorem2Composed

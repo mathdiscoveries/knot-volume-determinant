@@ -7,7 +7,7 @@ module
 
 public import KnotVolume
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Statement-Fidelity Sanity Checks and Hypothesis-Satisfiability Witnesses for `KnotVolume`
@@ -26,9 +26,11 @@ import Mathlib.Tactic
    - `prop_t8_first_stage_unconditional_nonvacuous`
    - `thm_tj7_unconditional_census_nonvacuous`
    - `paper_thm2_tj8_unconditional_census_nonvacuous`
+   - `paper_thm2_tj8_composed_nonvacuous` (for every row set `R` in place of `R_knot`)
 2. Affirmative and negative definition tests referencing public headline definitions (`PlanarNonsep`,
    `Admissible`, `MatchesRepTable`, `weightedTauNat`, `IsCriticalCell`, `MatchesPart`,
-   `nerveThreshold`, `tutteRooted`, `bcbUpper`, `NervePolyhedronHyp`).
+   `nerveThreshold`, `tutteRooted`, `bcbUpper`, `NervePolyhedronHyp`,
+   `terminalResidual8`).
 -/
 
 public section
@@ -425,6 +427,120 @@ theorem paper_thm2_tj8_unconditional_census_nonvacuous :
       have h1 : (2 : ℝ) * 3.14159265358979323846 < 2 * Real.pi := by linarith
       exact mul_lt_mul'' h1 hllo8 (by positivity) (by positivity)
     linarith
+
+/-- Hypothesis-satisfiability witness for `KnotVolume.paper_thm2_tj8_composed`: for every finite row
+set `R`, hence for the `R_knot` the theorem produces, one model satisfies all its premises, with the
+two external volume premises stated on `terminalResidual8 R`. -/
+theorem paper_thm2_tj8_composed_nonvacuous (R : Finset (ℕ × ℕ × ℕ × List ℕ)) :
+    ∃ (Knot : Type) (twistNumber crossingNumber det : Knot → ℕ) (vol : Knot → ℝ)
+      (Realizes : Knot → TaitDatum 8 → Prop) (mirrorKnot : Knot → Knot)
+      (augVol polyVol : Knot → TaitDatum 8 → (Fin 8 → Bool) → ℝ) (Λ : ℝ → ℝ)
+      (certVolHi : TaitDatum 8 → ℝ)
+      (_ : ∀ u ∈ Set.Ioo (0 : ℝ) (Real.pi / 2), HasDerivAt Λ (-Real.log (2 * Real.sin u)) u)
+      (_ : 2 * Λ (Real.pi / 4) = catalanG)
+      (_ : ∀ K, twistNumber K = 8 → ∃ X, Realizes K X)
+      (_ : ∀ K X, Realizes K X → PlanarNonsep X.σ)
+      (_ : ∀ K X, Realizes K X → ∀ e, 1 ≤ X.size e)
+      (_ : ∀ K X, Realizes K X → ∀ e, X.size e = 1 → X.lab e = .bundle)
+      (_ : ∀ K X, Realizes K X →
+        twistReduced X.σ X.lab (fun e => decide (X.size e = 1)) = true)
+      (_ : ∀ K X, Realizes K X → crossingNumber K = X.crossings)
+      (_ : ∀ K X, Realizes K X → det K = X.tau)
+      (_ : ∀ K X, Realizes K X → linkComponentCount X = 1)
+      (_ : ∀ K X f, CommutesAlpha f → Realizes K X → Realizes K (X.relabel f))
+      (_ : ∀ K X, Realizes K X → Realizes K X.dual)
+      (_ : ∀ K X, Realizes K X → Realizes (mirrorKnot K) X.mirror)
+      (_ : ∀ K, vol (mirrorKnot K) = vol K)
+      (_ : ∀ K, det (mirrorKnot K) = det K)
+      (_ : ∀ K, crossingNumber (mirrorKnot K) = crossingNumber K)
+      (_ : ∀ K X diag, Realizes K X → CompatibleDiag X diag → vol K < augVol K X diag)
+      (_ : ∀ K X diag, Realizes K X → CompatibleDiag X diag →
+        augVol K X diag = 2 * polyVol K X diag)
+      (_ : ∀ K X diag, Realizes K X → CompatibleDiag X diag →
+        ∀ vStar : NerveEdgeId 8,
+          ∃ θ : PolyEdge 8 → ℝ,
+            (∀ p ∈ hemisphereEdges X.σ diag vStar, θ p ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)) ∧
+            polyVol K X diag ≤
+              ∑ p ∈ hemisphereEdges X.σ diag vStar, (Λ (θ p) + Λ (Real.pi / 2 - θ p)))
+      (_ : ∀ K X, Realizes K X → vol K < bcbUpper v3 v8 X.size)
+      (_ : ∀ K X, Realizes K X → X ∈ terminalResidual8 R → vol K ≤ certVolHi X)
+      (_ : ∀ X, X ∈ terminalResidual8 R →
+        certVolHi X < 2 * Real.pi * Real.log (X.tau : ℝ))
+      (K : Knot) (_ : twistNumber K = 8) (_ : 17 ≤ crossingNumber K), True := by
+  refine ⟨Unit, fun _ => 8, fun _ => 34, fun _ => 8393, fun _ => -1,
+    fun _ X => wit8Orbit X, fun _ => (), fun _ _ _ => 0, fun _ _ _ => 0, lobachevskyFn,
+    fun X => 2 * Real.pi * Real.log (X.tau : ℝ) - 1,
+    lobachevskyFn_deriv, lobachevskyFn_pi4, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    fun _ => rfl, fun _ => rfl, fun _ => rfl, ?_, ?_, ?_, ?_, ?_, ?_, (), rfl, by decide,
+    trivial⟩
+  · intro _ _
+    exact ⟨wit8X0, ⟨0, by decide⟩, 1, fun _ => rfl, rfl⟩
+  · intro _ X ⟨op, f, hf, hX⟩
+    rw [hX]
+    exact relabel_preserves_planarNonsep (by omega) hf (wit8Base_planar op)
+  · intro _ X ⟨op, f, _hf, hX⟩ e
+    rw [hX]
+    exact le_trans (by omega : 1 ≤ 2) (wit8Base_size_ge2 op (f⁻¹ (e, false)).1)
+  · intro _ X ⟨op, f, hf, hX⟩
+    rw [hX]
+    exact (relabel_preserves_admissible hf (wit8Base_adm op)).one_bundle
+  · intro _ X ⟨op, f, hf, hX⟩
+    rw [hX]
+    exact (relabel_preserves_admissible hf (wit8Base_adm op)).twist_reduced
+  · intro _ X ⟨op, f, hf, hX⟩
+    rw [hX, relabel_preserves_crossings hf, wit8Base_cross op]
+  · intro _ X ⟨op, f, hf, hX⟩
+    rw [hX, relabel_preserves_tau hf, wit8Base_tau op]
+  · intro _ X ⟨op, f, hf, hX⟩
+    have hpl : PlanarNonsep X.σ := by
+      rw [hX]; exact relabel_preserves_planarNonsep (by omega) hf (wit8Base_planar op)
+    have htau : X.tau = 8393 := by
+      rw [hX, relabel_preserves_tau hf, wit8Base_tau op]
+    exact (odd_tau_iff_linkComponentCount_eq_one (by omega) X hpl).1 (htau ▸ ⟨4196, rfl⟩)
+  · intro _ _ _ hf hX; exact wit8Orbit_relabel hf hX
+  · intro _ _ hX; exact wit8Orbit_dual hX
+  · intro _ _ hX; exact wit8Orbit_mirror hX
+  · intro _ _ _ _ _; norm_num
+  · intro _ _ _ _ _; norm_num
+  · intro _ _ _ _ _ _
+    refine ⟨fun _ => Real.pi / 4, fun _ _ => ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, ?_⟩
+    have hsub : Real.pi / 2 - Real.pi / 4 = Real.pi / 4 := by ring
+    simp only [hsub, ← two_mul, lobachevskyFn_pi4, Finset.sum_const, nsmul_eq_mul]
+    exact mul_nonneg (Nat.cast_nonneg _) (le_of_lt catalanG_pos)
+  · intro _ X ⟨op, f, _hf, hX⟩
+    have hv3 := v3_bounds
+    have hge2 : ∀ e : Fin 8, 2 ≤ X.size e := by
+      intro e; rw [hX]; exact wit8Base_size_ge2 op (f⁻¹ (e, false)).1
+    have hw : ∀ e : Fin 8, (6 : ℝ) ≤ bcbWeightCons v3 v8 (X.size e) := by
+      intro e
+      have h2 := hge2 e
+      rcases hsz : X.size e with _ | _ | _ | _ | _ | k
+      · omega
+      · omega
+      · unfold bcbWeightCons; linarith [hv3.1]
+      · unfold bcbWeightCons; norm_num
+      · unfold bcbWeightCons; norm_num
+      · unfold bcbWeightCons; linarith [hv3.1]
+    have hcut : bcbCutCons v3 (maxTwist X.size) ≤ 16 := by
+      rcases hm : maxTwist X.size with _ | _ | _ | _ | _ | k
+      · unfold bcbCutCons; norm_num
+      · unfold bcbCutCons; norm_num
+      · unfold bcbCutCons; linarith [hv3.2]
+      · unfold bcbCutCons; norm_num
+      · unfold bcbCutCons; norm_num
+      · unfold bcbCutCons; norm_num
+    have hsum : (48 : ℝ) ≤ ∑ e : Fin 8, bcbWeightCons v3 v8 (X.size e) := by
+      calc (48 : ℝ) = ∑ _e : Fin 8, (6 : ℝ) := by simp; norm_num
+        _ ≤ ∑ e : Fin 8, bcbWeightCons v3 v8 (X.size e) := Finset.sum_le_sum fun e _ => hw e
+    unfold bcbUpper
+    linarith
+  · intro _ X _ _
+    have h : 0 ≤ 2 * Real.pi * Real.log (X.tau : ℝ) :=
+      mul_nonneg (by positivity) (Real.log_natCast_nonneg _)
+    change (-1 : ℝ) ≤ 2 * Real.pi * Real.log (X.tau : ℝ) - 1
+    linarith
+  · intro X _
+    exact sub_one_lt _
 
 /-- Hypothesis-satisfiability witness for `KnotVolume.paper_thm2_tj8_conditional` (inhabiting
 `TutteCountEight` via `tutteCountEight`). -/
@@ -1127,6 +1243,29 @@ theorem sanity_neg_t8_first_stage_defs :
       exact witness_E7_21_complete.2.2.2.2.2.1
     omega
   · unfold TutteCountEight at h1; omega
+
+/-- Positive sanity check on `terminalResidual8`: the datum on class representative `0` with every
+twist region a bundle of `2` crossings lies in the residual set cut out by its own row, whose label
+mask is `255` and whose ones mask is `0`. -/
+theorem sanity_pos_terminalResidual8 :
+    (⟨Sweep.rep8 0, fun _ => .bundle, fun _ => 2⟩ : TaitDatum 8) ∈
+      terminalResidual8 {(0, 255, 0, [2, 2, 2, 2, 2, 2, 2, 2])} := by
+  refine ⟨0, by decide, matchesRepTable8_rep8 (by decide), ?_⟩
+  rw [Finset.mem_singleton]
+  decide
+
+/-- Negative sanity checks on `terminalResidual8`: the empty row set cuts out no datum, and a row
+that differs from the row of the datum only in one twist-region size does not admit the datum. -/
+theorem sanity_neg_terminalResidual8 :
+    ¬ ((∃ X : TaitDatum 8, X ∈ terminalResidual8 ∅) ∨
+       (⟨Sweep.rep8 0, fun _ => .bundle, fun _ => 2⟩ : TaitDatum 8) ∈
+         terminalResidual8 {(0, 255, 0, [3, 2, 2, 2, 2, 2, 2, 2])}) := by
+  rintro (⟨X, i, _, _, h⟩ | ⟨i, _, _, h⟩)
+  · exact absurd h (Finset.notMem_empty _)
+  · rw [Finset.mem_singleton] at h
+    have hsize : List.ofFn (fun _ : Fin 8 => 2) = [3, 2, 2, 2, 2, 2, 2, 2] :=
+      congrArg (fun r => r.2.2.2) h
+    exact absurd hsize (by decide)
 
 end Sanity
 end KnotVolume

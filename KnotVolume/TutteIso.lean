@@ -8,7 +8,7 @@ module
 public import KnotVolume.Sweep8Base
 public import KnotVolume.TutteData
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Computable Rooted-Map Isomorphism Checker and Edge-Insertion Witness Soundness

@@ -10,7 +10,7 @@ public import KnotVolume.CriticalLowering
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Algebra.Order.Rearrangement
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Soundness of the kernel elimination sweep

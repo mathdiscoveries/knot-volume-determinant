@@ -10,12 +10,12 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.Set.Finite.Lattice
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
-# Main Lemma 3 (`lem:critical-lowering`): Monotonicity, Critical-Cell Lowering, and Finite Termination
+# Lemma 5 (`lem:critical-lowering`): Monotonicity, Critical-Cell Lowering, and Finite Termination
 
-Unconditional pure-kernel Lean 4 formalization (ZERO external axioms) of Lemma 3 of the
+Unconditional pure-kernel Lean 4 formalization (ZERO external axioms) of Lemma 5 of the
 manuscript:
 
 1. **Multi-affinity and strict coordinate monotonicity of `τ(a)`** (`weightedTauNat_update_eq`,
@@ -265,7 +265,7 @@ theorem bcbUpper_update_ge_five (v3 v8 : ℝ) (a : E → ℕ) (e : E) (x : ℕ)
   · subst h; exact Or.inr ⟨ha5, by simpa using hx5⟩
   · exact Or.inl (Function.update_of_ne h x a)
 
-/-! ### 3. Critical-Cell Lowering (Lemma 3, Part 1) -/
+/-! ### 3. Critical-Cell Lowering (Lemma 5, Part 1) -/
 
 /-- A twist-size vector `a` matches a part with single-crossing set `S₁` if `a_e = 1` on `S₁`
 and `a_e ≥ 2` on the free-edge set `F = S₁ᶜ`. -/
@@ -285,7 +285,7 @@ or `∑ a_e = cMin` (with at least one entry `≥ 6` if not all `≤ 5`). -/
 def IsCriticalCell (cMin : ℕ) (S₁ : Finset E) (a : E → ℕ) : Prop :=
   MatchesPart S₁ a ∧ cMin ≤ ∑ e : E, a e ∧ ((∀ e ∈ S₁ᶜ, a e ≤ 5) ∨ ∑ e : E, a e = cMin)
 
-/-- **Lemma 3, Part (1) (Critical-cell lowering)**: Every configuration `a` matching part `S₁`
+/-- **Lemma 5, Part (1) (Critical-cell lowering)**: Every configuration `a` matching part `S₁`
 with crossing count `∑ a_e ≥ cMin` lowers by finitely many decrements of entries `≥ 6` to a
 critical cell `a₀` matching the SAME part `S₁`, with `a₀ ≤ a`, `τ(a₀) ≤ τ(a)`, and identical
 Adams BCB (`bcbUpper a₀ = bcbUpper a`, `bcbPrinted a₀ = bcbPrinted a`). -/
@@ -374,7 +374,7 @@ theorem vol_det_lift_from_lowered (trees : Finset (Finset E)) (hne : trees.Nonem
     exact Real.log_le_log htau_pos (Nat.cast_le.mpr htau)
   exact ⟨htau, hbcb, hlog⟩
 
-/-! ### 4. Finite Termination of Upward Row Expansion (Lemma 3, Part 2) -/
+/-! ### 4. Finite Termination of Upward Row Expansion (Lemma 5, Part 2) -/
 
 /-- Explicit finite crossing-number cutoff for upward expansion: once the sum of increments
 `∑_e (a_e - a₀_e)` reaches `⌈exp(B / (2π))⌉ + 1`, we strictly have `B < 2π log τ(a)`. -/
@@ -401,7 +401,7 @@ theorem upward_expansion_bound (trees : Finset (Finset E)) (hne : trees.Nonempty
     exact hexp_lt
   exact (div_lt_iff₀' h2pi).mp hlog
 
-/-- **Lemma 3, Part (2) (Finite termination)**: For any starting configuration `a₀` and any real
+/-- **Lemma 5, Part (2) (Finite termination)**: For any starting configuration `a₀` and any real
 threshold `B` (e.g. `min (nerveBound G t D) (bcbUpper v3 v8 a₀)`), only finitely many
 upward-expanded configurations `a ≥ a₀` fail `B < 2π log τ(a)`. -/
 theorem upward_expansion_finite (trees : Finset (Finset E)) (hne : trees.Nonempty)
@@ -431,7 +431,7 @@ theorem upward_expansion_finite (trees : Finset (Finset E)) (hne : trees.Nonempt
     Set.Finite.pi fun e => (Finset.Icc (a₀ e) (a₀ e + M)).finite_toSet
   exact hfin.subset fun a ha e _ => ha e
 
-/-- **Bundled Main Lemma 3 (`lem:critical-lowering`)**: Combines critical-cell lowering at
+/-- **Bundled Lemma 5 (`lem:critical-lowering`)**: Combines critical-cell lowering at
 `cMin = 17`, invariance of Adams BCB on entries `≥ 5`, strict monotonicity of `τ`, and finite
 termination of upward expansion for every connected, loopless, bridgeless multigraph `H`. -/
 theorem lem_critical_lowering {n m : ℕ} (hn : 0 < n) (H : FinMultigraph n m)

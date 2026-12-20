@@ -8,7 +8,7 @@ module
 public import KnotVolume.SweepData7
 public import KnotVolume.SweepSound
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # The t = 7 elimination sweep, checked by the kernel

@@ -9,7 +9,7 @@ public import KnotVolume.Sweep7Checks
 public import KnotVolume.Sweep8Checks
 public import KnotVolume.TutteCount
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Headline Pure-Kernel Statements for `t = 7` and `t = 8`
@@ -112,7 +112,7 @@ theorem matchesRepTable_iff_eq_rep7 {i : ℕ} (hi : i < 18) (σ : Equiv.Perm (Da
     rw [h]
     exact matchesRepTable_rep7 hi
 
-/-- **Proposition 1 (`prop:t7-reduction`, 100% pure-kernel elimination sweep)**:
+/-- **Proposition 6 (`prop:t7-reduction`, 100% pure-kernel elimination sweep)**:
 Given Tutte's rooted map count `TutteCountSeven` (`rootedPNSCount 7 = 408`):
 1. Every 7-edge nonseparable planar map `σ` is isomorphic (via a dart permutation commuting with
    `α`, together with duality and mirror reflection) to one of the 18 class maps in

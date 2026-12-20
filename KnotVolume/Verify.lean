@@ -8,10 +8,12 @@ module
 public import KnotVolume
 
 /-!
-# Complete Pure-Kernel Axiom Verification for `KnotVolume`
+# Pure-Kernel Axiom Verification for `KnotVolume`
 
-Verifies that every public theorem across all proved modules of `KnotVolume` depends strictly
-on Lean 4 standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Verifies that all 1,349 explicitly listed public theorems and lemmas across the proved
+modules of `KnotVolume` depend strictly on Lean 4 standard foundational axioms
+(`propext`, `Classical.choice`, `Quot.sound`), excluding compiler-generated auxiliary
+equation lemmas (such as `*.eq_1`) and `Sanity.lean`.
 -/
 
 -- KnotVolume.ConstantsAndNerve (61 public theorems)
@@ -1430,3 +1432,91 @@ on Lean 4 standard foundational axioms (`propext`, `Classical.choice`, `Quot.sou
 #print axioms KnotVolume.thm_tj7_unconditional_census
 #print axioms KnotVolume.tutteCountEight
 #print axioms KnotVolume.tutteCountSeven
+
+-- KnotVolume.T8Core, T8Trees, T8Keys0..7, T8Parts0..35, T8Sound, T8Terminal (83 public theorems)
+#print axioms KnotVolume.Sweep.bit_bitsOf8
+#print axioms KnotVolume.Sweep.bitsOf8_eq_of_boolMask
+#print axioms KnotVolume.Sweep.bitsOf8_length
+#print axioms KnotVolume.Sweep.boolMask_bitsOf8
+#print axioms KnotVolume.Sweep.closeCover_sound
+#print axioms KnotVolume.Sweep.countOddKeys_eq_filter_length
+#print axioms KnotVolume.Sweep.decideBoundFast_sound
+#print axioms KnotVolume.Sweep.getBoolTree_build
+#print axioms KnotVolume.Sweep.keyOddTau_iff
+#print axioms KnotVolume.Sweep.keyRowValid_sound
+#print axioms KnotVolume.Sweep.keyTree_mem
+#print axioms KnotVolume.Sweep.keysValid_sound
+#print axioms KnotVolume.Sweep.list_all_drop_of_take
+#print axioms KnotVolume.Sweep.list_ofFn_rowFun
+#print axioms KnotVolume.Sweep.ofGaps_length
+#print axioms KnotVolume.Sweep.partAllSet_card
+#print axioms KnotVolume.Sweep.partAllSet_witness
+#print axioms KnotVolume.Sweep.partKnotSet_card
+#print axioms KnotVolume.Sweep.partKnotSet_subset
+#print axioms KnotVolume.Sweep.partRawOK_of_chunks
+#print axioms KnotVolume.Sweep.partRawOK_sound
+#print axioms KnotVolume.Sweep.placeCover_sound
+#print axioms KnotVolume.Sweep.rowKey_rowOfKey
+#print axioms KnotVolume.Sweep.rowOfKey_add_pow64
+#print axioms KnotVolume.Sweep.rowOfKey_getD
+#print axioms KnotVolume.Sweep.rowOfKey_getElem
+#print axioms KnotVolume.Sweep.rowOfKey_injOn
+#print axioms KnotVolume.Sweep.rowOfKey_length
+#print axioms KnotVolume.Sweep.rowOfKey_rowKey
+#print axioms KnotVolume.Sweep.rowsCont_length_le
+#print axioms KnotVolume.Sweep.runCloseChunks_append
+#print axioms KnotVolume.Sweep.runPlaceChunks_append
+#print axioms KnotVolume.Sweep.t8_shard_0_ok
+#print axioms KnotVolume.Sweep.t8_shard_1_ok
+#print axioms KnotVolume.Sweep.t8_shard_2_ok
+#print axioms KnotVolume.Sweep.t8_shard_3_ok
+#print axioms KnotVolume.Sweep.t8_shard_4_ok
+#print axioms KnotVolume.Sweep.t8_shard_5_ok
+#print axioms KnotVolume.Sweep.t8_shard_6_ok
+#print axioms KnotVolume.Sweep.t8_shard_7_ok
+#print axioms KnotVolume.Sweep.t8_shard_8_ok
+#print axioms KnotVolume.Sweep.t8_shard_9_ok
+#print axioms KnotVolume.Sweep.t8_shard_10_ok
+#print axioms KnotVolume.Sweep.t8_shard_11_ok
+#print axioms KnotVolume.Sweep.t8_shard_12_ok
+#print axioms KnotVolume.Sweep.t8_shard_13_ok
+#print axioms KnotVolume.Sweep.t8_shard_14_ok
+#print axioms KnotVolume.Sweep.t8_shard_15_ok
+#print axioms KnotVolume.Sweep.t8_shard_16_ok
+#print axioms KnotVolume.Sweep.t8_shard_17_ok
+#print axioms KnotVolume.Sweep.t8_shard_18_ok
+#print axioms KnotVolume.Sweep.t8_shard_19_ok
+#print axioms KnotVolume.Sweep.t8_shard_20_ok
+#print axioms KnotVolume.Sweep.t8_shard_21_ok
+#print axioms KnotVolume.Sweep.t8_shard_22_ok
+#print axioms KnotVolume.Sweep.t8_shard_23_ok
+#print axioms KnotVolume.Sweep.t8_shard_24_ok
+#print axioms KnotVolume.Sweep.t8_shard_25_ok
+#print axioms KnotVolume.Sweep.t8_shard_26_ok
+#print axioms KnotVolume.Sweep.t8_shard_27_ok
+#print axioms KnotVolume.Sweep.t8_shard_28_ok
+#print axioms KnotVolume.Sweep.t8_shard_29_ok
+#print axioms KnotVolume.Sweep.t8_shard_30_ok
+#print axioms KnotVolume.Sweep.t8_shard_31_ok
+#print axioms KnotVolume.Sweep.t8_shard_32_ok
+#print axioms KnotVolume.Sweep.t8_shard_33_ok
+#print axioms KnotVolume.Sweep.t8_shard_34_ok
+#print axioms KnotVolume.Sweep.t8_shard_35_ok
+#print axioms KnotVolume.Sweep.t8_terminal_of_entries
+#print axioms KnotVolume.Sweep.t8_trees_ok
+#print axioms KnotVolume.Sweep.t8keys_shard0_ok
+#print axioms KnotVolume.Sweep.t8keys_shard1_ok
+#print axioms KnotVolume.Sweep.t8keys_shard2_ok
+#print axioms KnotVolume.Sweep.t8keys_shard3_ok
+#print axioms KnotVolume.Sweep.t8keys_shard4_ok
+#print axioms KnotVolume.Sweep.t8keys_shard5_ok
+#print axioms KnotVolume.Sweep.t8keys_shard6_ok
+#print axioms KnotVolume.Sweep.t8keys_shard7_ok
+#print axioms KnotVolume.Sweep.takeKeyTree_mem
+#print axioms KnotVolume.Sweep.tauFast_eq_tauL
+#print axioms KnotVolume.Sweep.tauFast_eq_tauL_row
+#print axioms KnotVolume.Sweep.tauFast_mod2
+#print axioms KnotVolume.prop_t8_terminal_reduction
+
+-- KnotVolume.Theorem2Composed (1 public theorem)
+#print axioms KnotVolume.paper_thm2_tj8_composed

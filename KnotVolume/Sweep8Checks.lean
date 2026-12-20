@@ -50,7 +50,7 @@ public import KnotVolume.Sweep8Reps19
 public import KnotVolume.Sweep8Reps20
 public import KnotVolume.Sweep8Reps21
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 @[expose] public section
 

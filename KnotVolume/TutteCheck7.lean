@@ -7,7 +7,7 @@ module
 
 public import KnotVolume.TutteStep
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Pure-Kernel Deletion–Contraction Completeness for `E = 2..7` (`census7`)

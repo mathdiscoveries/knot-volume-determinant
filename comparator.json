@@ -15,7 +15,9 @@
     "KnotVolume.prop_t7_reduction_unconditional",
     "KnotVolume.prop_t8_first_stage_unconditional",
     "KnotVolume.thm_tj7_unconditional_census",
-    "KnotVolume.paper_thm2_tj8_unconditional_census"
+    "KnotVolume.paper_thm2_tj8_unconditional_census",
+    "KnotVolume.prop_t8_terminal_reduction",
+    "KnotVolume.paper_thm2_tj8_composed"
   ],
   "definition_names": [],
   "permitted_axioms": [

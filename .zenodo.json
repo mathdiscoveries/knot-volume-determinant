@@ -6,7 +6,7 @@
     }
   ],
   "title": "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)",
-  "description": "Lean 4 + Mathlib formalization (knot-volume-determinant; 14 compared theorems, 1,265 explicitly listed declarations in KnotVolume/Verify.lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 14 intentional Palomar Comparator sorry placeholders). Proves unconditionally Tutte's counts R(7) = 408 and R(8) = 1,938, the algebraic and analytic bounds, the complete t = 7 map census and elimination sweep (with 300 numerical comparisons of externally reported SnapPy endpoints), and the t = 8 62-class census and first-stage coverage sweep into a recorded 717-part / 7,092-cell survivor table. Both knot volume-determinant inequalities (Theorems 1 and 2) remain conditional on external hyperbolic-geometry and diagram literature hypotheses and external SnapPy volume enclosures, and Theorem 2 also assumes external terminal placement expansion on the recorded 7,092-cell survivor table. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (knot-volume-determinant; 16 compared signatures — including 8 retained compatibility versions — 1,349 explicitly listed declarations in KnotVolume/Verify.lean, 38 sanity theorems; Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 16 intentional Palomar Comparator sorry placeholders). Proves unconditionally Tutte's counts R(7) = 408 and R(8) = 1,938, the algebraic and analytic bounds, the complete t = 7 map census and elimination sweep (with 300 numerical comparisons of externally reported SnapPy endpoints), the t = 8 62-class census and first-stage coverage sweep into a recorded 717-part / 7,092-cell survivor table, and the unconditional terminal placement reduction (prop_t8_terminal_reduction) into finite residual sets R_all (417,798 rows) and R_knot (173,628 odd-tau knot rows). The primary Theorem 2 signature (paper_thm2_tj8_composed) composes prop_t8_terminal_reduction directly inside Lean 4, eliminating the former h_terminal premise and free residual set; earlier conditional signatures (paper_thm2_tj8_conditional, paper_thm2_tj8_unconditional_census) are retained verbatim for backward compatibility. Both knot volume-determinant inequalities (Theorems 1 and 2) remain conditional on external hyperbolic-geometry and diagram literature hypotheses and external SnapPy volume enclosures (absent from this standalone Lean repository: the companion paper bundle archives the 300 seven-region enclosures, the 417,798-row eight-region residual table carrying no volume columns, the 15-job E8.76 route transcript, and the primary-pass summary and SHA-256 manifest, while the 27 MB primary eight-region SnapPy enclosure transcript decided.tsv.gz remains upstream). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -44,6 +44,11 @@
     },
     {
       "identifier": "https://arxiv.org/abs/1704.02344",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2301.09855",
       "relation": "references",
       "resource_type": "publication-preprint"
     },

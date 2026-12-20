@@ -11,7 +11,7 @@ public import KnotVolume.MapCensus7
 public import KnotVolume.Sweep7
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Relabelling Invariance and Constructive Model Witnesses for `KnotVolume`

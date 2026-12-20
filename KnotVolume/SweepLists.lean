@@ -9,7 +9,7 @@ public import KnotVolume.PlaneMaps
 public import KnotVolume.TauBounds
 public import Mathlib.Data.List.Sort
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Lists for the kernel sweep, and their bridge to the `Finset` statements

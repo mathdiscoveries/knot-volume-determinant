@@ -7,7 +7,7 @@ module
 
 public import KnotVolume.PlaneMaps
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
 # Combinatorial Nerve Polyhedron, Hemisphere Edge Count, Twist-Reduced Admissibility, and Determinant Parity

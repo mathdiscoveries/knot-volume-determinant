@@ -10,12 +10,12 @@ public import Mathlib.Algebra.Order.Rearrangement
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-import Mathlib.Tactic
+import KnotVolume.Tactics
 
 /-!
-# Main Lemma 2 (`lem:tau-bounds`): Weighted Spanning-Tree Determinant Lower Bounds
+# Lemma 4 (`lem:tau-bounds`): Weighted Spanning-Tree Determinant Lower Bounds
 
-Unconditional pure-kernel Lean 4 formalization (ZERO external axioms) of Lemma 2 of the
+Unconditional pure-kernel Lean 4 formalization (ZERO external axioms) of Lemma 4 of the
 manuscript:
 
 1. **Bound A (`boundA_le_tau`)**: AM–GM across all `N = |𝒯(H)|` spanning trees:
@@ -95,7 +95,7 @@ theorem rpow_prod_trees_eq (trees : Finset (Finset E)) (s : E → EdgeLabel)
   refine Finset.prod_congr rfl fun e he => ?_
   rw [← Real.rpow_natCast, ← Real.rpow_mul (hF e he), div_eq_mul_inv]
 
-/-- **Lemma 2, Part (1) (Bound A)**: For any nonempty set of spanning trees `trees`,
+/-- **Lemma 4, Part (1) (Bound A)**: For any nonempty set of spanning trees `trees`,
 `τ(a) ≥ N · ∏_{e ∈ F} a_e^{m_e / N}` where `N = |trees|` and `F = S₁ᶜ`. -/
 theorem boundA_le_tau (trees : Finset (Finset E)) (hne : trees.Nonempty)
     (s : E → EdgeLabel) (S₁ : Finset E) (a : E → ℝ)
@@ -124,7 +124,7 @@ theorem boundA_le_tau (trees : Finset (Finset E)) (hne : trees.Nonempty)
   have := mul_le_mul_of_nonneg_left hamgm (le_of_lt hNpos)
   rwa [← mul_assoc, mul_inv_cancel₀ hNne, one_mul] at this
 
-/-- **Lemma 2, Part (2) (Bound B)**: Partitioning `trees` into active-count classes `𝒯_k`
+/-- **Lemma 4, Part (2) (Bound B)**: Partitioning `trees` into active-count classes `𝒯_k`
 and applying AM–GM within each nonempty class yields `τ(a) ≥ ∑_k p_k · ∏_{e ∈ F} a_e^{m_{k,e} / p_k}`. -/
 theorem boundB_le_tau (trees : Finset (Finset E))
     (s : E → EdgeLabel) (S₁ : Finset E) (a : E → ℝ)
@@ -145,7 +145,7 @@ theorem boundB_le_tau (trees : Finset (Finset E))
     hne s S₁ a hS₁ hF
 
 omit [Fintype E] in
-/-- **Lemma 2, Part (3) (Placement minimization)**: For any fixed multiset of positive free sizes
+/-- **Lemma 4, Part (3) (Placement minimization)**: For any fixed multiset of positive free sizes
 `a` on `F` and any exponents `β`, sorting `a` in decreasing order against `β` in increasing order
 (`∀ x ∈ F, ∀ y ∈ F, a x < a y → β y ≤ β x`, i.e., `AntivaryOn β a F`) minimizes
 `∏_{e ∈ F} a_e^{β_e}` over all permutations `σ` supported on `F`. -/
@@ -266,7 +266,7 @@ theorem boundB_nat_root_le_tau (trees : Finset (Finset E))
   exact boundA_nat_root_le_tau (activeCountClass trees s S₁ᶜ (activeSet s T₀ ∩ S₁ᶜ).card)
     hne s S₁ a (r (activeSet s T₀ ∩ S₁ᶜ).card) hS₁ (hroot _ hk)
 
-/-- **Bundled Main Lemma 2 (`lem:tau-bounds`)**: Combines Bound A, Bound B, and placement
+/-- **Bundled Lemma 4 (`lem:tau-bounds`)**: Combines Bound A, Bound B, and placement
 minimization for any nonempty spanning-tree family `trees` and twist-reduced part `(s, S₁)`. -/
 theorem lem_tau_bounds (trees : Finset (Finset E)) (hne : trees.Nonempty)
     (s : E → EdgeLabel) (S₁ : Finset E) (a : E → ℝ)
