@@ -1,5 +1,5 @@
 {
-  "sources_sha256": "6e86081ad6243974e3ca6aa8604d86d6fa0d9dacdadbf55dc5fb87fa89a761fb",
+  "sources_sha256": "0eeeb7e45d2af9a43a192bb0834b68c5978f54b1e0522f126fc3a75d70910cae",
   "schema_version": 2,
   "verdict": "PASS",
   "blocking_reds": 0,
@@ -7,127 +7,127 @@
     {
       "name": "hderiv",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Lobachevsky normalization and derivative (the informal claim ledger, 1, 7, 8, 14, 15, 16, Challenge.lean hderiv)"
+      "citation": "The informal claim ledger, Claims 1, 7, 8, 14, 15, 16 — Lobachevsky derivative"
     },
     {
       "name": "hpi4",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Lobachevsky normalization and derivative (the informal claim ledger, 1, 7, 8, 14, 15, 16, Challenge.lean hpi4)"
+      "citation": "The informal claim ledger, Claims 1, 7, 8, 14, 15, 16 — Lobachevsky normalization"
     },
     {
       "name": "hgeo",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Lemma 3 polyhedron bound (the informal claim ledger, 1, Challenge.lean hgeo)"
+      "citation": "The informal claim ledger, Claims 1 — NervePolyhedronHyp, orthoscheme estimate"
     },
     {
       "name": "h_diagram",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_diagram)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait realization"
     },
     {
       "name": "h_planar",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_planar)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait planarity and nonseparability"
     },
     {
       "name": "h_size_pos",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_size_pos)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait region sizes"
     },
     {
       "name": "h_one_bundle",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_one_bundle)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait singleton convention"
     },
     {
       "name": "h_twist_reduced",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_twist_reduced)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Lackenby twist reduction"
     },
     {
       "name": "h_crossings",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_crossings)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Alternating diagram crossing number"
     },
     {
       "name": "h_det",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_det)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait spanning-tree determinant"
     },
     {
       "name": "h_knot",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_knot)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Medial strands of a knot"
     },
     {
       "name": "h_relabel",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_relabel)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait dart relabelling"
     },
     {
       "name": "h_dual",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_dual)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait duality"
     },
     {
       "name": "h_mirror",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_mirror)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Tait mirror diagram"
     },
     {
       "name": "h_mirror_vol",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_mirror_vol)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Mirror volume invariance"
     },
     {
       "name": "h_mirror_det",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_mirror_det)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Mirror determinant invariance"
     },
     {
       "name": "h_mirror_cross",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Tait diagram realization and symmetries (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_mirror_cross)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Mirror crossing invariance"
     },
     {
       "name": "h_dehn",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Dehn filling and right-angled decomposition (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_dehn)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Hyperbolic Dehn filling"
     },
     {
       "name": "h_decomp",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Dehn filling and right-angled decomposition (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_decomp)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Right-angled decomposition"
     },
     {
       "name": "h_ortho",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Dehn filling and right-angled decomposition (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_ortho)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Right-angled orthoscheme estimate"
     },
     {
       "name": "h_adams",
       "class": "external_literature_not_in_mathlib",
-      "citation": "Adams bigon-chain bound (the informal claim ledger, 7, 8, 14, 15, 16, Challenge.lean h_adams)"
+      "citation": "The informal claim ledger, Claims 7, 8, 14, 15, 16 — Adams bigon-chain bound"
     },
     {
       "name": "h_snappy",
       "class": "external_compute_scale",
-      "citation": "SnapPy residual volume data (the informal claim ledger, 7, 14, Challenge.lean h_snappy)"
+      "citation": "The informal claim ledger, Claims 7, 14 — SnapPy seven-region table"
     },
     {
       "name": "h_terminal",
       "class": "external_compute_scale",
-      "citation": "Survivor expansion certificate (the informal claim ledger, 8, 15, Challenge.lean h_terminal)"
+      "citation": "The informal claim ledger, Claims 8, 15 — Eight-region terminal expansion"
     },
     {
       "name": "hsnappy_enclose",
       "class": "external_compute_scale",
-      "citation": "SnapPy residual volume data (the informal claim ledger, 8, 15, 16, Challenge.lean hsnappy_enclose)"
+      "citation": "The informal claim ledger, Claims 8, 15, 16 — SnapPy eight-region enclosures"
     },
     {
       "name": "hsnappy_bound",
       "class": "external_compute_scale",
-      "citation": "SnapPy residual volume data (the informal claim ledger, 8, 15, 16, Challenge.lean hsnappy_bound)"
+      "citation": "The informal claim ledger, Claims 8, 15, 16 — Eight-region strict endpoint test"
     }
   ],
   "claims": [
@@ -230,7 +230,7 @@
     {
       "id": "prop_t8_terminal_reduction",
       "claim_id": "prop_t8_terminal_reduction",
-      "informal_statement": "Unconditionally in pure-kernel Lean 4 (`prop_t8_terminal_reduction`), there exist finite residual sets `R_all` and `R_knot` of tuples `(i, labMask, onesMask, row)` with exact cardinalities `R_all.card = 417798`, `R_knot.card = 173628`, and `R_knot subseteq R_all` (leaving `244,170` even-`tau` multi-component links in `R_all \\ R_knot`) such that: (i) every `r in R_all` belongs to a survivor part `(r.1, r.2.1, r.2.2.1, g) in survivorParts8` with `r.2.2.2.length = 8` and is witnessed by an 8-edge Tait datum `X: TaitDatum 8` matching class map `r.1`, bundle bitmask `r.2.1`, single-crossing bitmask `r.2.2.1`, and size list `List.ofFn X.size = r.2.2.2` with `1 <= X.size e`, `17 <= X.crossings`, and `r in R_knot <-> Odd X.tau`; and (ii) for every `i < 62`, every 8-edge Tait datum `X: TaitDatum 8` on class representative `i` (`MatchesRepTable8 i X.sigma`) with positive twist sizes (`1 <= X.size e`), single crossings labelled `bundle`, Lackenby twist-reducedness `twistReduced`, crossing number `17 <= X.crossings`, and any lowered critical cell `a_0` at `c_min = 17` (`a_0 e <= X.size e`, differing from `X.size` only where `5 <= a_0 e < X.size e`) matching any part `p in survivorParts8` (`p.1 = i`, matching bundle and single-crossing bitmasks) and any cell `cell in survivorCellGroups8.getD p.2.2.2 []` with `(cell ++ replicate S_1.card 1).Perm (List.ofFn a_0)`, `X` is eliminated either by a compatible diagonal `diag` and nerve edge `v*` with `(hemisphereEdges X.sigma diag v*).card = 46 - D` and `nerveThreshold 8 D < tau(X)`, or by Adams's strict bigon-chain bound `bcbUpper v3 v8 X.size < 2 pi log tau(X)`, or else `(i, p.2.1, p.2.2.1, List.ofFn X.size) in R_all` with either `(X.tau % 2 = 0 and linkComponentCount X != 1)` or `(i, p.2.1, p.2.2.1, List.ofFn X.size) in R_knot`. Scope: the terminal placement expansion across all 717 parts / 7,092 part-weighted critical cells into the exact `417,798`-row (`173,628`-knot, `244,170`-link) residual sets is proved unconditionally inside the Lean 4 kernel; externally reported SnapPy hyperbolic volume enclosures for the 173,628 residual knot rows (including 14 externally reported external route calculations (not included in this standalone package) for `E8.76`) remain outside Lean (`external_compute_scale`).",
+      "informal_statement": "Unconditionally in pure-kernel Lean 4 (`prop_t8_terminal_reduction`), there exist finite covering sets `R_all` and `R_knot` of tuples `(i, labMask, onesMask, row)` with exact cardinalities `R_all.card = 417798`, `R_knot.card = 173628`, and `R_knot subseteq R_all` (leaving `244,170` even-`tau` multi-component links in `R_all \\ R_knot`) such that: (i) every `r in R_all` belongs to a survivor part `(r.1, r.2.1, r.2.2.1, g) in survivorParts8` with `r.2.2.2.length = 8` and is witnessed by an 8-edge Tait datum `X : TaitDatum 8` matching class map `r.1`, bundle bitmask `r.2.1`, single-crossing bitmask `r.2.2.1`, and size list `List.ofFn X.size = r.2.2.2` with `1 <= X.size e`, `17 <= X.crossings`, and `r in R_knot <-> Odd X.tau`; and (ii) for every `i < 62`, every 8-edge Tait datum `X : TaitDatum 8` on class representative `i` (`MatchesRepTable8 i X.sigma`) with positive twist sizes (`1 <= X.size e`), single crossings labelled `bundle`, Lackenby twist-reducedness `twistReduced`, crossing number `17 <= X.crossings`, and any lowered critical cell `a_0` at `c_min = 17` (`a_0 e <= X.size e`, differing from `X.size` only where `5 <= a_0 e < X.size e`) matching any part `p in survivorParts8` (`p.1 = i`, matching bundle and single-crossing bitmasks) and any cell `cell in survivorCellGroups8.getD p.2.2.2 []` with `(cell ++ replicate S_1.card 1).Perm (List.ofFn a_0)`, `X` is eliminated either by a compatible diagonal `diag` and nerve edge `v*` with `(hemisphereEdges X.sigma diag v*).card = 46 - D` and `nerveThreshold 8 D < tau(X)`, or by Adams's strict bigon-chain bound `bcbUpper v3 v8 X.size < 2 pi log tau(X)`, or else `(i, p.2.1, p.2.2.1, List.ofFn X.size) in R_all` with either `(X.tau % 2 = 0 and linkComponentCount X != 1)` or `(i, p.2.1, p.2.2.1, List.ofFn X.size) in R_knot`. Scope: the terminal placement expansion across all 717 parts / 7,092 part-weighted critical cells into finite covering sets `R_all` (exact cardinality `417,798` rows) and `R_knot subseteq R_all` (exact cardinality `173,628` odd-determinant Tait-data rows, leaving `244,170` even-`tau` link rows) is proved unconditionally inside the Lean 4 kernel; distinct rows can encode dart relabelings of the same diagram, and the theorem proves exact cardinalities, row witnesses, parity, and coverage rather than reverse inclusion (a listed row may also satisfy an elimination bound, and its witness does not establish origin from a compatible lowered critical cell). Externally reported SnapPy hyperbolic volume enclosures for the `173,628` odd-determinant Tait-data rows (including strict upper-endpoint comparisons against `2 pi log tau` and 14 externally reported `E8.76` route runs) remain outside Lean (`external_compute_scale`).",
       "lean_theorem": "KnotVolume.prop_t8_terminal_reduction",
       "lean_statement_sha256": "36a9d9d1445bd982c046f38b62c9fcb36619fc25ead8d92905de25c081ad348e",
       "witness_coverage": "inapplicable",
@@ -314,7 +314,7 @@
     {
       "id": "paper_thm2_tj8_composed",
       "claim_id": "paper_thm2_tj8_composed",
-      "informal_statement": "There exist finite sets `R_all` and `R_knot` of tuples `(i, labMask, onesMask, row)` that satisfy every conclusion of Claim 9 (the cardinalities `R_all.card = 417798` and `R_knot.card = 173628`, the inclusion `R_knot subseteq R_all`, the witness clause (i) and the elimination clause (ii), all unconditional), and for this same `R_knot` the following conditional statement holds. Define the terminal residual predicate on 8-edge Tait data `X = (sigma, lab, size)` by: there is a class index `i < 62` with `MatchesRepTable8 i X.sigma` such that the row `(i, sum_{lab e = bundle} 2^e, sum_{size e = 1} 2^e, List.ofFn X.size)` belongs to `R_knot`. Then every alternating hyperbolic knot `K` with 8 twist regions and at least 17 crossings satisfies `vol(K) < 2 pi log det(K)`, conditional only on: (1) Lobachevsky's function `Lambda` (`Lambda'(u) = -log(2 sin u)` on `(0, pi/2)`, `2 Lambda(pi/4) = G`); (2) the same atomic Tait diagram realization premises of 8-twist alternating knots as in Claim 15 (`h_diagram`, `h_planar`, `h_size_pos`, `h_one_bundle`, `h_twist_reduced`, `h_crossings`, `h_det`, `h_knot`, `h_relabel`, `h_dual`, `h_mirror`, `h_mirror_vol`, `h_mirror_det`, `h_mirror_cross`); (3) the same hyperbolic premises as in Claim 15 (`h_dehn`, `h_decomp`, `h_ortho`, `h_adams`); and (4) two external volume premises for a function `certVolHi : TaitDatum 8 -> R`, each stated only on the terminal residual predicate: the volume enclosure `hsnappy_enclose` (`vol K <= certVolHi X` for every realized pair `(K, X)` with `X` in the terminal residual predicate) and the strict upper-end comparison `hsnappy_bound` (`certVolHi X < 2 pi log tau(X)` for every `X` in the terminal residual predicate). The knot data of this conditional statement (the carrier of knots, the invariants `vol`, `det`, `crossingNumber`, `twistNumber`, the realization relation, the mirror operation, `augVol`, `polyVol`, `Lambda`, and `certVolHi`) are universally quantified after `R_all` and `R_knot` have been fixed, so `R_knot` does not depend on them. There is no terminal-expansion premise `h_terminal`, no free residual set `Residual8`, and no `TutteCountEight` hypothesis. Scope: two things remain outside Lean, namely the geometric validity of the volume enclosures in (4), and the identification of `R_knot` with the rows of the externally archived certificate table (the equality of cardinalities does not by itself identify the two sets).",
+      "informal_statement": "There exist finite sets `R_all` and `R_knot` of tuples `(i, labMask, onesMask, row)` that satisfy every conclusion of Claim 9 (the cardinalities `R_all.card = 417798` and `R_knot.card = 173628`, the inclusion `R_knot subseteq R_all`, the witness clause (i) and the elimination clause (ii), all unconditional), and for this same `R_knot` the following conditional statement holds. Define the terminal residual predicate on 8-edge Tait data `X = (sigma, lab, size)` by: there is a class index `i < 62` with `MatchesRepTable8 i X.sigma` such that the row `(i, sum_{lab e = bundle} 2^e, sum_{size e = 1} 2^e, List.ofFn X.size)` belongs to `R_knot`. Then every alternating hyperbolic knot `K` with 8 twist regions and at least 17 crossings satisfies `vol(K) < 2 pi log det(K)`, conditional only on: (1) Lobachevsky's function `Lambda` (`Lambda'(u) = -log(2 sin u)` on `(0, pi/2)`, `2 Lambda(pi/4) = G`); (2) the same atomic Tait diagram realization premises of 8-twist alternating knots as in Claim 15 (`h_diagram`, `h_planar`, `h_size_pos`, `h_one_bundle`, `h_twist_reduced`, `h_crossings`, `h_det`, `h_knot`, `h_relabel`, `h_dual`, `h_mirror`, `h_mirror_vol`, `h_mirror_det`, `h_mirror_cross`); (3) the same hyperbolic premises as in Claim 15 (`h_dehn`, `h_decomp`, `h_ortho`, `h_adams`); and (4) two external volume premises for a function `certVolHi : TaitDatum 8 -> R`, each stated only on the terminal residual predicate: the volume enclosure `hsnappy_enclose` (`vol K <= certVolHi X` for every realized pair `(K, X)` with `X` in the terminal residual predicate) and the strict upper-end comparison `hsnappy_bound` (`certVolHi X < 2 pi log tau(X)` for every `X` in the terminal residual predicate). The knot data of this conditional statement (the carrier of knots, the invariants `vol`, `det`, `crossingNumber`, `twistNumber`, the realization relation, the mirror operation, `augVol`, `polyVol`, `Lambda`, and `certVolHi`) are universally quantified after `R_all` and `R_knot` have been fixed, so `R_knot` does not depend on them. There is no terminal-expansion premise `h_terminal`, no free residual set `Residual8`, and no `TutteCountEight` hypothesis. Scope: three external eight-region certificate obligations remain outside Lean, namely the geometric validity of the volume enclosures (`hsnappy_enclose` in (4)), the strict numerical comparison of each certified upper endpoint against `2 pi log tau` (`hsnappy_bound` in (4), unlike the seven-region table whose 300 recorded endpoint comparisons are checked inside Lean), and the identification of `R_knot` with the rows of the externally archived certificate table (equal cardinality alone does not identify the two sets). As in Claim 9, `R_all` and `R_knot` are finite covering sets with exact cardinalities `417,798` and `173,628` rather than a reverse-inclusion characterization of survivor membership.",
       "lean_theorem": "KnotVolume.paper_thm2_tj8_composed",
       "lean_statement_sha256": "cdf96afe992c43dcd70c3be1e167249b66c9cd8ac841b30d4efa62fc93347898",
       "witness_coverage": "inapplicable",
@@ -329,453 +329,456 @@
       "declaration": "KnotVolume.CriticalCellDecidedByBounds",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The configuration graph is connected on a positive number of vertices, so at least one spanning tree contributes to the denominator."
+      "justification": "The connected positive-order configuration has a spanning tree. Its tree count is positive before division in ℝ."
     },
     {
       "declaration": "KnotVolume.CriticalCellDecidedByBounds",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "A matching critical assignment is positive even after permutation. A is positive and B sums positive terms over at least one occupied tree class."
+      "justification": "Critical sizes are ≥ 1. Each attained class has positive count and positive product, so A and the sum B are positive."
     },
     {
       "declaration": "KnotVolume.NervePolyhedronHyp",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The structure field uses the real half-angle π/2 with divisor 2. Constructor and eliminator inherit the same field type."
+      "justification": "The half-angle uses real division by 2. The open interval excludes both endpoints."
     },
     {
       "declaration": "KnotVolume.NervePolyhedronHyp",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The complement π/2 − θ is real subtraction. The indexed angles are in the open interval, so their complements are positive."
+      "justification": "π/2 − θ is a real difference, positive on the specified incidence set. No natural subtraction occurs there."
     },
     {
       "declaration": "KnotVolume.NervePolyhedronHyp.mk",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The structure field uses the real half-angle π/2 with divisor 2. Constructor and eliminator inherit the same field type."
+      "justification": "The half-angle uses real division by 2. The open interval excludes both endpoints."
     },
     {
       "declaration": "KnotVolume.NervePolyhedronHyp.rec",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The structure field uses the real half-angle π/2 with divisor 2. Constructor and eliminator inherit the same field type."
+      "justification": "The half-angle uses real division by 2. The open interval excludes both endpoints."
     },
     {
       "declaration": "KnotVolume.RowDecidedInExpansion",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "MatchesPart makes every size positive. A spanning tree exists by connectivity of the configuration graph, giving positive weighted τ."
+      "justification": "MatchesPart makes every factor ≥ 1 and connectivity supplies a tree, so the expansion logarithm has positive argument."
     },
     {
       "declaration": "KnotVolume.Sweep.rootedPNSCount",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "At fixed edge count the dart type, permutations, rooted pairs and their subtypes are finite. The quotient remains finite, excluding Nat.card on an infinite type."
+      "justification": "Rooted permutations on finitely many darts form a finite type. Taking a subtype and then a quotient preserves finiteness, excluding the infinite Nat.card fallback."
     },
     {
       "declaration": "KnotVolume.TaitDatum.relabel",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Inverse transport of labels and sizes and conjugation use a bijective dart permutation. The α condition ensures consistent edge transport."
+      "justification": "Relabelling uses the inverse of a bijection on darts. Commutation with reversal makes its pullback consistent on edge pairs."
     },
     {
       "declaration": "KnotVolume.bcbCutCons",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The cut constants divide real numerators by fixed positive powers of ten. No natural quotient rounds the cut."
+      "justification": "The BCB coefficients use real rational literals with fixed positive decimal denominators. No integer rounding occurs."
     },
     {
       "declaration": "KnotVolume.bcbCutPrint",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The cut constants divide real numerators by fixed positive powers of ten. No natural quotient rounds the cut."
+      "justification": "The BCB coefficients use real rational literals with fixed positive decimal denominators. No integer rounding occurs."
     },
     {
       "declaration": "KnotVolume.bcbPrinted",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The sum of weights and the maximum-dependent cut are real. Their difference retains its sign even for arbitrary real parameters."
+      "justification": "Both the weight sum and maximum-dependent deduction are real. A negative difference would be retained."
     },
     {
       "declaration": "KnotVolume.bcbUpper",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The sum of weights and the maximum-dependent cut are real. Their difference retains its sign even for arbitrary real parameters."
+      "justification": "Both the weight sum and maximum-dependent deduction are real. A negative difference would be retained."
     },
     {
       "declaration": "KnotVolume.bcbWeightCons",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "At sizes three and four the fractional weights use positive decimal denominators in ℝ, preserving the displayed rounding convention."
+      "justification": "The BCB coefficients use real rational literals with fixed positive decimal denominators. No integer rounding occurs."
     },
     {
       "declaration": "KnotVolume.bcbWeightPrint",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "At sizes three and four the fractional weights use positive decimal denominators in ℝ, preserving the displayed rounding convention."
+      "justification": "The BCB coefficients use real rational literals with fixed positive decimal denominators. No integer rounding occurs."
     },
     {
       "declaration": "KnotVolume.boundAReal",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Connected nonempty graphs have a spanning tree. Bound B only calls A on classes in the image, hence each relevant cardinality is positive."
+      "justification": "The whole tree family is nonempty by connectivity and positive vertex count. The class sum indexes only attained counts, so every class denominator there is positive."
     },
     {
       "declaration": "KnotVolume.catalanG",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The squared real denominator (2k+1)² is at least one for each natural k."
+      "justification": "For k ≥ 0 the real square (2k+1)² is at least 1."
     },
     {
       "declaration": "KnotVolume.catalanG",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Absolute values are bounded by 1/(k+1)². Convergence excludes the default value of an unsummable series."
+      "justification": "Absolute values form the odd subsequence of the convergent inverse-square series. The infinite sum converges."
     },
     {
       "declaration": "KnotVolume.edgeStateOf",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "Natural size modulo two exactly distinguishes odd crossings from the two even label cases."
+      "justification": "Natural remainder modulo the positive constant 2 distinguishes exactly the odd crossing state from the two even smoothings."
     },
     {
       "declaration": "KnotVolume.isDartConnected",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The full dart mask subtracts one from 2^(2E) ≥ 1, giving zero exactly when E = 0."
+      "justification": "The full dart mask is 2^(2E) − 1. Its minuend is ≥ 1 even at E = 0."
     },
     {
       "declaration": "KnotVolume.lem_nerve_bound",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "All angular divisions use the positive real constants 2 or 4, including the open interval and any quarter-angle normalization."
+      "justification": "The derivative interval and normalization divide real π by 2 and 4, both positive."
     },
     {
       "declaration": "KnotVolume.lem_nerve_bound",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The threshold is a natural floor of a positive exponential. Strictly exceeding it forces det ≥ 1. Where the derivative is used, sin u > 0."
+      "justification": "The natural determinant must strictly exceed a natural floor before the logarithmic implication applies. Also 2 sin u > 0 in the open derivative interval."
     },
     {
       "declaration": "KnotVolume.lem_nerve_bound",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "For t ≥ 2 a loopless nonseparable map has no bridges. Each vertex or face has ≤ t incidences and ≤ t added diagonal ends, so D ≤ 4t ≤ 6t−2."
+      "justification": "On a nonseparable map with t ≥ 2 the nerve endpoints are distinct and the other t nodes each contribute degree ≥ 1 to the total 6t. Thus D ≤ 6t−2. Angle subtraction is real."
     },
     {
       "declaration": "KnotVolume.linkComponentCount",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Alternating the two fixed-point-free strand pairings gives an even cycle per component, including a doubled edge. The two-step walk splits each into two orbits, so halving is exact."
+      "justification": "The corner and edge matchings have no fixed points. Alternating cycles split into paired orbits for the two-step permutation, so halving the orbit count is exact."
     },
     {
       "declaration": "KnotVolume.maxTwist",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Finite natural supremum is the maximum on nonempty edge sets. For zero edges its bottom is zero, with zero cut in both formulas."
+      "justification": "The finite supremum is the maximum on nonempty edge sets. On no edges it is zero and the zero cut and empty sum both vanish."
     },
     {
       "declaration": "KnotVolume.medialCornerInv",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The inverse of the rotation permutation is defined on every dart and reverses the forward corner move."
+      "justification": "Inversion is total permutation inversion. It reverses the cyclic order and has no scalar zero case."
     },
     {
       "declaration": "KnotVolume.mirrorPerm",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Mirror uses the group inverse of a permutation, reversing cyclic order everywhere."
+      "justification": "Inversion is total permutation inversion. It reverses the cyclic order and has no scalar zero case."
     },
     {
       "declaration": "KnotVolume.nerveBound",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The typed subtraction is in ℤ before casting to ℝ. A negative signed bound would be preserved."
+      "justification": "The difference 6t−2−D is formed in ℤ and then cast to ℝ, preserving its sign."
     },
     {
       "declaration": "KnotVolume.nerveThreshold",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The exponential argument divides a real product by π > 0. The natural floor is applied only after exponentiation."
+      "justification": "The exponent divides a real product by π > 0 and its exponential is positive."
     },
     {
       "declaration": "KnotVolume.nerveThreshold",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "Truncation implements max(6t−2−D,0) for all naturals, invariant under (t,D) ↦ (t+1,D+6). The geometric range has D+2 ≤ 6t."
+      "justification": "Truncation implements max(6t−2−D,0) on all naturals, invariant under (t,D) ↦ (t+1,D+6) and equal to signed subtraction on the geometric range."
     },
     {
       "declaration": "KnotVolume.paper_lem2_tau_bounds",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The coefficient denominator is the tree count of a connected graph with n > 0. This includes the one-vertex graph with its empty tree."
+      "justification": "The whole tree family is nonempty by connectivity and positive vertex count. The class sum indexes only attained counts, so every class denominator there is positive."
     },
     {
       "declaration": "KnotVolume.paper_lem3_critical_lowering",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The upward cutoff divides any real B by 2π > 0 before exponentiation and natural ceiling."
+      "justification": "The growth threshold divides real B by 2π > 0 before applying exp and the natural ceiling."
     },
     {
       "declaration": "KnotVolume.paper_lem3_critical_lowering",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Matching sizes and their pointwise increases are positive. Connectivity supplies a positive tree product, so both logarithms have positive arguments."
+      "justification": "All logarithmic growth and lowering comparisons use positive sizes on a connected nonempty graph. At least one tree contributes a positive term."
     },
     {
       "declaration": "KnotVolume.paper_lem3_critical_lowering",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "Every coordinate difference used in growth or in the expansion cutoff has the smaller assignment below the larger one pointwise."
+      "justification": "Pointwise a ≤ b and a₀ ≤ a respectively ensure the natural increments are ordinary differences."
     },
     {
       "declaration": "KnotVolume.paper_prop3_kernel_checks",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Real divisors are positive scales, π multiples or logarithms of the indicated integers > 1. Every literal order is a positive divisor of 12, making the natural quotients exact."
+      "justification": "All literal orders divide 12. Decimal scales, 2, 4 and π are positive, as are 2π log d for d = 1845, 8393, 6897."
     },
     {
       "declaration": "KnotVolume.paper_prop3_kernel_checks",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Open angles give positive sine. Explicit determinants exceed one, the threshold implies positive det, and configuration sizes and connectivity give positive τ even in the residual comparisons."
+      "justification": "The fixed log arguments exceed one, the derivative has positive sine, and the threshold implication requires positive det. Represented configurations have positive τ by connectivity and MatchesPart."
     },
     {
       "declaration": "KnotVolume.paper_prop3_kernel_checks",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "Degree bounds protect the incidence identity, the tabulated D ranges fit 40 and 46, and E ≥ 2 protects factorial indices. The general floor intentionally uses truncation. Angular and margin differences are real."
+      "justification": "Degree arithmetic assumes degrees ≥ 2 and sum ≤ 6t−2. Geometric D is in range, tabulated D ≤ 18 is below 40 and 46, and factorial indices use E ≥ 2. The threshold shift preserves truncation and angles subtract in ℝ."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_composed",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "All angular divisions use the positive real constants 2 or 4, including the open interval and any quarter-angle normalization."
+      "justification": "Only real half and quarter angles occur as quotients in these premises. Both denominators are positive."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_composed",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Terminal rows have positive sizes on connected representatives, hence positive τ. Exact ordered sizes and class matching transfer this to the predicate. Realized det equals positive τ. The analytic interval has positive sine."
+      "justification": "The covered data and realized determinants have positive tree sums. Every terminal residual datum matches a witnessed row, whose representative, labels and sizes are fixed by its key. The derivative interval gives positive sine."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_composed",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "Remainder zero modulo the positive integer 2 is exactly even τ. The branch separately requires component count different from one."
+      "justification": "The modulus is 2 on natural τ. Remainder zero means even, and the link branch also requires component count different from one."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_composed",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the eight-edge representatives each nerve endpoint has at most 8 incidences and 8 added diagonal ends. Thus D ≤ 32 < 46 and natural subtraction is exact."
+      "justification": "Each eight-edge representative is planar nonseparable. The nerve has degree sum 48 with at least eight incidences away from the two endpoints, so D ≤ 46."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_conditional",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "All angular divisions use the positive real constants 2 or 4, including the open interval and any quarter-angle normalization."
+      "justification": "Only real half and quarter angles occur as quotients in these premises. Both denominators are positive."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_conditional",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Realized τ and det are positive by planarity, connectivity and positive sizes, and the open angles have positive sine. Arbitrary Residual8 can include τ=0, where Lean log is zero. Only realized rows need the comparison for the knot implication."
+      "justification": "Realizations give positive sizes and a connected map, hence τ = det ≥ 1 for target knots. Sine is positive on the derivative interval. The endpoint test is a premise even on arbitrary residual data, using Lean log 0 = 0 there."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_conditional",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the eight-edge representatives each nerve endpoint has at most 8 incidences and 8 added diagonal ends. Thus D ≤ 32 < 46 and natural subtraction is exact."
+      "justification": "Each eight-edge representative is planar nonseparable. The nerve has degree sum 48 with at least eight incidences away from the two endpoints, so D ≤ 46."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_unconditional_census",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "All angular divisions use the positive real constants 2 or 4, including the open interval and any quarter-angle normalization."
+      "justification": "Only real half and quarter angles occur as quotients in these premises. Both denominators are positive."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_unconditional_census",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Realized τ and det are positive by planarity, connectivity and positive sizes, and the open angles have positive sine. Arbitrary Residual8 can include τ=0, where Lean log is zero. Only realized rows need the comparison for the knot implication."
+      "justification": "Realizations give positive sizes and a connected map, hence τ = det ≥ 1 for target knots. Sine is positive on the derivative interval. The endpoint test is a premise even on arbitrary residual data, using Lean log 0 = 0 there."
     },
     {
       "declaration": "KnotVolume.paper_thm2_tj8_unconditional_census",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the eight-edge representatives each nerve endpoint has at most 8 incidences and 8 added diagonal ends. Thus D ≤ 32 < 46 and natural subtraction is exact."
+      "justification": "Each eight-edge representative is planar nonseparable. The nerve has degree sum 48 with at least eight incidences away from the two endpoints, so D ≤ 46."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Conjugation uses an invertible permutation. The endpoint is cast to ℝ before division by the positive scale 10⁶."
+      "justification": "The conjugating permutation is invertible and the endpoint division is real with denominator 10⁶."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The representative rotations give connected graphs and sizes are positive. At least one tree contributes a positive product, hence τ > 0 in the strict logarithmic test."
+      "justification": "The seven-edge representative is connected. Positive sizes give at least one positive tree monomial and therefore τ > 0."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "Remainder zero modulo the positive integer 2 is exactly even τ. The branch separately requires component count different from one."
+      "justification": "The modulus is 2 on natural τ. Remainder zero means even, and the link branch also requires component count different from one."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the seven-edge representatives each endpoint has at most 7 incidences and 7 added diagonal ends, so D ≤ 28 < 40."
+      "justification": "At seven edges the total nerve degree is 42 and the seven other nodes have positive degree. Thus 40−D cannot truncate."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction_unconditional",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Conjugation uses an invertible permutation. The endpoint is cast to ℝ before division by the positive scale 10⁶."
+      "justification": "The conjugating permutation is invertible and the endpoint division is real with denominator 10⁶."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction_unconditional",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The representative rotations give connected graphs and sizes are positive. At least one tree contributes a positive product, hence τ > 0 in the strict logarithmic test."
+      "justification": "The seven-edge representative is connected. Positive sizes give at least one positive tree monomial and therefore τ > 0."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction_unconditional",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "Remainder zero modulo the positive integer 2 is exactly even τ. The branch separately requires component count different from one."
+      "justification": "The modulus is 2 on natural τ. Remainder zero means even, and the link branch also requires component count different from one."
     },
     {
       "declaration": "KnotVolume.prop_t7_reduction_unconditional",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the seven-edge representatives each endpoint has at most 7 incidences and 7 added diagonal ends, so D ≤ 28 < 40."
+      "justification": "At seven edges the total nerve degree is 42 and the seven other nodes have positive degree. Thus 40−D cannot truncate."
     },
     {
       "declaration": "KnotVolume.prop_t8_first_stage",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The inverse in conjugation exists for every dart permutation. There is no scalar reciprocal."
+      "justification": "The inverse used in conjugation is the inverse of a dart permutation, defined everywhere."
     },
     {
       "declaration": "KnotVolume.prop_t8_first_stage",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The representative rotations give connected graphs and sizes are positive. At least one tree contributes a positive product, hence τ > 0 in the strict logarithmic test."
+      "justification": "Canonical eight-edge data under the sweep or realization guards have a spanning tree and positive sizes. Thus the Adams test takes log of a positive τ."
     },
     {
       "declaration": "KnotVolume.prop_t8_first_stage",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the eight-edge representatives each nerve endpoint has at most 8 incidences and 8 added diagonal ends. Thus D ≤ 32 < 46 and natural subtraction is exact."
+      "justification": "Each eight-edge representative is planar nonseparable. The nerve has degree sum 48 with at least eight incidences away from the two endpoints, so D ≤ 46."
     },
     {
       "declaration": "KnotVolume.prop_t8_first_stage_unconditional",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The inverse in conjugation exists for every dart permutation. There is no scalar reciprocal."
+      "justification": "The inverse used in conjugation is the inverse of a dart permutation, defined everywhere."
     },
     {
       "declaration": "KnotVolume.prop_t8_first_stage_unconditional",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The representative rotations give connected graphs and sizes are positive. At least one tree contributes a positive product, hence τ > 0 in the strict logarithmic test."
+      "justification": "Canonical eight-edge data under the sweep or realization guards have a spanning tree and positive sizes. Thus the Adams test takes log of a positive τ."
     },
     {
       "declaration": "KnotVolume.prop_t8_first_stage_unconditional",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the eight-edge representatives each nerve endpoint has at most 8 incidences and 8 added diagonal ends. Thus D ≤ 32 < 46 and natural subtraction is exact."
+      "justification": "Each eight-edge representative is planar nonseparable. The nerve has degree sum 48 with at least eight incidences away from the two endpoints, so D ≤ 46."
     },
     {
       "declaration": "KnotVolume.prop_t8_terminal_reduction",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The representative rotations give connected graphs and sizes are positive. At least one tree contributes a positive product, hence τ > 0 in the strict logarithmic test."
+      "justification": "Canonical eight-edge data under the sweep or realization guards have a spanning tree and positive sizes. Thus the Adams test takes log of a positive τ."
     },
     {
       "declaration": "KnotVolume.prop_t8_terminal_reduction",
       "kind": "modulo_operator",
       "status": "safe",
-      "justification": "Remainder zero modulo the positive integer 2 is exactly even τ. The branch separately requires component count different from one."
+      "justification": "The modulus is 2 on natural τ. Remainder zero means even, and the link branch also requires component count different from one."
     },
     {
       "declaration": "KnotVolume.prop_t8_terminal_reduction",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "On the eight-edge representatives each nerve endpoint has at most 8 incidences and 8 added diagonal ends. Thus D ≤ 32 < 46 and natural subtraction is exact."
+      "justification": "Each eight-edge representative is planar nonseparable. The nerve has degree sum 48 with at least eight incidences away from the two endpoints, so D ≤ 46."
     },
     {
       "declaration": "KnotVolume.thm_tj7",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The angular denominators 2 and 4 and the real endpoint scale 10⁶ are positive. The endpoint cast precedes division."
+      "justification": "Real angles use denominators 2 and 4. The matching seven-edge endpoint is cast before scaling by 10⁶."
     },
     {
       "declaration": "KnotVolume.thm_tj7",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Diagram existence at twist seven supplies a connected positive-size datum with det = τ ≥ 1. Any derivative logarithm uses sin u > 0 on the open interval."
+      "justification": "The diagram hypothesis applies at twist seven and the realized determinant equals a positive tree sum. The analytic derivative uses positive sine."
     },
     {
       "declaration": "KnotVolume.thm_tj7",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The complement π/2 − θ is real subtraction. The indexed angles are in the open interval, so their complements are positive."
+      "justification": "π/2 − θ is a real difference, positive on the specified incidence set. No natural subtraction occurs there."
     },
     {
       "declaration": "KnotVolume.thm_tj7_unconditional_census",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The angular denominators 2 and 4 and the real endpoint scale 10⁶ are positive. The endpoint cast precedes division."
+      "justification": "Real angles use denominators 2 and 4. The matching seven-edge endpoint is cast before scaling by 10⁶."
     },
     {
       "declaration": "KnotVolume.thm_tj7_unconditional_census",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "Diagram existence at twist seven supplies a connected positive-size datum with det = τ ≥ 1. Any derivative logarithm uses sin u > 0 on the open interval."
+      "justification": "The diagram hypothesis applies at twist seven and the realized determinant equals a positive tree sum. The analytic derivative uses positive sine."
     },
     {
       "declaration": "KnotVolume.thm_tj7_unconditional_census",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "The complement π/2 − θ is real subtraction. The indexed angles are in the open interval, so their complements are positive."
+      "justification": "π/2 − θ is a real difference, positive on the specified incidence set. No natural subtraction occurs there."
     },
     {
       "declaration": "KnotVolume.tutteRooted",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "Factorials are positive and the stated divisibility for E ≥ 2 makes the natural factorial quotient exact throughout the claimed range."
+      "justification": "Factorials are positive. The divisibility clause for E ≥ 2 makes the natural factorial quotient exact throughout the asserted range."
     },
     {
       "declaration": "KnotVolume.tutteRooted",
       "kind": "nat_truncating_sub",
       "status": "safe",
-      "justification": "For E ≥ 2 both factorial indices 3E−3 and 2E−1 are nonnegative. The census evaluations stay in this range."
+      "justification": "For E ≥ 2 both 3E−3 and 2E−1 are nonnegative. No enumeration claim uses smaller E."
     },
     {
       "declaration": "KnotVolume.v3",
       "kind": "division_operator",
       "status": "safe",
-      "justification": "The outer divisor is 2 and both squared linear denominators are at least one for k ≥ 0."
+      "justification": "The real scale divides by 2 and the two reciprocal squares have bases 3k+1 and 3k+2, both ≥ 1."
     },
     {
       "declaration": "KnotVolume.v3",
       "kind": "junk_value_api",
       "status": "safe",
-      "justification": "The square root has positive radicand 3. Absolute summands are bounded by 2/(k+1)² before the fixed prefactor, giving convergence."
+      "justification": "The square root is at 3 > 0. Both reciprocal-square progressions are absolutely summable by comparison with the inverse-square series."
     }
   ],
   "omitted_internal_footgun_signoffs": 60,
   "scope": {
     "disclosures": [
-      "Statement fidelity only. Challenge.lean supplies frozen signatures with proof placeholders. This audit checks the supplied packet and Sanity declarations without replaying Lean proofs or certifying proof dependencies, sweep execution counts or external references.",
-      "The knot carrier, invariant functions and realization relation are abstract. The main inequalities require the listed analytic, diagram, geometric and computational premises. The two rooted counts have their own closed theorem statements.",
-      "Claim 9 proves finite coverage in the stated sense. The 173,628 SnapPy knot enclosures, including the reported 14 independent E8.76 routes, remain external. Claim 16 also leaves agreement of the existential rows with the archived table external. Equal counts cannot establish that agreement."
+      "Statement audit only. Challenge.lean supplies theorem signatures with proof placeholders. I checked the packet, the separate blind renderings and Sanity.lean without importing proofs or replaying Lean. A green grade measures agreement with the conditional or unconditional statement as written.",
+      "The abstract carrier receives its knot interpretation through the stated analytic, diagram and geometric laws. The incidence set is combinatorial. Its geometric interpretation and the inequalities supplying volume bounds remain premises.",
+      "The two rooted counts are internal theorem targets. Claims 5–8 take the corresponding equality as an input. Claims 12–15 omit it. The 7,092 part-weighted entries give an upper bound. The 7,991 signature and 734,603 check figures describe the proof process and are absent from the compared theorem types.",
+      "The seven-region comparison is the numerical branch of the sweep. Its geometric enclosure remains external. Claims 8 and 15 also require terminal expansion and both eight-region endpoint premises on a supplied set.",
+      "Claim 16 retains hsnappy_enclose on realized residual pairs and hsnappy_bound on all terminal residual data. Applying an archived certificate also requires identifying its rows with the same R_knot. Equal counts alone cannot do that. The latter step is outside the formula. None of these obligations is discharged by Claim 9.",
+      "The 14 externally reported E8.76 route runs supply interval literals for arithmetic. The audit establishes neither route provenance nor geometric certification. Multiple rows may represent relabelled diagrams."
     ]
   },
   "shipped_source_files": 153,

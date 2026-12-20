@@ -50,9 +50,10 @@ import KnotVolume.Tactics
 
 Assembles all 36 verified part shards covering all 717 entries of `Sweep.survivorParts8`
 and all 7,092 part-weighted critical cells of `Sweep.survivorCellGroups8` into the unconditional
-pure-kernel theorem `KnotVolume.prop_t8_terminal_reduction`, certifying the exact finite residual
-sets `R_all` (`417,798` rows) and `R_knot` (`173,628` odd-`τ` knot rows; `244,170` even-`τ`
-multi-component links).
+pure-kernel theorem `KnotVolume.prop_t8_terminal_reduction`, certifying finite covering
+sets `R_all` (exact cardinality `417,798` rows) and `R_knot` (exact cardinality `173,628`
+odd-`τ` Tait-data rows; `244,170` even-`τ` multi-component link rows; proving exact cardinalities,
+row witnesses, parity, and coverage rather than reverse inclusion).
 -/
 
 @[expose] public section
@@ -277,13 +278,15 @@ open Sweep
 
 /-- **Proposition 8 (`prop:t8-terminal`, 100% unconditional pure-kernel terminal placement
 reduction):** Expands all 717 survivor parts and 7,092 part-weighted critical cells of
-`Sweep.survivorParts8` / `Sweep.survivorCellGroups8` inside the Lean 4 kernel into finite sets
-`R_all` (`417,798` concrete residual rows) and `R_knot ⊆ R_all` (`173,628` odd-`τ` knot rows;
-`244,170` even-`τ` multi-component links), certifying that every element of `R_all` realizes a
-valid `TaitDatum 8` on a survivor part with `r ∈ R_knot ↔ Odd X.tau` and every admissible
+`Sweep.survivorParts8` / `Sweep.survivorCellGroups8` inside the Lean 4 kernel into finite covering
+sets `R_all` (exact cardinality `417,798` rows) and `R_knot ⊆ R_all` (exact cardinality `173,628`
+odd-`τ` Tait-data rows; `244,170` even-`τ` multi-component link rows), certifying exact
+cardinalities, row witnesses (`r ∈ R_knot ↔ Odd X.tau`), and coverage: every admissible
 `TaitDatum 8` matching any survivor part and critical cell is eliminated by the nerve bound
 (`46 - D`), eliminated by Adams's bigon-chain bound, or lies in `R_all` (being either an even-`τ`
-multi-component link or in `R_knot`). -/
+multi-component link or in `R_knot`). The theorem proves coverage rather than reverse inclusion (a
+listed row may also satisfy an elimination bound, and its witness does not establish origin from a
+compatible lowered critical cell). -/
 theorem prop_t8_terminal_reduction :
     ∃ R_all R_knot : Finset (ℕ × ℕ × ℕ × List ℕ),
       R_all.card = 417798 ∧ R_knot.card = 173628 ∧ R_knot ⊆ R_all ∧
