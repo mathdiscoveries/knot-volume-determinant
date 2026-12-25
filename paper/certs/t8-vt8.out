@@ -1,0 +1,775 @@
+E = 3: sensed maps 2, up to mirror image 2, classes up to duality and mirror image 1, rootings 2 (Tutte: 2)
+E = 4: sensed maps 3, up to mirror image 3, classes up to duality and mirror image 2, rootings 6 (Tutte: 6)
+E = 5: sensed maps 6, up to mirror image 6, classes up to duality and mirror image 3, rootings 22 (Tutte: 22)
+E = 6: sensed maps 16, up to mirror image 15, classes up to duality and mirror image 9, rootings 91 (Tutte: 91)
+E = 7: sensed maps 42, up to mirror image 36, classes up to duality and mirror image 18, rootings 408 (Tutte: 408)
+t = 7: B(D) for D = 6 to 16: 20192, 15085, 11270, 8420, 6290, 4699, 3511, 2623, 1959, 1464, 1093
+class of E7.01 (2 sensed maps: E7.01, E7.42)
+E7.01: vertex degrees (2, 2, 2, 2, 2, 2, 2), faces (7, 7), spanning trees 7
+  edges 0-6 0-1 2-1 3-2 4-3 5-4 6-5
+  rotation 0+ 1+ | 1- 2- | 3- 2+ | 4- 3+ | 5- 4+ | 6- 5+ | 0- 6+
+  twist-reduced parts 15; their D: {11: 1, 16: 14}
+  critical cells 1474; the two bounds decide: nerve 1354, BCB 120; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbbp ones () sizes 4322222 (c = 17): tau >= 653 against BCB's floor 376
+class of E7.02 (2 sensed maps: E7.02, E7.32)
+E7.02: vertex degrees (2, 2, 2, 2, 3, 3), faces (2, 6, 6), spanning trees 11
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1
+  rotation 6+ 0+ 1+ | 6- 1- 2- | 3- 2+ | 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 55; their D: {11: 1, 12: 4, 15: 20, 16: 30}
+  critical cells 4664; the two bounds decide: nerve 3885, BCB 779; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bpbbbpp ones () sizes 4442222 (c = 20): tau >= 1024 against BCB's floor 773
+class of E7.03 (2 sensed maps: E7.03, E7.38)
+E7.03: vertex degrees (2, 2, 2, 2, 3, 3), faces (3, 5, 6), spanning trees 14
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 135; their D: {11: 1, 12: 6, 13: 16, 14: 48, 15: 64}
+  critical cells 10060; the two bounds decide: nerve 6950, BCB 3110; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbpbbpp ones () sizes 4442222 (c = 20): tau >= 1036 against BCB's floor 773
+class of E7.04 (2 sensed maps: E7.04, E7.12)
+E7.04: vertex degrees (2, 2, 2, 4, 4), faces (2, 2, 5, 5), spanning trees 13
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-1
+  rotation 6+ 5+ 0+ 1+ | 5- 6- 1- 2- | 3- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 63; their D: {11: 1, 12: 6, 13: 16, 14: 40}
+  critical cells 5302; the two bounds decide: nerve 3724, BCB 1578; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbppp ones () sizes 4422222 (c = 18): tau >= 902 against BCB's floor 469
+class of E7.05 (2 sensed maps: E7.05, E7.40)
+E7.05: vertex degrees (2, 2, 2, 2, 3, 3), faces (4, 4, 6), spanning trees 15
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-3
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 2+ | 4- 6- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 147; their D: {11: 1, 12: 2, 13: 44, 14: 100}
+  critical cells 10894; the two bounds decide: nerve 6967, BCB 3927; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbpbpp ones () sizes 4442222 (c = 20): tau >= 1040 against BCB's floor 773
+class of E7.06 (4 sensed maps: E7.06, E7.07, E7.17, E7.20)
+E7.06: vertex degrees (2, 2, 3, 3, 4), faces (2, 3, 4, 5), spanning trees 18
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2
+  rotation 5+ 0+ 6+ 1+ | 5- 1- 2- | 6- 3- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 315; their D: {11: 3, 12: 14, 13: 122, 14: 144, 15: 32}
+  critical cells 20548; the two bounds decide: nerve 11241, BCB 9307; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bppbppp ones () sizes 4444322 (c = 23): tau >= 1951 against BCB's floor 1690
+class of E7.08 (2 sensed maps: E7.08, E7.29)
+E7.08: vertex degrees (2, 2, 3, 3, 4), faces (2, 2, 5, 5), spanning trees 16
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-4
+  rotation 5+ 6+ 0+ 1+ | 5- 1- 2- | 3- 2+ | 4- 3+ | 0- 6- 4+
+  twist-reduced parts 175; their D: {11: 1, 12: 16, 13: 8, 14: 24, 15: 72, 16: 54}
+  critical cells 12758; the two bounds decide: nerve 9115, BCB 3643; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell ppbbppp ones () sizes 4442222 (c = 20): tau >= 989 against BCB's floor 773
+class of E7.09 (2 sensed maps: E7.09, E7.41)
+E7.09: vertex degrees (2, 2, 2, 2, 3, 3), faces (4, 5, 5), spanning trees 16
+  edges 0-4 0-1 2-1 3-2 4-3 0-5 5-2
+  rotation 5+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 4- 3+ | 0- 4+ | 5- 6+
+  twist-reduced parts 175; their D: {11: 1, 12: 30, 13: 48, 14: 96}
+  critical cells 12758; the two bounds decide: nerve 7780, BCB 4978; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbpbpbp ones () sizes 4442222 (c = 20): tau >= 1044 against BCB's floor 773
+class of E7.10 (2 sensed maps: E7.10, E7.23)
+E7.10: vertex degrees (2, 2, 2, 4, 4), faces (2, 3, 4, 5), spanning trees 17
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2
+  rotation 6+ 5+ 0+ 1+ | 1- 2- | 3- 5- 6- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 175; their D: {11: 1, 12: 10, 13: 64, 14: 100}
+  critical cells 12758; the two bounds decide: nerve 7721, BCB 5037; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpbp ones () sizes 4442222 (c = 20): tau >= 1151 against BCB's floor 773
+class of E7.11 (2 sensed maps: E7.11, E7.33)
+E7.11: vertex degrees (2, 2, 2, 4, 4), faces (3, 3, 4, 4), spanning trees 17
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2
+  rotation 5+ 0+ 6+ 1+ | 1- 2- | 6- 3- 5- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 175; their D: {11: 5, 12: 38, 13: 72, 14: 60}
+  critical cells 12758; the two bounds decide: nerve 7151, BCB 5607; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpbp ones () sizes 4442222 (c = 20): tau >= 1151 against BCB's floor 773
+class of E7.13 (2 sensed maps: E7.13, E7.26)
+E7.13: vertex degrees (2, 3, 3, 3, 3), faces (2, 3, 4, 5), spanning trees 19
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 2-4
+  rotation 5+ 0+ 1+ | 5- 1- 2- | 6+ 3- 2+ | 4- 3+ | 6- 0- 4+
+  twist-reduced parts 375; their D: {11: 9, 12: 38, 13: 88, 14: 144, 15: 96}
+  critical cells 24044; the two bounds decide: nerve 12929, BCB 11115; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bppbppp ones () sizes 4443222 (c = 21): tau >= 1272 against BCB's floor 1024
+class of E7.14 (4 sensed maps: E7.14, E7.18, E7.34, E7.37)
+E7.14: vertex degrees (2, 2, 3, 3, 4), faces (3, 3, 4, 4), spanning trees 21
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-3
+  rotation 5+ 0+ 6+ 1+ | 1- 2- | 3- 5- 2+ | 6- 4- 3+ | 0- 4+
+  twist-reduced parts 675; their D: {11: 13, 12: 60, 13: 279, 14: 323}
+  critical cells 38550; the two bounds decide: nerve 16768, BCB 21782; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbbb ones (0,) sizes 444442 (c = 23): tau >= 1567 against BCB's floor 1431
+class of E7.15 (2 sensed maps: E7.15, E7.35)
+E7.15: vertex degrees (2, 2, 3, 3, 4), faces (3, 3, 3, 5), spanning trees 21
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-3
+  rotation 5+ 6+ 0+ 1+ | 1- 2- | 3- 5- 2+ | 4- 6- 3+ | 0- 4+
+  twist-reduced parts 675; their D: {11: 5, 12: 26, 13: 172, 14: 296, 15: 144, 16: 32}
+  critical cells 38550; the two bounds decide: nerve 19164, BCB 19386; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbbb ones (0,) sizes 444442 (c = 23): tau >= 1567 against BCB's floor 1431
+class of E7.16 (4 sensed maps: E7.16, E7.19, E7.25, E7.31)
+E7.16: vertex degrees (2, 2, 3, 3, 4), faces (2, 3, 4, 5), spanning trees 19
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-3
+  rotation 5+ 0+ 6+ 1+ | 5- 1- 2- | 3- 2+ | 6- 4- 3+ | 0- 4+
+  twist-reduced parts 375; their D: {11: 2, 12: 23, 13: 74, 14: 156, 15: 120}
+  critical cells 24044; the two bounds decide: nerve 13620, BCB 10424; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bpbpppp ones () sizes 4443222 (c = 21): tau >= 1272 against BCB's floor 1024
+class of E7.21 (2 sensed maps: E7.21, E7.39)
+E7.21: vertex degrees (2, 3, 3, 3, 3), faces (3, 3, 4, 4), spanning trees 24
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 1-3
+  rotation 5+ 0+ 1+ | 1- 6+ 2- | 3- 5- 2+ | 6- 4- 3+ | 0- 4+
+  twist-reduced parts 1215; their D: {10: 6, 11: 94, 12: 539, 13: 384, 14: 192}
+  critical cells 61585; the two bounds decide: nerve 19731, BCB 41782; taken row by row 72: rows 9158, left 658, cells cut 0
+  tightest BCB cell bpppppp ones () sizes 5444322 (c = 24): tau >= 1464 against BCB's floor 1462
+class of E7.22 (2 sensed maps: E7.22, E7.30)
+E7.22: vertex degrees (2, 3, 3, 3, 3), faces (2, 2, 5, 5), spanning trees 16
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 2-3
+  rotation 5+ 0+ 1+ | 5- 1- 2- | 6+ 3- 2+ | 6- 4- 3+ | 0- 4+
+  twist-reduced parts 175; their D: {11: 3, 12: 22, 14: 24, 15: 72, 16: 54}
+  critical cells 12758; the two bounds decide: nerve 9023, BCB 3735; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bpbpppp ones () sizes 4442222 (c = 20): tau >= 989 against BCB's floor 773
+class of E7.24 (2 sensed maps: E7.24, E7.27)
+E7.24: vertex degrees (2, 2, 3, 3, 4), faces (2, 4, 4, 4), spanning trees 20
+  edges 0-3 0-1 2-1 3-2 0-1 0-4 4-2
+  rotation 4+ 0+ 5+ 1+ | 4- 1- 2- | 6- 3- 2+ | 0- 3+ | 5- 6+
+  twist-reduced parts 375; their D: {11: 3, 12: 96, 13: 140, 14: 136}
+  critical cells 24044; the two bounds decide: nerve 11927, BCB 12117; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bppppbp ones () sizes 4444322 (c = 23): tau >= 1955 against BCB's floor 1690
+class of E7.28 (2 sensed maps: E7.28, E7.36)
+E7.28: vertex degrees (2, 2, 2, 4, 4), faces (3, 3, 4, 4), spanning trees 20
+  edges 0-3 0-1 2-1 3-2 0-4 4-2 0-2
+  rotation 6+ 4+ 0+ 1+ | 1- 2- | 3- 5- 6- 2+ | 0- 3+ | 4- 5+
+  twist-reduced parts 375; their D: {11: 3, 12: 74, 13: 60, 14: 76, 15: 108, 16: 54}
+  critical cells 24044; the two bounds decide: nerve 13308, BCB 10736; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbbb ones (0,) sizes 444422 (c = 21): tau >= 1005 against BCB's floor 868
+t = 7: classes 18, parts 5670, cells 351593; the two bounds decide 351521 (nerve 182358, BCB 169163); taken row by row 72: rows 9158, left 658, cells cut 0
+E = 8: sensed maps 151, up to mirror image 114, classes up to duality and mirror image 62, rootings 1938 (Tutte: 1938)
+t = 8: B(D) for D = 6 to 18: 116126, 86757, 64816, 48424, 36177, 27028, 20192, 15085, 11270, 8420, 6290, 4699, 3511
+class of E8.01 (2 sensed maps: E8.01, E8.151)
+E8.01: vertex degrees (2, 2, 2, 2, 2, 2, 2, 2), faces (8, 8), spanning trees 8
+  edges 0-7 0-1 2-1 3-2 4-3 5-4 6-5 7-6
+  rotation 0+ 1+ | 1- 2- | 3- 2+ | 4- 3+ | 5- 4+ | 6- 5+ | 7- 6+ | 0- 7+
+  twist-reduced parts 17; their D: {12: 1, 18: 16}
+  critical cells 2420; the two bounds decide: nerve 2111, BCB 309; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbbbp ones () sizes 42222222 (c = 18): tau >= 960 against BCB's floor 748
+class of E8.02 (2 sensed maps: E8.02, E8.112)
+E8.02: vertex degrees (2, 2, 2, 2, 2, 3, 3), faces (2, 7, 7), spanning trees 13
+  edges 0-6 0-1 2-1 3-2 4-3 5-4 6-5 0-1
+  rotation 7+ 0+ 1+ | 7- 1- 2- | 3- 2+ | 4- 3+ | 5- 4+ | 6- 5+ | 0- 6+
+  twist-reduced parts 65; their D: {12: 1, 13: 4, 17: 24, 18: 36}
+  critical cells 8180; the two bounds decide: nerve 6405, BCB 1775; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bpbbbbpp ones () sizes 44422222 (c = 22): tau >= 2176 against BCB's floor 2038
+class of E8.03 (2 sensed maps: E8.03, E8.138)
+E8.03: vertex degrees (2, 2, 2, 2, 2, 3, 3), faces (3, 6, 7), spanning trees 17
+  edges 0-6 0-1 2-1 3-2 4-3 5-4 6-5 0-2
+  rotation 7+ 0+ 1+ | 1- 2- | 3- 7- 2+ | 4- 3+ | 5- 4+ | 6- 5+ | 0- 6+
+  twist-reduced parts 165; their D: {12: 1, 13: 6, 14: 8, 15: 10, 16: 60, 17: 80}
+  critical cells 18660; the two bounds decide: nerve 12228, BCB 6432; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbpbbbpp ones () sizes 44422222 (c = 22): tau >= 2208 against BCB's floor 2038
+class of E8.04 (2 sensed maps: E8.04, E8.39)
+E8.04: vertex degrees (2, 2, 2, 2, 4, 4), faces (2, 2, 6, 6), spanning trees 16
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 0-1
+  rotation 7+ 6+ 0+ 1+ | 6- 7- 1- 2- | 3- 2+ | 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 77; their D: {12: 1, 13: 6, 15: 20, 16: 50}
+  critical cells 9620; the two bounds decide: nerve 6509, BCB 3111; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbppp ones () sizes 42222222 (c = 18): tau >= 1186 against BCB's floor 748
+class of E8.05 (2 sensed maps: E8.05, E8.146)
+E8.05: vertex degrees (2, 2, 2, 2, 2, 3, 3), faces (4, 5, 7), spanning trees 19
+  edges 0-6 0-1 2-1 3-2 4-3 5-4 6-5 0-3
+  rotation 7+ 0+ 1+ | 1- 2- | 3- 2+ | 4- 7- 3+ | 5- 4+ | 6- 5+ | 0- 6+
+  twist-reduced parts 189; their D: {12: 1, 13: 2, 14: 26, 15: 64, 16: 96}
+  critical cells 21236; the two bounds decide: nerve 12549, BCB 8687; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbpbbpp ones () sizes 44422222 (c = 22): tau >= 2224 against BCB's floor 2038
+class of E8.06 (4 sensed maps: E8.06, E8.07, E8.55, E8.67)
+E8.06: vertex degrees (2, 2, 2, 3, 3, 4), faces (2, 3, 5, 6), spanning trees 23
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 0-2
+  rotation 6+ 0+ 7+ 1+ | 6- 1- 2- | 7- 3- 2+ | 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 405; their D: {12: 3, 13: 12, 14: 70, 15: 168, 16: 152}
+  critical cells 41012; the two bounds decide: nerve 20031, BCB 20965; taken row by row 16: rows 3864, left 28, cells cut 0
+  tightest BCB cell bppbbppp ones () sizes 44432222 (c = 23): tau >= 2750 against BCB's floor 2699
+class of E8.08 (2 sensed maps: E8.08, E8.116)
+E8.08: vertex degrees (2, 2, 2, 3, 3, 4), faces (2, 2, 6, 6), spanning trees 20
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 0-5
+  rotation 6+ 7+ 0+ 1+ | 6- 1- 2- | 3- 2+ | 4- 3+ | 5- 4+ | 0- 7- 5+
+  twist-reduced parts 225; their D: {12: 1, 13: 16, 14: 8, 16: 32, 17: 96, 18: 72}
+  critical cells 24948; the two bounds decide: nerve 16615, BCB 8321; taken row by row 12: rows 3640, left 24, cells cut 0
+  tightest BCB cell ppbbbppp ones () sizes 44333222 (c = 23): tau >= 2886 against BCB's floor 2868
+class of E8.09 (2 sensed maps: E8.09, E8.149)
+E8.09: vertex degrees (2, 2, 2, 2, 2, 3, 3), faces (4, 6, 6), spanning trees 20
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-6 6-2
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 7- 2+ | 4- 3+ | 5- 4+ | 0- 5+ | 6- 7+
+  twist-reduced parts 225; their D: {12: 1, 13: 24, 14: 8, 15: 64, 16: 128}
+  critical cells 24948; the two bounds decide: nerve 14515, BCB 10433; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbpbbpbp ones () sizes 44422222 (c = 22): tau >= 2232 against BCB's floor 2038
+class of E8.10 (2 sensed maps: E8.10, E8.83)
+E8.10: vertex degrees (2, 2, 2, 2, 4, 4), faces (2, 3, 5, 6), spanning trees 22
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 0-2
+  rotation 7+ 6+ 0+ 1+ | 1- 2- | 3- 6- 7- 2+ | 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 225; their D: {12: 1, 13: 4, 14: 68, 15: 152}
+  critical cells 24948; the two bounds decide: nerve 13072, BCB 11876; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbpbp ones () sizes 44422222 (c = 22): tau >= 2560 against BCB's floor 2038
+class of E8.11 (2 sensed maps: E8.11, E8.126)
+E8.11: vertex degrees (2, 2, 2, 2, 4, 4), faces (3, 3, 5, 5), spanning trees 22
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 0-2
+  rotation 6+ 0+ 7+ 1+ | 1- 2- | 7- 3- 6- 2+ | 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 225; their D: {12: 5, 13: 16, 14: 204}
+  critical cells 24948; the two bounds decide: nerve 11424, BCB 13524; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbpbp ones () sizes 44422222 (c = 22): tau >= 2560 against BCB's floor 2038
+class of E8.12 (1 sensed maps: E8.12)
+E8.12: vertex degrees (2, 2, 2, 5, 5), faces (2, 2, 2, 5, 5), spanning trees 17
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-1 0-1
+  rotation 7+ 6+ 5+ 0+ 1+ | 5- 6- 7- 1- 2- | 3- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 81; their D: {12: 1, 14: 80}
+  critical cells 10100; the two bounds decide: nerve 5688, BCB 4412; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpppp ones () sizes 44222222 (c = 20): tau >= 1979 against BCB's floor 1235
+class of E8.13 (4 sensed maps: E8.13, E8.20, E8.92, E8.113)
+E8.13: vertex degrees (2, 2, 2, 3, 3, 4), faces (2, 4, 4, 6), spanning trees 26
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 0-3
+  rotation 6+ 0+ 7+ 1+ | 6- 1- 2- | 3- 2+ | 7- 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 525; their D: {12: 3, 13: 18, 14: 100, 15: 212, 16: 192}
+  critical cells 52188; the two bounds decide: nerve 24565, BCB 27599; taken row by row 24: rows 5796, left 42, cells cut 0
+  tightest BCB cell bpbpbppp ones () sizes 44432222 (c = 23): tau >= 2745 against BCB's floor 2699
+class of E8.14 (2 sensed maps: E8.14, E8.94)
+E8.14: vertex degrees (2, 2, 3, 3, 3, 3), faces (2, 4, 4, 6), spanning trees 26
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 2-5
+  rotation 6+ 0+ 1+ | 6- 1- 2- | 7+ 3- 2+ | 4- 3+ | 5- 4+ | 7- 0- 5+
+  twist-reduced parts 525; their D: {11: 1, 12: 6, 13: 30, 14: 136, 15: 208, 16: 144}
+  critical cells 52188; the two bounds decide: nerve 23374, BCB 28790; taken row by row 24: rows 5796, left 42, cells cut 0
+  tightest BCB cell bppbbppp ones () sizes 44432222 (c = 23): tau >= 2745 against BCB's floor 2699
+class of E8.15 (4 sensed maps: E8.15, E8.19, E8.127, E8.139)
+E8.15: vertex degrees (2, 2, 2, 3, 3, 4), faces (3, 4, 4, 5), spanning trees 29
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 0-3
+  rotation 6+ 0+ 7+ 1+ | 1- 2- | 3- 6- 2+ | 7- 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 945; their D: {11: 1, 12: 20, 13: 192, 14: 396, 15: 336}
+  critical cells 85448; the two bounds decide: nerve 28284, BCB 57146; taken row by row 18: rows 2436, left 30, cells cut 0
+  tightest BCB cell bbbbbpbb ones () sizes 44444222 (c = 26): tau >= 5579 against BCB's floor 5550
+class of E8.16 (4 sensed maps: E8.16, E8.18, E8.128, E8.129)
+E8.16: vertex degrees (2, 2, 2, 3, 3, 4), faces (3, 3, 4, 6), spanning trees 29
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 2-5
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 7+ 6- 2+ | 4- 3+ | 5- 4+ | 0- 7- 5+
+  twist-reduced parts 945; their D: {12: 3, 13: 30, 14: 216, 15: 392, 16: 240, 17: 64}
+  critical cells 85448; the two bounds decide: nerve 35163, BCB 50267; taken row by row 18: rows 2436, left 30, cells cut 0
+  tightest BCB cell bbbbbpbb ones () sizes 44444222 (c = 26): tau >= 5579 against BCB's floor 5550
+class of E8.17 (2 sensed maps: E8.17, E8.21)
+E8.17: vertex degrees (2, 2, 3, 4, 5), faces (2, 2, 3, 4, 5), spanning trees 25
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-1 0-2
+  rotation 6+ 5+ 0+ 7+ 1+ | 5- 6- 1- 2- | 7- 3- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 441; their D: {12: 2, 13: 51, 14: 164, 15: 160, 16: 64}
+  critical cells 44450; the two bounds decide: nerve 19692, BCB 24758; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpppb ones () sizes 44422222 (c = 22): tau >= 2554 against BCB's floor 2038
+class of E8.22 (2 sensed maps: E8.22, E8.110)
+E8.22: vertex degrees (2, 2, 3, 3, 3, 3), faces (2, 2, 6, 6), spanning trees 20
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 2-3
+  rotation 6+ 0+ 1+ | 6- 1- 2- | 7+ 3- 2+ | 7- 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 225; their D: {12: 3, 13: 22, 16: 32, 17: 96, 18: 72}
+  critical cells 24948; the two bounds decide: nerve 16511, BCB 8425; taken row by row 12: rows 3640, left 24, cells cut 0
+  tightest BCB cell bpbpbppp ones () sizes 44333222 (c = 23): tau >= 2886 against BCB's floor 2868
+class of E8.23 (4 sensed maps: E8.23, E8.24, E8.103, E8.117)
+E8.23: vertex degrees (2, 2, 2, 3, 3, 4), faces (2, 3, 5, 6), spanning trees 25
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 0-4
+  rotation 6+ 0+ 7+ 1+ | 6- 1- 2- | 3- 2+ | 4- 3+ | 7- 5- 4+ | 0- 5+
+  twist-reduced parts 525; their D: {12: 2, 13: 29, 14: 42, 15: 92, 16: 216, 17: 144}
+  critical cells 52188; the two bounds decide: nerve 26904, BCB 25266; taken row by row 18: rows 5460, left 36, cells cut 0
+  tightest BCB cell bpbbpppp ones () sizes 44432222 (c = 23): tau >= 2724 against BCB's floor 2699
+class of E8.25 (2 sensed maps: E8.25, E8.38)
+E8.25: vertex degrees (2, 2, 3, 4, 5), faces (2, 2, 2, 5, 5), spanning trees 23
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-1 0-4
+  rotation 6+ 5+ 7+ 0+ 1+ | 5- 6- 1- 2- | 3- 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 245; their D: {12: 1, 13: 18, 14: 28, 15: 108, 16: 90}
+  critical cells 27044; the two bounds decide: nerve 14828, BCB 12216; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell pbbbpppp ones () sizes 44422222 (c = 22): tau >= 2539 against BCB's floor 2038
+class of E8.26 (2 sensed maps: E8.26, E8.150)
+E8.26: vertex degrees (2, 2, 2, 2, 2, 3, 3), faces (5, 5, 6), spanning trees 21
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-6 6-3
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 2+ | 4- 7- 3+ | 5- 4+ | 0- 5+ | 6- 7+
+  twist-reduced parts 245; their D: {12: 5, 13: 12, 14: 84, 15: 144}
+  critical cells 27044; the two bounds decide: nerve 13833, BCB 13211; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbpbpbp ones () sizes 44422222 (c = 22): tau >= 2240 against BCB's floor 2038
+class of E8.27 (4 sensed maps: E8.27, E8.28, E8.98, E8.114)
+E8.27: vertex degrees (2, 2, 2, 3, 3, 4), faces (2, 4, 5, 5), spanning trees 27
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-5 5-2
+  rotation 5+ 0+ 6+ 1+ | 5- 1- 2- | 7- 3- 2+ | 4- 3+ | 0- 4+ | 6- 7+
+  twist-reduced parts 525; their D: {12: 15, 13: 64, 14: 238, 15: 208}
+  critical cells 52188; the two bounds decide: nerve 21362, BCB 30802; taken row by row 24: rows 5796, left 30, cells cut 0
+  tightest BCB cell bppbppbp ones () sizes 44444322 (c = 27): tau >= 7428 against BCB's floor 7350
+class of E8.29 (2 sensed maps: E8.29, E8.142)
+E8.29: vertex degrees (2, 2, 3, 3, 3, 3), faces (3, 3, 5, 5), spanning trees 32
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 1-3
+  rotation 6+ 0+ 1+ | 1- 7+ 2- | 3- 6- 2+ | 7- 4- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 1701; their D: {11: 7, 12: 158, 13: 240, 14: 432, 15: 576, 16: 288}
+  critical cells 139426; the two bounds decide: nerve 41750, BCB 97049; taken row by row 627: rows 214968, left 27609, cells cut 0
+  tightest BCB cell bbppbppp ones (1,) sizes 5544322 (c = 26): tau >= 3029 against BCB's floor 3028
+class of E8.30 (2 sensed maps: E8.30, E8.119)
+E8.30: vertex degrees (2, 2, 2, 2, 4, 4), faces (2, 4, 4, 6), spanning trees 24
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-3 0-3
+  rotation 7+ 6+ 0+ 1+ | 1- 2- | 3- 2+ | 4- 6- 7- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 245; their D: {12: 1, 13: 12, 14: 120, 15: 112}
+  critical cells 27044; the two bounds decide: nerve 13733, BCB 13311; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbpbppp ones () sizes 44442222 (c = 24): tau >= 5760 against BCB's floor 3363
+class of E8.31 (4 sensed maps: E8.31, E8.34, E8.56, E8.70)
+E8.31: vertex degrees (2, 2, 3, 4, 5), faces (2, 2, 3, 4, 5), spanning trees 27
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 0-2
+  rotation 5+ 0+ 7+ 6+ 1+ | 5- 1- 2- | 6- 7- 3- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 525; their D: {12: 5, 13: 32, 14: 160, 15: 264, 16: 64}
+  critical cells 52188; the two bounds decide: nerve 23213, BCB 28975; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbppbp ones () sizes 44422222 (c = 22): tau >= 2566 against BCB's floor 2038
+class of E8.32 (2 sensed maps: E8.32, E8.145)
+E8.32: vertex degrees (2, 2, 2, 2, 4, 4), faces (4, 4, 4, 4), spanning trees 24
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-3 0-3
+  rotation 6+ 0+ 7+ 1+ | 1- 2- | 3- 2+ | 7- 4- 6- 3+ | 5- 4+ | 0- 5+
+  twist-reduced parts 245; their D: {11: 1, 12: 56, 13: 88, 14: 100}
+  critical cells 27044; the two bounds decide: nerve 10720, BCB 16324; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbpbppp ones () sizes 44442222 (c = 24): tau >= 5760 against BCB's floor 3363
+class of E8.33 (2 sensed maps: E8.33, E8.45)
+E8.33: vertex degrees (2, 2, 3, 4, 5), faces (2, 3, 3, 4, 4), spanning trees 27
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 0-2
+  rotation 5+ 7+ 0+ 6+ 1+ | 5- 1- 2- | 6- 3- 7- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 525; their D: {11: 1, 12: 44, 13: 120, 14: 200, 15: 160}
+  critical cells 52188; the two bounds decide: nerve 19586, BCB 32602; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbppbp ones () sizes 44422222 (c = 22): tau >= 2566 against BCB's floor 2038
+class of E8.35 (2 sensed maps: E8.35, E8.84)
+E8.35: vertex degrees (2, 2, 4, 4, 4), faces (2, 2, 3, 4, 5), spanning trees 28
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 1-2
+  rotation 5+ 0+ 6+ 1+ | 7+ 5- 1- 2- | 6- 3- 7- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 525; their D: {12: 19, 13: 86, 14: 308, 15: 112}
+  critical cells 52188; the two bounds decide: nerve 20876, BCB 31312; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbppbp ones () sizes 44422222 (c = 22): tau >= 2627 against BCB's floor 2038
+class of E8.36 (2 sensed maps: E8.36, E8.140)
+E8.36: vertex degrees (2, 2, 2, 2, 4, 4), faces (3, 4, 4, 5), spanning trees 28
+  edges 0-4 0-1 2-1 3-2 4-3 0-5 5-2 0-2
+  rotation 5+ 7+ 0+ 1+ | 1- 2- | 3- 7- 6- 2+ | 4- 3+ | 0- 4+ | 5- 6+
+  twist-reduced parts 525; their D: {12: 13, 13: 98, 14: 136, 15: 188, 16: 90}
+  critical cells 52188; the two bounds decide: nerve 21728, BCB 30460; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpbbb ones () sizes 44444222 (c = 26): tau >= 5566 against BCB's floor 5550
+class of E8.37 (2 sensed maps: E8.37, E8.88)
+E8.37: vertex degrees (2, 2, 2, 5, 5), faces (2, 3, 3, 4, 4), spanning trees 23
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 0-2
+  rotation 6+ 5+ 0+ 7+ 1+ | 1- 2- | 7- 3- 5- 6- 2+ | 4- 3+ | 0- 4+
+  twist-reduced parts 245; their D: {12: 9, 13: 26, 14: 24, 15: 96, 16: 90}
+  critical cells 27044; the two bounds decide: nerve 14418, BCB 12626; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpbpp ones () sizes 44422222 (c = 22): tau >= 2539 against BCB's floor 2038
+class of E8.40 (2 sensed maps: E8.40, E8.131)
+E8.40: vertex degrees (2, 2, 2, 2, 4, 4), faces (3, 3, 5, 5), spanning trees 28
+  edges 0-4 0-1 2-1 3-2 4-3 0-5 5-2 0-2
+  rotation 7+ 5+ 0+ 1+ | 1- 2- | 3- 6- 7- 2+ | 4- 3+ | 0- 4+ | 5- 6+
+  twist-reduced parts 525; their D: {12: 3, 13: 44, 14: 192, 15: 196, 16: 90}
+  critical cells 52188; the two bounds decide: nerve 22552, BCB 29636; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpbbb ones () sizes 44444222 (c = 26): tau >= 5566 against BCB's floor 5550
+class of E8.41 (4 sensed maps: E8.41, E8.42, E8.104, E8.108)
+E8.41: vertex degrees (2, 2, 3, 3, 3, 3), faces (2, 3, 5, 6), spanning trees 25
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 2-4
+  rotation 6+ 0+ 1+ | 6- 1- 2- | 3- 7+ 2+ | 4- 3+ | 5- 7- 4+ | 0- 5+
+  twist-reduced parts 525; their D: {12: 11, 13: 32, 14: 44, 15: 90, 16: 204, 17: 144}
+  critical cells 52188; the two bounds decide: nerve 26400, BCB 25770; taken row by row 18: rows 5460, left 36, cells cut 0
+  tightest BCB cell bpbbpppp ones () sizes 44432222 (c = 23): tau >= 2724 against BCB's floor 2699
+class of E8.43 (2 sensed maps: E8.43, E8.136)
+E8.43: vertex degrees (2, 2, 3, 3, 3, 3), faces (3, 3, 5, 5), spanning trees 30
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 3-5
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 7+ 4- 3+ | 5- 4+ | 7- 0- 5+
+  twist-reduced parts 1125; their D: {11: 1, 12: 84, 13: 192, 14: 208, 15: 384, 16: 256}
+  critical cells 100260; the two bounds decide: nerve 34206, BCB 66030; taken row by row 24: rows 3248, left 40, cells cut 0
+  tightest BCB cell bbppbppp ones () sizes 44433222 (c = 24): tau >= 3578 against BCB's floor 3574
+class of E8.44 (2 sensed maps: E8.44, E8.133)
+E8.44: vertex degrees (2, 2, 3, 3, 3, 3), faces (3, 3, 4, 6), spanning trees 30
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 3-5
+  rotation 6+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 4- 7+ 3+ | 5- 4+ | 0- 7- 5+
+  twist-reduced parts 1125; their D: {11: 1, 12: 16, 13: 100, 14: 320, 15: 432, 16: 256}
+  critical cells 100260; the two bounds decide: nerve 36488, BCB 63748; taken row by row 24: rows 3248, left 40, cells cut 0
+  tightest BCB cell bbppbppp ones () sizes 44433222 (c = 24): tau >= 3578 against BCB's floor 3574
+class of E8.46 (2 sensed maps: E8.46, E8.59)
+E8.46: vertex degrees (2, 3, 3, 4, 4), faces (2, 3, 3, 4, 4), spanning trees 34
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 2-4
+  rotation 5+ 0+ 6+ 1+ | 5- 1- 2- | 6- 3- 7+ 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 2025; their D: {11: 2, 12: 89, 13: 431, 14: 1000, 15: 503}
+  critical cells 163502; the two bounds decide: nerve 40580, BCB 122750; taken row by row 172: rows 23632, left 584, cells cut 0
+  tightest BCB cell bbbbbpbb ones () sizes 44433333 (c = 27): tau >= 8302 against BCB's floor 8302
+class of E8.47 (4 sensed maps: E8.47, E8.58, E8.60, E8.66)
+E8.47: vertex degrees (2, 3, 3, 4, 4), faces (2, 3, 3, 3, 5), spanning trees 34
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 2-4
+  rotation 5+ 6+ 0+ 1+ | 5- 1- 2- | 3- 7+ 6- 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 2025; their D: {11: 1, 12: 20, 13: 166, 14: 702, 15: 944, 16: 192}
+  critical cells 163502; the two bounds decide: nerve 48518, BCB 114812; taken row by row 172: rows 23632, left 584, cells cut 0
+  tightest BCB cell bbbbbpbb ones () sizes 44433333 (c = 27): tau >= 8302 against BCB's floor 8302
+class of E8.48 (2 sensed maps: E8.48, E8.132)
+E8.48: vertex degrees (2, 2, 2, 3, 3, 4), faces (3, 3, 4, 6), spanning trees 30
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 0-4
+  rotation 6+ 7+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 4- 3+ | 5- 7- 4+ | 0- 5+
+  twist-reduced parts 1125; their D: {12: 5, 13: 36, 14: 156, 15: 416, 16: 448, 17: 64}
+  critical cells 100260; the two bounds decide: nerve 41471, BCB 58765; taken row by row 24: rows 3248, left 40, cells cut 0
+  tightest BCB cell bbpbpppp ones () sizes 44433222 (c = 24): tau >= 3578 against BCB's floor 3574
+class of E8.49 (4 sensed maps: E8.49, E8.63, E8.135, E8.141)
+E8.49: vertex degrees (2, 2, 2, 3, 3, 4), faces (3, 3, 5, 5), spanning trees 30
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 0-4
+  rotation 6+ 0+ 7+ 1+ | 1- 2- | 3- 6- 2+ | 4- 3+ | 7- 5- 4+ | 0- 5+
+  twist-reduced parts 1125; their D: {12: 18, 13: 111, 14: 260, 15: 480, 16: 256}
+  critical cells 100260; the two bounds decide: nerve 36815, BCB 63421; taken row by row 24: rows 3248, left 40, cells cut 0
+  tightest BCB cell bbpbpppp ones () sizes 44433222 (c = 24): tau >= 3578 against BCB's floor 3574
+class of E8.50 (4 sensed maps: E8.50, E8.61, E8.100, E8.115)
+E8.50: vertex degrees (2, 3, 3, 4, 4), faces (2, 2, 3, 4, 5), spanning trees 32
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-4 1-3
+  rotation 5+ 6+ 0+ 1+ | 7+ 5- 1- 2- | 3- 2+ | 4- 7- 3+ | 0- 6- 4+
+  twist-reduced parts 1125; their D: {12: 17, 13: 166, 14: 212, 15: 262, 16: 324, 17: 144}
+  critical cells 100260; the two bounds decide: nerve 37767, BCB 62379; taken row by row 114: rows 15470, left 146, cells cut 0
+  tightest BCB cell ppbppppp ones () sizes 43333322 (c = 23): tau >= 3051 against BCB's floor 3048
+class of E8.51 (4 sensed maps: E8.51, E8.62, E8.134, E8.137)
+E8.51: vertex degrees (2, 2, 2, 3, 3, 4), faces (3, 4, 4, 5), spanning trees 32
+  edges 0-4 0-1 2-1 3-2 4-3 0-5 5-2 0-3
+  rotation 5+ 0+ 7+ 1+ | 1- 2- | 3- 6- 2+ | 7- 4- 3+ | 0- 4+ | 5- 6+
+  twist-reduced parts 1125; their D: {12: 27, 13: 190, 14: 420, 15: 424, 16: 64}
+  critical cells 100260; the two bounds decide: nerve 34595, BCB 65649; taken row by row 16: rows 2688, left 40, cells cut 0
+  tightest BCB cell bbpppbpp ones () sizes 44442222 (c = 24): tau >= 3368 against BCB's floor 3363
+class of E8.52 (2 sensed maps: E8.52, E8.68)
+E8.52: vertex degrees (2, 3, 3, 3, 5), faces (2, 3, 3, 3, 5), spanning trees 34
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 0-3
+  rotation 5+ 0+ 7+ 6+ 1+ | 5- 1- 2- | 6- 3- 2+ | 7- 4- 3+ | 0- 4+
+  twist-reduced parts 2025; their D: {12: 9, 13: 52, 14: 316, 15: 640, 16: 624, 17: 320, 18: 64}
+  critical cells 163502; the two bounds decide: nerve 60474, BCB 102856; taken row by row 172: rows 23632, left 584, cells cut 0
+  tightest BCB cell bbbbbpbb ones () sizes 44433333 (c = 27): tau >= 8302 against BCB's floor 8302
+class of E8.53 (4 sensed maps: E8.53, E8.69, E8.73, E8.75)
+E8.53: vertex degrees (2, 2, 3, 4, 5), faces (2, 3, 3, 3, 5), spanning trees 31
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 2-4
+  rotation 6+ 5+ 0+ 1+ | 1- 2- | 3- 7+ 5- 6- 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 1125; their D: {12: 5, 13: 36, 14: 212, 15: 424, 16: 384, 17: 64}
+  critical cells 100260; the two bounds decide: nerve 40333, BCB 59825; taken row by row 102: rows 14644, left 256, cells cut 0
+  tightest BCB cell bbpbbbpb ones () sizes 44443222 (c = 25): tau >= 4464 against BCB's floor 4454
+class of E8.54 (4 sensed maps: E8.54, E8.64, E8.123, E8.124)
+E8.54: vertex degrees (2, 2, 3, 4, 5), faces (3, 3, 3, 3, 4), spanning trees 31
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 0-3
+  rotation 5+ 0+ 7+ 6+ 1+ | 1- 2- | 6- 3- 5- 2+ | 7- 4- 3+ | 0- 4+
+  twist-reduced parts 1125; their D: {11: 1, 12: 21, 13: 109, 14: 330, 15: 432, 16: 232}
+  critical cells 100260; the two bounds decide: nerve 35560, BCB 64598; taken row by row 102: rows 14644, left 256, cells cut 0
+  tightest BCB cell bbpbbbpb ones () sizes 44443222 (c = 25): tau >= 4464 against BCB's floor 4454
+class of E8.57 (4 sensed maps: E8.57, E8.65, E8.80, E8.90)
+E8.57: vertex degrees (2, 2, 3, 4, 5), faces (2, 3, 3, 4, 4), spanning trees 31
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 0-3
+  rotation 6+ 5+ 0+ 7+ 1+ | 1- 2- | 3- 5- 6- 2+ | 7- 4- 3+ | 0- 4+
+  twist-reduced parts 1125; their D: {12: 15, 13: 62, 14: 340, 15: 476, 16: 232}
+  critical cells 100260; the two bounds decide: nerve 36504, BCB 63654; taken row by row 102: rows 14644, left 256, cells cut 0
+  tightest BCB cell bbpbbbpb ones () sizes 44443222 (c = 25): tau >= 4464 against BCB's floor 4454
+class of E8.71 (2 sensed maps: E8.71, E8.147)
+E8.71: vertex degrees (2, 2, 3, 3, 3, 3), faces (4, 4, 4, 4), spanning trees 36
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-3 1-4
+  rotation 6+ 0+ 1+ | 1- 7+ 2- | 3- 2+ | 4- 6- 3+ | 7- 5- 4+ | 0- 5+
+  twist-reduced parts 2025; their D: {10: 2, 11: 12, 12: 603, 13: 512, 14: 896}
+  critical cells 163502; the two bounds decide: nerve 35575, BCB 126995; taken row by row 932: rows 497800, left 122732, cells cut 0
+  tightest BCB cell bpbbpppp ones (2,) sizes 5444422 (c = 26): tau >= 3272 against BCB's floor 3263
+class of E8.72 (1 sensed maps: E8.72)
+E8.72: vertex degrees (2, 3, 3, 4, 4), faces (2, 3, 3, 4, 4), spanning trees 36
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 1-4
+  rotation 5+ 0+ 6+ 1+ | 7+ 5- 1- 2- | 6- 3- 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 2025; their D: {10: 2, 11: 12, 12: 427, 13: 960, 14: 624}
+  critical cells 163502; the two bounds decide: nerve 35308, BCB 128146; taken row by row 48: rows 6440, left 96, cells cut 0
+  tightest BCB cell bbbbbpbb ones (3,) sizes 4444432 (c = 26): tau >= 5036 against BCB's floor 4996
+class of E8.74 (2 sensed maps: E8.74, E8.109)
+E8.74: vertex degrees (2, 2, 3, 3, 3, 3), faces (2, 4, 5, 5), spanning trees 28
+  edges 0-4 0-1 2-1 3-2 4-3 0-5 5-2 3-4
+  rotation 5+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 7+ 4- 3+ | 7- 0- 4+ | 5- 6+
+  twist-reduced parts 625; their D: {12: 13, 13: 120, 14: 76, 15: 224, 16: 192}
+  critical cells 61268; the two bounds decide: nerve 26573, BCB 34663; taken row by row 32: rows 7728, left 48, cells cut 0
+  tightest BCB cell bbpppbpp ones () sizes 44432222 (c = 23): tau >= 2756 against BCB's floor 2699
+class of E8.76 (2 sensed maps: E8.76, E8.144)
+E8.76: vertex degrees (2, 2, 3, 3, 3, 3), faces (3, 4, 4, 5), spanning trees 35
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-2 1-4
+  rotation 6+ 0+ 1+ | 1- 7+ 2- | 3- 6- 2+ | 4- 3+ | 7- 5- 4+ | 0- 5+
+  twist-reduced parts 2025; their D: {11: 16, 12: 209, 13: 512, 14: 776, 15: 512}
+  critical cells 163502; the two bounds decide: nerve 41984, BCB 120634; taken row by row 884: rows 379404, left 70480, cells cut 0
+  tightest BCB cell bppbppbp ones (6,) sizes 4444333 (c = 26): tau >= 5310 against BCB's floor 5310
+class of E8.77 (2 sensed maps: E8.77, E8.111)
+E8.77: vertex degrees (2, 2, 3, 3, 3, 3), faces (2, 2, 6, 6), spanning trees 20
+  edges 0-5 0-1 2-1 3-2 4-3 5-4 0-1 3-4
+  rotation 6+ 0+ 1+ | 6- 1- 2- | 3- 2+ | 7+ 4- 3+ | 7- 5- 4+ | 0- 5+
+  twist-reduced parts 225; their D: {12: 3, 13: 22, 16: 32, 17: 96, 18: 72}
+  critical cells 24948; the two bounds decide: nerve 16511, BCB 8425; taken row by row 12: rows 3640, left 24, cells cut 0
+  tightest BCB cell bpbbpppp ones () sizes 44333222 (c = 23): tau >= 2886 against BCB's floor 2868
+class of E8.78 (2 sensed maps: E8.78, E8.106)
+E8.78: vertex degrees (2, 3, 3, 4, 4), faces (2, 2, 2, 5, 5), spanning trees 28
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-4 1-2
+  rotation 5+ 6+ 0+ 1+ | 7+ 5- 1- 2- | 3- 7- 2+ | 4- 3+ | 0- 6- 4+
+  twist-reduced parts 625; their D: {12: 3, 13: 74, 14: 48, 15: 32, 16: 144, 17: 216, 18: 108}
+  critical cells 61268; the two bounds decide: nerve 31791, BCB 29357; taken row by row 120: rows 17500, left 84, cells cut 0
+  tightest BCB cell pppbpppp ones () sizes 44332222 (c = 22): tau >= 2178 against BCB's floor 2166
+class of E8.79 (2 sensed maps: E8.79, E8.105)
+E8.79: vertex degrees (2, 2, 2, 3, 3, 4), faces (2, 4, 5, 5), spanning trees 28
+  edges 0-4 0-1 2-1 3-2 4-3 0-5 5-2 0-4
+  rotation 5+ 7+ 0+ 1+ | 1- 2- | 3- 6- 2+ | 4- 3+ | 0- 7- 4+ | 5- 6+
+  twist-reduced parts 625; their D: {12: 3, 13: 90, 14: 100, 15: 240, 16: 192}
+  critical cells 61268; the two bounds decide: nerve 27237, BCB 33999; taken row by row 32: rows 7728, left 48, cells cut 0
+  tightest BCB cell pbpbpbpp ones () sizes 44432222 (c = 23): tau >= 2756 against BCB's floor 2699
+class of E8.81 (2 sensed maps: E8.81, E8.89)
+E8.81: vertex degrees (2, 2, 3, 4, 5), faces (2, 2, 3, 4, 5), spanning trees 29
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 0-4
+  rotation 6+ 5+ 7+ 0+ 1+ | 1- 2- | 3- 5- 6- 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 625; their D: {12: 2, 13: 19, 14: 137, 15: 403, 16: 64}
+  critical cells 61268; the two bounds decide: nerve 27104, BCB 34164; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell pbbbpbpp ones () sizes 44444422 (c = 28): tau >= 10970 against BCB's floor 9159
+class of E8.82 (2 sensed maps: E8.82, E8.91)
+E8.82: vertex degrees (2, 2, 3, 4, 5), faces (2, 3, 3, 4, 4), spanning trees 29
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 0-4
+  rotation 5+ 7+ 0+ 6+ 1+ | 1- 2- | 6- 3- 5- 2+ | 4- 3+ | 0- 7- 4+
+  twist-reduced parts 625; their D: {12: 9, 13: 42, 14: 326, 15: 248}
+  critical cells 61268; the two bounds decide: nerve 24345, BCB 36923; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell pbbbpbpp ones () sizes 44444422 (c = 28): tau >= 10970 against BCB's floor 9159
+class of E8.85 (2 sensed maps: E8.85, E8.96)
+E8.85: vertex degrees (2, 3, 3, 3, 5), faces (2, 2, 4, 4, 4), spanning trees 33
+  edges 0-3 0-1 2-1 3-2 0-1 0-4 4-2 0-3
+  rotation 4+ 7+ 0+ 5+ 1+ | 4- 1- 2- | 6- 3- 2+ | 0- 7- 3+ | 5- 6+
+  twist-reduced parts 1125; their D: {12: 21, 13: 116, 14: 468, 15: 456, 16: 64}
+  critical cells 100260; the two bounds decide: nerve 35360, BCB 64796; taken row by row 104: rows 14476, left 346, cells cut 0
+  tightest BCB cell bppppbpp ones () sizes 44443222 (c = 25): tau >= 4479 against BCB's floor 4454
+class of E8.86 (2 sensed maps: E8.86, E8.87)
+E8.86: vertex degrees (2, 3, 3, 4, 4), faces (2, 3, 3, 4, 4), spanning trees 37
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-2 1-3
+  rotation 5+ 0+ 6+ 1+ | 7+ 5- 1- 2- | 6- 3- 2+ | 4- 7- 3+ | 0- 4+
+  twist-reduced parts 2025; their D: {11: 16, 12: 283, 13: 930, 14: 796}
+  critical cells 163502; the two bounds decide: nerve 38088, BCB 125374; taken row by row 40: rows 5992, left 84, cells cut 0
+  tightest BCB cell bbbbppbb ones () sizes 44444222 (c = 26): tau >= 5584 against BCB's floor 5550
+class of E8.93 (1 sensed maps: E8.93)
+E8.93: vertex degrees (2, 3, 3, 4, 4), faces (2, 3, 3, 4, 4), spanning trees 29
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-2 3-4
+  rotation 5+ 0+ 6+ 1+ | 1- 2- | 6- 3- 5- 2+ | 7+ 4- 3+ | 7- 0- 4+
+  twist-reduced parts 625; their D: {12: 29, 13: 172, 14: 424}
+  critical cells 61268; the two bounds decide: nerve 20897, BCB 40371; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbppbpp ones () sizes 44444422 (c = 28): tau >= 10970 against BCB's floor 9159
+class of E8.95 (2 sensed maps: E8.95, E8.99)
+E8.95: vertex degrees (2, 3, 3, 4, 4), faces (2, 2, 3, 4, 5), spanning trees 32
+  edges 0-4 0-1 2-1 3-2 4-3 0-1 0-3 2-3
+  rotation 5+ 0+ 6+ 1+ | 5- 1- 2- | 7+ 3- 2+ | 7- 6- 4- 3+ | 0- 4+
+  twist-reduced parts 1125; their D: {12: 5, 13: 114, 14: 232, 15: 282, 16: 348, 17: 144}
+  critical cells 100260; the two bounds decide: nerve 39008, BCB 61138; taken row by row 114: rows 15470, left 146, cells cut 0
+  tightest BCB cell bppppppp ones () sizes 43333322 (c = 23): tau >= 3051 against BCB's floor 3048
+class of E8.97 (4 sensed maps: E8.97, E8.101, E8.118, E8.121)
+E8.97: vertex degrees (2, 2, 4, 4, 4), faces (2, 3, 3, 4, 4), spanning trees 33
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-3 2-3
+  rotation 5+ 0+ 6+ 1+ | 1- 2- | 7+ 3- 5- 2+ | 7- 6- 4- 3+ | 0- 4+
+  twist-reduced parts 1125; their D: {12: 36, 13: 305, 14: 544, 15: 240}
+  critical cells 100260; the two bounds decide: nerve 31162, BCB 68994; taken row by row 104: rows 14476, left 346, cells cut 0
+  tightest BCB cell bbbbpbbp ones () sizes 44443222 (c = 25): tau >= 4479 against BCB's floor 4454
+class of E8.102 (2 sensed maps: E8.102, E8.130)
+E8.102: vertex degrees (2, 3, 3, 4, 4), faces (3, 3, 3, 3, 4), spanning trees 40
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-3 1-3
+  rotation 5+ 0+ 6+ 1+ | 1- 7+ 2- | 3- 5- 2+ | 7- 6- 4- 3+ | 0- 4+
+  twist-reduced parts 3645; their D: {11: 11, 12: 458, 13: 1136, 14: 984, 15: 768, 16: 288}
+  critical cells 265706; the two bounds decide: nerve 55027, BCB 209272; taken row by row 1407: rows 383720, left 76501, cells cut 0
+  tightest BCB cell bbbbbbbb ones (0,) sizes 5533222 (c = 23): tau >= 1472 against BCB's floor 1472
+class of E8.107 (2 sensed maps: E8.107, E8.125)
+E8.107: vertex degrees (2, 2, 2, 5, 5), faces (3, 3, 3, 3, 4), spanning trees 28
+  edges 0-3 0-1 2-1 3-2 0-4 4-2 0-2 0-2
+  rotation 6+ 4+ 7+ 0+ 1+ | 1- 2- | 3- 7- 5- 6- 2+ | 0- 3+ | 4- 5+
+  twist-reduced parts 625; their D: {12: 5, 13: 88, 14: 32, 15: 32, 16: 144, 17: 216, 18: 108}
+  critical cells 61268; the two bounds decide: nerve 31639, BCB 29509; taken row by row 120: rows 17500, left 84, cells cut 0
+  tightest BCB cell bbbbbbbp ones () sizes 44332222 (c = 22): tau >= 2178 against BCB's floor 2166
+class of E8.120 (1 sensed maps: E8.120)
+E8.120: vertex degrees (2, 2, 4, 4, 4), faces (2, 2, 4, 4, 4), spanning trees 32
+  edges 0-3 0-1 2-1 3-2 0-1 0-4 4-2 1-2
+  rotation 4+ 0+ 5+ 1+ | 7+ 4- 1- 2- | 6- 3- 7- 2+ | 0- 3+ | 5- 6+
+  twist-reduced parts 625; their D: {12: 9, 13: 362, 14: 254}
+  critical cells 61268; the two bounds decide: nerve 22117, BCB 39151; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbpbbp ones () sizes 44444422 (c = 28): tau >= 14042 against BCB's floor 9159
+class of E8.122 (2 sensed maps: E8.122, E8.148)
+E8.122: vertex degrees (2, 2, 2, 2, 4, 4), faces (4, 4, 4, 4), spanning trees 32
+  edges 0-3 0-1 2-1 3-2 0-4 4-2 0-5 5-2
+  rotation 6+ 4+ 0+ 1+ | 1- 2- | 3- 5- 7- 2+ | 0- 3+ | 4- 5+ | 6- 7+
+  twist-reduced parts 625; their D: {12: 11, 13: 330, 14: 284}
+  critical cells 61268; the two bounds decide: nerve 21616, BCB 39652; taken row by row 0: rows 0, left 0, cells cut 0
+  tightest BCB cell bbbbbbbb ones () sizes 44444432 (c = 29): tau >= 17750 against BCB's floor 12130
+class of E8.143 (1 sensed maps: E8.143)
+E8.143: vertex degrees (3, 3, 3, 3, 4), faces (3, 3, 3, 3, 4), spanning trees 45
+  edges 0-4 0-1 2-1 3-2 4-3 0-2 0-3 1-4
+  rotation 5+ 6+ 0+ 1+ | 1- 7+ 2- | 3- 5- 2+ | 4- 6- 3+ | 7- 0- 4+
+  twist-reduced parts 6561; their D: {10: 9, 11: 148, 12: 1229, 13: 3208, 14: 1967}
+  critical cells 430288; the two bounds decide: nerve 61256, BCB 367748; taken row by row 1284: rows 436034, left 115982, cells cut 0
+  tightest BCB cell bbbbbbbp ones () sizes 44443333 (c = 28): tau >= 10347 against BCB's floor 10345
+t = 8: classes 62, parts 56362, cells 4867828; the two bounds decide 4860736 (nerve 1666548, BCB 3194188); taken row by row 7092: rows 2213178, left 417798, cells cut 0
+critical multisets at t = 8 by single crossings: 0: 164, 1: 118, 2: 80, 3: 50, 4: 26, 5: 11, 6: 4, 7: 1
+left: E8.06 bppbbppp ones () sizes 2,3,4,2,2,4,3,4 (c = 24): tau 3564, D = 16, B(D) = 6290
+left: E8.06 bppbbppp ones () sizes 2,4,4,2,2,4,4,3 (c = 25): tau 4320, D = 16, B(D) = 6290
+left: E8.06 bppbbppp ones () sizes 2,4,4,2,2,4,3,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 bppbbppp ones () sizes 2,4,4,2,2,3,4,4 (c = 25): tau 4416, D = 16, B(D) = 6290
+left: E8.06 bppbbppp ones () sizes 2,4,3,2,2,4,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.06 bppbbppp ones () sizes 2,3,4,2,2,4,4,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 bppbbppp ones () sizes 2,4,4,2,2,4,4,4 (c = 26): tau 5056, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,3,4,2,4,2,3,4 (c = 24): tau 3564, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,4,4,2,4,2,4,3 (c = 25): tau 4320, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,4,4,2,4,2,3,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,4,4,2,3,2,4,4 (c = 25): tau 4416, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,4,3,2,4,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,3,4,2,4,2,4,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 bppbpbpp ones () sizes 2,4,4,2,4,2,4,4 (c = 26): tau 5056, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,3,4,4,2,2,3,4 (c = 24): tau 3564, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,4,4,4,2,2,4,3 (c = 25): tau 4320, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,4,4,4,2,2,3,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,4,4,3,2,2,4,4 (c = 25): tau 4416, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,4,3,4,2,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,3,4,4,2,2,4,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 bpppbbpp ones () sizes 2,4,4,4,2,2,4,4 (c = 26): tau 5056, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 4,3,4,2,2,2,3,4 (c = 24): tau 3564, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 4,4,4,2,2,2,4,3 (c = 25): tau 4320, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 4,4,4,2,2,2,3,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 4,4,3,2,2,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 4,3,4,2,2,2,4,4 (c = 25): tau 4272, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 3,4,4,2,2,2,4,4 (c = 25): tau 4416, D = 16, B(D) = 6290
+left: E8.06 pppbbbpp ones () sizes 4,4,4,2,2,2,4,4 (c = 26): tau 5056, D = 16, B(D) = 6290
+left: E8.08 ppbbbppp ones () sizes 4,4,2,2,2,4,3,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbbppp ones () sizes 4,3,2,2,2,4,4,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbbppp ones () sizes 4,3,2,2,2,4,3,4 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 ppbbbppp ones () sizes 3,4,2,2,2,4,4,3 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 ppbbbppp ones () sizes 3,4,2,2,2,4,3,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbbppp ones () sizes 3,3,2,2,2,4,4,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbpbpp ones () sizes 4,4,2,2,4,2,3,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbpbpp ones () sizes 4,3,2,2,4,2,4,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbpbpp ones () sizes 4,3,2,2,4,2,3,4 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 ppbbpbpp ones () sizes 3,4,2,2,4,2,4,3 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 ppbbpbpp ones () sizes 3,4,2,2,4,2,3,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbbpbpp ones () sizes 3,3,2,2,4,2,4,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbpbbpp ones () sizes 4,4,2,4,2,2,3,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbpbbpp ones () sizes 4,3,2,4,2,2,4,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbpbbpp ones () sizes 4,3,2,4,2,2,3,4 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 ppbpbbpp ones () sizes 3,4,2,4,2,2,4,3 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 ppbpbbpp ones () sizes 3,4,2,4,2,2,3,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 ppbpbbpp ones () sizes 3,3,2,4,2,2,4,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 pppbbbpp ones () sizes 4,4,4,2,2,2,3,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 pppbbbpp ones () sizes 4,3,4,2,2,2,4,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 pppbbbpp ones () sizes 4,3,4,2,2,2,3,4 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 pppbbbpp ones () sizes 3,4,4,2,2,2,4,3 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.08 pppbbbpp ones () sizes 3,4,4,2,2,2,3,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.08 pppbbbpp ones () sizes 3,3,4,2,2,2,4,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.13 bpbpbppp ones () sizes 2,3,2,4,2,4,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.13 bpbpbppp ones () sizes 2,4,2,4,2,4,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.13 bpbpbppp ones () sizes 2,4,2,4,2,4,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bpbpbppp ones () sizes 2,4,2,4,2,3,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.13 bpbpbppp ones () sizes 2,4,2,3,2,4,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.13 bpbpbppp ones () sizes 2,3,2,4,2,4,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bpbpbppp ones () sizes 2,4,2,4,2,4,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,3,2,4,4,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,4,2,4,4,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,4,2,4,4,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,4,2,4,3,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,4,2,3,4,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,3,2,4,4,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bpbppbpp ones () sizes 2,4,2,4,4,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,3,4,2,2,4,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,4,4,2,2,4,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,4,4,2,2,4,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,4,4,2,2,3,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,4,3,2,2,4,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,3,4,2,2,4,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bppbbppp ones () sizes 2,4,4,2,2,4,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,3,4,2,4,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,4,4,2,4,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,4,4,2,4,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,4,4,2,3,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,4,3,2,4,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,3,4,2,4,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 bppbpbpp ones () sizes 2,4,4,2,4,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 4,3,2,4,2,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 4,4,2,4,2,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 4,4,2,3,2,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 4,3,2,4,2,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 3,4,2,4,2,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.13 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 4,3,4,2,2,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 4,4,4,2,2,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 4,4,4,2,2,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 4,4,3,2,2,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 4,3,4,2,2,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 3,4,4,2,2,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.13 pppbbbpp ones () sizes 4,4,4,2,2,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,3,4,2,2,4,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,4,4,2,2,4,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,4,4,2,2,4,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,4,4,2,2,3,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,4,3,2,2,4,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,3,4,2,2,4,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 bppbbppp ones () sizes 2,4,4,2,2,4,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,3,4,2,4,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,4,4,2,4,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,4,4,2,4,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,4,4,2,3,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,4,3,2,4,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,3,4,2,4,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 bppbpbpp ones () sizes 2,4,4,2,4,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,3,4,4,2,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,4,4,4,2,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,4,4,4,2,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,4,4,3,2,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,4,3,4,2,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,3,4,4,2,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 bpppbbpp ones () sizes 2,4,4,4,2,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 4,3,2,2,2,4,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 4,4,2,2,2,4,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 4,4,2,2,2,4,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 4,4,2,2,2,3,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 4,3,2,2,2,4,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 3,4,2,2,2,4,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.14 ppbbbppp ones () sizes 4,4,2,2,2,4,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 4,3,2,2,4,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 4,4,2,2,4,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 4,4,2,2,4,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 4,4,2,2,3,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 4,3,2,2,4,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 3,4,2,2,4,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.14 ppbbpbpp ones () sizes 4,4,2,2,4,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 4,3,2,4,2,2,3,4 (c = 24): tau 3552, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,3 (c = 25): tau 4288, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 4,4,2,4,2,2,3,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 4,4,2,3,2,2,4,4 (c = 25): tau 4352, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 4,3,2,4,2,2,4,4 (c = 25): tau 4252, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 3,4,2,4,2,2,4,4 (c = 25): tau 4448, D = 16, B(D) = 6290
+left: E8.14 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,4 (c = 26): tau 5024, D = 16, B(D) = 6290
+left: E8.15 bbppbppp ones () sizes 2,2,4,4,2,4,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.15 bbppbppp ones () sizes 2,2,4,4,2,4,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.15 bbppbppp ones () sizes 2,2,4,4,2,3,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.15 bbppbppp ones () sizes 2,2,3,4,2,4,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.15 bbppbppp ones () sizes 2,2,4,4,2,4,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.15 bbpppbpp ones () sizes 2,2,4,4,4,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.15 bbpppbpp ones () sizes 2,2,4,4,4,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.15 bbpppbpp ones () sizes 2,2,4,4,3,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.15 bbpppbpp ones () sizes 2,2,3,4,4,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.15 bbpppbpp ones () sizes 2,2,4,4,4,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.15 bpbpbppp ones () sizes 2,4,2,4,2,4,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.15 bpbpbppp ones () sizes 2,4,2,4,2,4,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.15 bpbpbppp ones () sizes 2,4,2,4,2,3,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.15 bpbpbppp ones () sizes 2,3,2,4,2,4,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.15 bpbpbppp ones () sizes 2,4,2,4,2,4,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.15 bpbppbpp ones () sizes 2,4,2,4,4,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.15 bpbppbpp ones () sizes 2,4,2,4,4,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.15 bpbppbpp ones () sizes 2,4,2,4,3,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.15 bpbppbpp ones () sizes 2,3,2,4,4,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.15 bpbppbpp ones () sizes 2,4,2,4,4,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.15 pbppbbpp ones () sizes 4,2,4,4,2,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.15 pbppbbpp ones () sizes 4,2,4,4,2,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.15 pbppbbpp ones () sizes 4,2,3,4,2,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.15 pbppbbpp ones () sizes 3,2,4,4,2,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.15 pbppbbpp ones () sizes 4,2,4,4,2,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.15 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.15 ppbpbbpp ones () sizes 4,4,2,4,2,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.15 ppbpbbpp ones () sizes 4,3,2,4,2,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.15 ppbpbbpp ones () sizes 3,4,2,4,2,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.15 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.16 pbpbbppp ones () sizes 4,2,4,2,2,4,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.16 pbpbbppp ones () sizes 4,2,4,2,2,4,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.16 pbpbbppp ones () sizes 4,2,4,2,2,3,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.16 pbpbbppp ones () sizes 4,2,3,2,2,4,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.16 pbpbbppp ones () sizes 4,2,4,2,2,4,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.16 pbpbpbpp ones () sizes 4,2,4,2,4,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.16 pbpbpbpp ones () sizes 4,2,4,2,4,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.16 pbpbpbpp ones () sizes 4,2,4,2,3,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.16 pbpbpbpp ones () sizes 4,2,3,2,4,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.16 pbpbpbpp ones () sizes 4,2,4,2,4,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.16 pbppbbpp ones () sizes 4,2,4,4,2,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.16 pbppbbpp ones () sizes 4,2,4,4,2,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.16 pbppbbpp ones () sizes 4,2,4,3,2,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.16 pbppbbpp ones () sizes 4,2,3,4,2,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.16 pbppbbpp ones () sizes 4,2,4,4,2,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.16 ppbbbppp ones () sizes 4,4,2,2,2,4,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.16 ppbbbppp ones () sizes 4,4,2,2,2,4,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.16 ppbbbppp ones () sizes 4,4,2,2,2,3,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.16 ppbbbppp ones () sizes 4,3,2,2,2,4,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.16 ppbbbppp ones () sizes 4,4,2,2,2,4,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.16 ppbbpbpp ones () sizes 4,4,2,2,4,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.16 ppbbpbpp ones () sizes 4,4,2,2,4,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.16 ppbbpbpp ones () sizes 4,4,2,2,3,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.16 ppbbpbpp ones () sizes 4,3,2,2,4,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.16 ppbbpbpp ones () sizes 4,4,2,2,4,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.16 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,3 (c = 25): tau 4348, D = 15, B(D) = 8420
+left: E8.16 ppbpbbpp ones () sizes 4,4,2,4,2,2,3,4 (c = 25): tau 4332, D = 15, B(D) = 8420
+left: E8.16 ppbpbbpp ones () sizes 4,4,2,3,2,2,4,4 (c = 25): tau 4416, D = 15, B(D) = 8420
+left: E8.16 ppbpbbpp ones () sizes 4,3,2,4,2,2,4,4 (c = 25): tau 4368, D = 15, B(D) = 8420
+left: E8.16 ppbpbbpp ones () sizes 4,4,2,4,2,2,4,4 (c = 26): tau 5104, D = 15, B(D) = 8420
+left: E8.22 bpbpbppp ones () sizes 2,4,2,4,2,4,3,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.22 bpbpbppp ones () sizes 2,4,2,3,2,4,4,3 (c = 24): tau 3456, D = 18, B(D) = 3511
+left: E8.22 bpbpbppp ones () sizes 2,4,2,3,2,4,3,4 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: E8.22 bpbpbppp ones () sizes 2,3,2,4,2,4,4,3 (c = 24): tau 3500, D = 18, B(D) = 3511
+left: 417598 more rows not printed
+rows left by c: 20: 232, 21: 1578, 22: 4349, 23: 8539, 24: 12505, 25: 18233, 26: 19456, 27: 24794, 28: 38760, 29: 47157, 30: 52397, 31: 62336, 32: 59422, 33: 30704, 34: 16608, 35: 8144, 36: 7152, 37: 5408, 38: 24
+T_J = 8, rows at c >= 17 that neither the nerve bound nor BCB decides: 417798; cells cut, with rows above them not taken: 0
+T_J = 8, every row at c >= 17: the nerve bound or BCB decides it: False

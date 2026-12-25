@@ -1,0 +1,26 @@
+read: rows 417798 (as pulled); decided 417798; bound one to one: True
+read: kinds: prime 173628, link 244170, torus 0, error 0, not reached 0
+read: c = 20: rows 232, knots 100, Vol-Det holds 100
+read: c = 21: rows 1578, knots 488, Vol-Det holds 488
+read: c = 22: rows 4349, knots 1534, Vol-Det holds 1534
+read: c = 23: rows 8539, knots 2884, Vol-Det holds 2884
+read: c = 24: rows 12505, knots 4702, Vol-Det holds 4702
+read: c = 25: rows 18233, knots 5184, Vol-Det holds 5184
+read: c = 26: rows 19456, knots 6360, Vol-Det holds 6360
+read: c = 27: rows 24794, knots 8758, Vol-Det holds 8758
+read: c = 28: rows 38760, knots 15862, Vol-Det holds 15862
+read: c = 29: rows 47157, knots 18050, Vol-Det holds 18050
+read: c = 30: rows 52397, knots 23132, Vol-Det holds 23132
+read: c = 31: rows 62336, knots 24188, Vol-Det holds 24188
+read: c = 32: rows 59422, knots 29078, Vol-Det holds 29078
+read: c = 33: rows 30704, knots 14480, Vol-Det holds 14480
+read: c = 34: rows 16608, knots 8556, Vol-Det holds 8555
+read: c = 35: rows 8144, knots 4144, Vol-Det holds 4144
+read: c = 36: rows 7152, knots 3392, Vol-Det holds 3392
+read: c = 37: rows 5408, knots 2736, Vol-Det holds 2736
+read: c = 38: rows 24, knots 0, Vol-Det holds 0
+read: knots certified 173627 of 173628; Vol-Det holds 173627, fails 0, undecided 1
+read: the nerve test: inside 173627, over 0, undecided 1
+read: closest knot: E8.143 pppppppp singles - sizes 4,4,3,3,3,4,4,3 (c = 28), tau 6897: vol_hi 35.70710403562563, 2 pi log tau 55.53608101463606, ratio 0.6430
+read: rows with a problem 0; parity classes that disagree 0
+T_J = 8, kv-vdt-8's 417798 rows: every knot certified and Vol-Det holds on each: False

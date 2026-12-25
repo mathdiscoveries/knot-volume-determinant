@@ -1,0 +1,6 @@
+t8_residual_rows=417798 knots=173628 links=244170 maps=37 c_range=20..38 D_range=13..18
+t8_top5_rows=413304 other_32_maps_rows=4494
+e876_jobs=15 certified=14 intersection=[34.06806413878211, 34.06806413898797] ratio=0.600112
+upstream_t8_decided_tsv_gz_sha256=867d9d959b6b2b50919080c9213138993498181aab810ef421f69af779c0caeb
+scope=archived_table_and_receipt_audit_only (27 MB decided.tsv.gz pinned upstream; SnapPy 3.3.2 not re-executed)
+T8 CERT BUNDLE CHECK PASSED

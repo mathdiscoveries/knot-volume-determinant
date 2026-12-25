@@ -1,0 +1,889 @@
+{
+  "checks": [
+    {
+      "detail": "E!(2E-1)! divides 2(3E-3)! for 2 <= E <= 40",
+      "name": "tutte_integral_e2_to_40",
+      "ok": true
+    },
+    {
+      "detail": "Ramanujan series G = 2 Lambda(pi/4)",
+      "name": "catalan_two_routes",
+      "ok": true
+    },
+    {
+      "detail": "3 Lambda(pi/3) = 2 Lambda(pi/6)",
+      "name": "v3_two_routes",
+      "ok": true
+    },
+    {
+      "detail": "every Table 1 nerve upper bound is rounded outward toward +infty",
+      "name": "nerve_table_outward_safe",
+      "ok": true
+    },
+    {
+      "detail": "B_8(D + 6) = B_7(D) on the shared range",
+      "name": "threshold_shift_identity",
+      "ok": true
+    },
+    {
+      "detail": "min distance 0.138949 > 0.1389",
+      "name": "margin_t7",
+      "ok": true
+    },
+    {
+      "detail": "min distance 0.080987 > 0.0809",
+      "name": "margin_t8",
+      "ok": true
+    },
+    {
+      "detail": "tau = sum_i prod_{j != i} a_j for the all-path t-bond",
+      "name": "bond7_closed_form",
+      "ok": true
+    },
+    {
+      "detail": "D_max = t + 4 on the bond",
+      "name": "bond7_dmax",
+      "ok": true
+    },
+    {
+      "detail": "BCB < 2 pi log tau < nerve bound",
+      "name": "bond7_bcb_decides",
+      "ok": true
+    },
+    {
+      "detail": "nerve threshold alone does not decide",
+      "name": "bond7_nerve_threshold_fails",
+      "ok": true
+    },
+    {
+      "detail": "tau = sum_i prod_{j != i} a_j for the all-path t-bond",
+      "name": "bond8_closed_form",
+      "ok": true
+    },
+    {
+      "detail": "D_max = t + 4 on the bond",
+      "name": "bond8_dmax",
+      "ok": true
+    },
+    {
+      "detail": "BCB < 2 pi log tau < nerve bound",
+      "name": "bond8_bcb_decides",
+      "ok": true
+    },
+    {
+      "detail": "nerve threshold alone does not decide",
+      "name": "bond8_nerve_threshold_fails",
+      "ok": true
+    },
+    {
+      "detail": "even tau: link",
+      "name": "bond8_is_link",
+      "ok": true
+    },
+    {
+      "detail": "floor((7^7 * P)^(1/7)) = 982 > 7 * floor(P^(1/7)) = 980",
+      "name": "bond7_class_bound",
+      "ok": true
+    },
+    {
+      "detail": "V - E + F = 2",
+      "name": "e7_euler",
+      "ok": true
+    },
+    {
+      "detail": "degrees",
+      "name": "e7_degrees",
+      "ok": true
+    },
+    {
+      "detail": "face sizes",
+      "name": "e7_faces",
+      "ok": true
+    },
+    {
+      "detail": "two knots and one link",
+      "name": "e7_parity",
+      "ok": true
+    },
+    {
+      "detail": "both bounds exceed 2 pi log tau on the tightest knot",
+      "name": "e7_undecided",
+      "ok": true
+    },
+    {
+      "detail": "E7.21 has exactly 4 graph automorphisms",
+      "name": "e7_aut_order",
+      "ok": true
+    },
+    {
+      "detail": "t7-decided.tsv.gz has 658 rows (300 odd-tau knot rows)",
+      "name": "e7_cert_row_count",
+      "ok": true
+    },
+    {
+      "detail": "every t7-decided row matches weighted_tau on E7.21",
+      "name": "e7_cert_tau_match",
+      "ok": true
+    },
+    {
+      "detail": "658 E7.21 rows form 186 config orbits and 76 odd-det orbits",
+      "name": "e7_orbit_counts",
+      "ok": true
+    },
+    {
+      "detail": "V - E + F = 2",
+      "name": "e8_euler",
+      "ok": true
+    },
+    {
+      "detail": "degrees",
+      "name": "e8_degrees",
+      "ok": true
+    },
+    {
+      "detail": "face sizes",
+      "name": "e8_faces",
+      "ok": true
+    },
+    {
+      "detail": "sigma reverses every vertex rotation",
+      "name": "e8_sigma_reflection",
+      "ok": true
+    },
+    {
+      "detail": "sigma acts on edges as an involution",
+      "name": "e8_sigma_involution",
+      "ok": true
+    },
+    {
+      "detail": "sigma preserves ppppbbpp",
+      "name": "e8_sigma_labels",
+      "ok": true
+    },
+    {
+      "detail": "tau(U) = tau(W), odd",
+      "name": "e8_twin_tau",
+      "ok": true
+    },
+    {
+      "detail": "both bounds exceed 2 pi log tau on U",
+      "name": "e8_undecided",
+      "ok": true
+    },
+    {
+      "detail": "bisection residual below 1e-60",
+      "name": "gamma_root",
+      "ok": true
+    },
+    {
+      "detail": "Ito Thm 4.3 + LAT thresholds are 3,987 (t=7) and 16,788 (t=8)",
+      "name": "ito_thresholds",
+      "ok": true
+    },
+    {
+      "detail": "6 of 6 planted faults caught",
+      "name": "mutations_all_caught",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "nerve_table": "10 & 54.957936 & 6{,}290 & 65.949523 & 36{,}177 \\\\\n11 & 53.126005 & 4{,}699 & 64.117592 & 27{,}028 \\\\\n12 & 51.294074 & 3{,}511 & 62.285661 & 20{,}192 \\\\\n13 & 49.462143 & 2{,}623 & 60.453730 & 15{,}085 \\\\\n14 & 47.630211 & 1{,}959 & 58.621799 & 11{,}270 \\\\\n15 & 45.798280 & 1{,}464 & 56.789867 & 8{,}420 \\\\\n16 & 43.966349 & 1{,}093 & 54.957936 & 6{,}290 \\\\\n17 & --- & --- & 53.126005 & 4{,}699 \\\\\n18 & --- & --- & 51.294074 & 3{,}511 \\\\"
+  },
+  "values": {
+    "alpha2": {
+      "auxiliary": false,
+      "key": "alpha2",
+      "note": "Adams cut alpha(2) = 11 v_3",
+      "ratio": null,
+      "raw": "11.16436",
+      "tex": "11.16436",
+      "word": null
+    },
+    "b5_10": {
+      "auxiliary": true,
+      "key": "b5_10",
+      "note": "B_5(10) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "190",
+      "tex": "190",
+      "word": "one hundred ninety"
+    },
+    "b5_11": {
+      "auxiliary": true,
+      "key": "b5_11",
+      "note": "B_5(11) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "142",
+      "tex": "142",
+      "word": "one hundred forty-two"
+    },
+    "b5_12": {
+      "auxiliary": true,
+      "key": "b5_12",
+      "note": "B_5(12) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "106",
+      "tex": "106",
+      "word": "one hundred six"
+    },
+    "b5_9": {
+      "auxiliary": true,
+      "key": "b5_9",
+      "note": "B_5(9) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "254",
+      "tex": "254",
+      "word": "two hundred fifty-four"
+    },
+    "b6_10": {
+      "auxiliary": true,
+      "key": "b6_10",
+      "note": "B_6(10) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "1093",
+      "tex": "1{,}093",
+      "word": "one thousand ninety-three"
+    },
+    "b6_11": {
+      "auxiliary": true,
+      "key": "b6_11",
+      "note": "B_6(11) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "817",
+      "tex": "817",
+      "word": "eight hundred seventeen"
+    },
+    "b6_12": {
+      "auxiliary": true,
+      "key": "b6_12",
+      "note": "B_6(12) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "610",
+      "tex": "610",
+      "word": "six hundred ten"
+    },
+    "b6_13": {
+      "auxiliary": true,
+      "key": "b6_13",
+      "note": "B_6(13) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "456",
+      "tex": "456",
+      "word": "four hundred fifty-six"
+    },
+    "b6_14": {
+      "auxiliary": true,
+      "key": "b6_14",
+      "note": "B_6(14) (stated inside Proposition 9 only)",
+      "ratio": null,
+      "raw": "340",
+      "tex": "340",
+      "word": "three hundred forty"
+    },
+    "b7_11": {
+      "auxiliary": false,
+      "key": "b7_11",
+      "note": "Nerve threshold B_7(11)",
+      "ratio": null,
+      "raw": "4699",
+      "tex": "4{,}699",
+      "word": "four thousand six hundred ninety-nine"
+    },
+    "b7_14": {
+      "auxiliary": false,
+      "key": "b7_14",
+      "note": "Nerve threshold on E7.21",
+      "ratio": null,
+      "raw": "1959",
+      "tex": "1{,}959",
+      "word": "one thousand nine hundred fifty-nine"
+    },
+    "b8_12": {
+      "auxiliary": false,
+      "key": "b8_12",
+      "note": "Nerve threshold B_8(12)",
+      "ratio": null,
+      "raw": "20192",
+      "tex": "20{,}192",
+      "word": "twenty thousand one hundred ninety-two"
+    },
+    "bond7_bcb": {
+      "auxiliary": false,
+      "key": "bond7_bcb",
+      "note": "7-bond conservative Adams BCB",
+      "ratio": null,
+      "raw": "34.5773",
+      "tex": "34.5773",
+      "word": null
+    },
+    "bond7_c": {
+      "auxiliary": false,
+      "key": "bond7_c",
+      "note": "7-bond crossing number",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "bond7_class_bound": {
+      "auxiliary": false,
+      "key": "bond7_class_bound",
+      "note": "7-bond exact integer class bound floor((p^p P)^(1/p))",
+      "ratio": null,
+      "raw": "982",
+      "tex": "982",
+      "word": "nine hundred eighty-two"
+    },
+    "bond7_dmax": {
+      "auxiliary": false,
+      "key": "bond7_dmax",
+      "note": "7-bond nerve D_max",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "bond7_logtau": {
+      "auxiliary": false,
+      "key": "bond7_logtau",
+      "note": "7-bond 2 pi log tau",
+      "ratio": null,
+      "raw": "43.5517",
+      "tex": "43.5517",
+      "word": null
+    },
+    "bond7_nerve": {
+      "auxiliary": false,
+      "key": "bond7_nerve",
+      "note": "7-bond nerve bound 2(6t - 2 - D_max)G",
+      "ratio": null,
+      "raw": "53.1260",
+      "tex": "53.1260",
+      "word": null
+    },
+    "bond7_part4_bound": {
+      "auxiliary": false,
+      "key": "bond7_part4_bound",
+      "note": "7-bond Lemma 4(4) integer bound p * floor(P^(1/p))",
+      "ratio": null,
+      "raw": "980",
+      "tex": "980",
+      "word": "nine hundred eighty"
+    },
+    "bond7_tau": {
+      "auxiliary": false,
+      "key": "bond7_tau",
+      "note": "7-bond weighted spanning-tree determinant",
+      "ratio": null,
+      "raw": "1024",
+      "tex": "1{,}024",
+      "word": "one thousand twenty-four"
+    },
+    "bond7_term_lone": {
+      "auxiliary": false,
+      "key": "bond7_term_lone",
+      "note": "7-bond tree term omitting the large edge",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "bond7_term_other": {
+      "auxiliary": false,
+      "key": "bond7_term_other",
+      "note": "7-bond tree term of each remaining tree",
+      "ratio": null,
+      "raw": "160",
+      "tex": "160",
+      "word": "one hundred sixty"
+    },
+    "bond8_bcb": {
+      "auxiliary": false,
+      "key": "bond8_bcb",
+      "note": "8-bond conservative Adams BCB",
+      "ratio": null,
+      "raw": "40.3955",
+      "tex": "40.3955",
+      "word": null
+    },
+    "bond8_c": {
+      "auxiliary": false,
+      "key": "bond8_c",
+      "note": "8-bond crossing number",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "bond8_dmax": {
+      "auxiliary": false,
+      "key": "bond8_dmax",
+      "note": "8-bond nerve D_max",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "bond8_logtau": {
+      "auxiliary": false,
+      "key": "bond8_logtau",
+      "note": "8-bond 2 pi log tau",
+      "ratio": null,
+      "raw": "45.8319",
+      "tex": "45.8319",
+      "word": null
+    },
+    "bond8_nerve": {
+      "auxiliary": false,
+      "key": "bond8_nerve",
+      "note": "8-bond nerve bound 2(6t - 2 - D_max)G",
+      "ratio": null,
+      "raw": "62.2857",
+      "tex": "62.2857",
+      "word": null
+    },
+    "bond8_tau": {
+      "auxiliary": false,
+      "key": "bond8_tau",
+      "note": "8-bond weighted spanning-tree determinant",
+      "ratio": null,
+      "raw": "1472",
+      "tex": "1{,}472",
+      "word": "one thousand four hundred seventy-two"
+    },
+    "bond8_term_lone": {
+      "auxiliary": false,
+      "key": "bond8_term_lone",
+      "note": "8-bond tree term omitting the large edge",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "bond8_term_other": {
+      "auxiliary": false,
+      "key": "bond8_term_other",
+      "note": "8-bond tree term of each remaining tree",
+      "ratio": null,
+      "raw": "192",
+      "tex": "192",
+      "word": "one hundred ninety-two"
+    },
+    "burton_t7": {
+      "auxiliary": false,
+      "key": "burton_t7",
+      "note": "Burton Theorem 5.1 crossing threshold at t = 7",
+      "ratio": null,
+      "raw": "16178",
+      "tex": "16{,}178",
+      "word": "sixteen thousand one hundred seventy-eight"
+    },
+    "burton_t8": {
+      "auxiliary": false,
+      "key": "burton_t8",
+      "note": "Burton Theorem 5.1 crossing threshold at t = 8",
+      "ratio": null,
+      "raw": "81399",
+      "tex": "81{,}399",
+      "word": "eighty-one thousand three hundred ninety-nine"
+    },
+    "catalan_g": {
+      "auxiliary": false,
+      "key": "catalan_g",
+      "note": "Catalan constant G (9 dp)",
+      "ratio": null,
+      "raw": "0.915965594",
+      "tex": "0.915965594",
+      "word": null
+    },
+    "e7_bcb": {
+      "auxiliary": false,
+      "key": "e7_bcb",
+      "note": "E7.21 tightest-knot BCB",
+      "ratio": null,
+      "raw": "47.4630",
+      "tex": "47.4630",
+      "word": null
+    },
+    "e7_config_orbits": {
+      "auxiliary": false,
+      "key": "e7_config_orbits",
+      "note": "E7.21 configuration orbits under its 4 graph automorphisms",
+      "ratio": null,
+      "raw": "186",
+      "tex": "186",
+      "word": "one hundred eighty-six"
+    },
+    "e7_dmax": {
+      "auxiliary": false,
+      "key": "e7_dmax",
+      "note": "E7.21 topology",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "e7_e": {
+      "auxiliary": false,
+      "key": "e7_e",
+      "note": "E7.21 topology",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "e7_f": {
+      "auxiliary": false,
+      "key": "e7_f",
+      "note": "E7.21 topology",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "e7_knot_orbits": {
+      "auxiliary": false,
+      "key": "e7_knot_orbits",
+      "note": "E7.21 odd-determinant configuration orbits",
+      "ratio": null,
+      "raw": "76",
+      "tex": "76",
+      "word": "seventy-six"
+    },
+    "e7_logtau": {
+      "auxiliary": false,
+      "key": "e7_logtau",
+      "note": "2 pi log 1845",
+      "ratio": null,
+      "raw": "47.2510",
+      "tex": "47.2510",
+      "word": null
+    },
+    "e7_nerve": {
+      "auxiliary": false,
+      "key": "e7_nerve",
+      "note": "E7.21 nerve bound 52G",
+      "ratio": null,
+      "raw": "47.6302",
+      "tex": "47.6302",
+      "word": null
+    },
+    "e7_tau_link": {
+      "auxiliary": false,
+      "key": "e7_tau_link",
+      "note": "E7.21 plant link bbppppp (2,1,4,4,4,4,4)",
+      "ratio": null,
+      "raw": "1372",
+      "tex": "1{,}372",
+      "word": "one thousand three hundred seventy-two"
+    },
+    "e7_tau_plant": {
+      "auxiliary": false,
+      "key": "e7_tau_plant",
+      "note": "E7.21 plant knot ppppbpp (3,3,3,3,3,4,4)",
+      "ratio": null,
+      "raw": "1855",
+      "tex": "1{,}855",
+      "word": "one thousand eight hundred fifty-five"
+    },
+    "e7_tau_tight": {
+      "auxiliary": false,
+      "key": "e7_tau_tight",
+      "note": "E7.21 tightest knot ppppbpp (3,3,3,4,3,3,4)",
+      "ratio": null,
+      "raw": "1845",
+      "tex": "1{,}845",
+      "word": "one thousand eight hundred forty-five"
+    },
+    "e7_trees": {
+      "auxiliary": false,
+      "key": "e7_trees",
+      "note": "E7.21 topology",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "e7_v": {
+      "auxiliary": false,
+      "key": "e7_v",
+      "note": "E7.21 topology",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "e8_bcb": {
+      "auxiliary": false,
+      "key": "e8_bcb",
+      "note": "E8.76 row U conservative BCB",
+      "ratio": null,
+      "raw": "56.8477",
+      "tex": "56.8477",
+      "word": null
+    },
+    "e8_c": {
+      "auxiliary": false,
+      "key": "e8_c",
+      "note": "E8.76 topology and row U",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "e8_dmax": {
+      "auxiliary": false,
+      "key": "e8_dmax",
+      "note": "E8.76 topology and row U",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "e8_e": {
+      "auxiliary": false,
+      "key": "e8_e",
+      "note": "E8.76 topology and row U",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "e8_f": {
+      "auxiliary": false,
+      "key": "e8_f",
+      "note": "E8.76 topology and row U",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "e8_gap": {
+      "auxiliary": false,
+      "key": "e8_gap",
+      "note": "nerve bound minus 2pi log",
+      "ratio": null,
+      "raw": "0.0203",
+      "tex": "0.0203",
+      "word": null
+    },
+    "e8_logtau": {
+      "auxiliary": false,
+      "key": "e8_logtau",
+      "note": "2 pi log 8393",
+      "ratio": null,
+      "raw": "56.7695",
+      "tex": "56.7695",
+      "word": null
+    },
+    "e8_nerve": {
+      "auxiliary": false,
+      "key": "e8_nerve",
+      "note": "E8.76 nerve bound 62G",
+      "ratio": null,
+      "raw": "56.7899",
+      "tex": "56.7899",
+      "word": null
+    },
+    "e8_tau": {
+      "auxiliary": false,
+      "key": "e8_tau",
+      "note": "tau(U) = tau(W)",
+      "ratio": null,
+      "raw": "8393",
+      "tex": "8{,}393",
+      "word": "eight thousand three hundred ninety-three"
+    },
+    "e8_trees": {
+      "auxiliary": false,
+      "key": "e8_trees",
+      "note": "E8.76 topology and row U",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "e8_v": {
+      "auxiliary": false,
+      "key": "e8_v",
+      "note": "E8.76 topology and row U",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "gamma": {
+      "auxiliary": false,
+      "key": "gamma",
+      "note": "positive root of g^5 = (g+1)^2",
+      "ratio": null,
+      "raw": "1.4252996",
+      "tex": "1.4252996",
+      "word": null
+    },
+    "ito_t7": {
+      "auxiliary": false,
+      "key": "ito_t7",
+      "note": "Ito Theorem 4.3 + Lackenby-Agol-Thurston threshold at t = 7",
+      "ratio": null,
+      "raw": "3987",
+      "tex": "3{,}987",
+      "word": "three thousand nine hundred eighty-seven"
+    },
+    "ito_t8": {
+      "auxiliary": false,
+      "key": "ito_t8",
+      "note": "Ito Theorem 4.3 + Lackenby-Agol-Thurston threshold at t = 8",
+      "ratio": null,
+      "raw": "16788",
+      "tex": "16{,}788",
+      "word": "sixteen thousand seven hundred eighty-eight"
+    },
+    "margin_t7": {
+      "auxiliary": false,
+      "key": "margin_t7",
+      "note": "Lower bound on distance to nearest integer, t = 7",
+      "ratio": null,
+      "raw": "0.1389",
+      "tex": "0.1389",
+      "word": null
+    },
+    "margin_t8": {
+      "auxiliary": false,
+      "key": "margin_t8",
+      "note": "Lower bound on distance to nearest integer, t = 8",
+      "ratio": null,
+      "raw": "0.0809",
+      "tex": "0.0809",
+      "word": null
+    },
+    "mutations": {
+      "auxiliary": false,
+      "key": "mutations",
+      "note": "Planted faults caught",
+      "ratio": "6/6",
+      "raw": "6/6",
+      "tex": "6/6",
+      "word": null
+    },
+    "n_thresholds": {
+      "auxiliary": false,
+      "key": "n_thresholds",
+      "note": "Tabulated nerve thresholds",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "tutte_r2": {
+      "auxiliary": false,
+      "key": "tutte_r2",
+      "note": "Tutte rooted nonseparable planar maps with 2 edges",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "tutte_r3": {
+      "auxiliary": false,
+      "key": "tutte_r3",
+      "note": "Tutte rooted nonseparable planar maps with 3 edges",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "tutte_r4": {
+      "auxiliary": false,
+      "key": "tutte_r4",
+      "note": "Tutte rooted nonseparable planar maps with 4 edges",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "tutte_r5": {
+      "auxiliary": false,
+      "key": "tutte_r5",
+      "note": "Tutte rooted nonseparable planar maps with 5 edges",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "tutte_r6": {
+      "auxiliary": false,
+      "key": "tutte_r6",
+      "note": "Tutte rooted nonseparable planar maps with 6 edges",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "tutte_r7": {
+      "auxiliary": false,
+      "key": "tutte_r7",
+      "note": "Tutte rooted nonseparable planar maps with 7 edges",
+      "ratio": null,
+      "raw": "408",
+      "tex": "408",
+      "word": "four hundred eight"
+    },
+    "tutte_r8": {
+      "auxiliary": false,
+      "key": "tutte_r8",
+      "note": "Tutte rooted nonseparable planar maps with 8 edges",
+      "ratio": null,
+      "raw": "1938",
+      "tex": "1{,}938",
+      "word": "one thousand nine hundred thirty-eight"
+    },
+    "v3": {
+      "auxiliary": false,
+      "key": "v3",
+      "note": "Regular ideal tetrahedron v_3 (7 dp)",
+      "ratio": null,
+      "raw": "1.0149416",
+      "tex": "1.0149416",
+      "word": null
+    },
+    "v8": {
+      "auxiliary": false,
+      "key": "v8",
+      "note": "Regular ideal octahedron v_8 = 4G",
+      "ratio": null,
+      "raw": "3.66386",
+      "tex": "3.66386",
+      "word": null
+    },
+    "w2": {
+      "auxiliary": false,
+      "key": "w2",
+      "note": "Adams weight w(2) = 6 v_3",
+      "ratio": null,
+      "raw": "6.08965",
+      "tex": "6.08965",
+      "word": null
+    },
+    "w5": {
+      "auxiliary": false,
+      "key": "w5",
+      "note": "Adams weight w(k >= 5) = 10 v_3",
+      "ratio": null,
+      "raw": "10.14942",
+      "tex": "10.14942",
+      "word": null
+    },
+    "xi": {
+      "auxiliary": false,
+      "key": "xi",
+      "note": "xi = exp(5 v_3 / pi)",
+      "ratio": null,
+      "raw": "5.0295461",
+      "tex": "5.0295461",
+      "word": null
+    }
+  }
+}

@@ -1,0 +1,5 @@
+rows_total=658 knots=300 links=358 (2-comp=250, 3-comp=108)
+max_ratio=0.593274 witness=E7.21/ppppbpp/3,3,3,4,3,3,4 tau=1845
+lean_snappy7_exact_matches=300
+scope=archived_snappy_transcript_audit_only (SnapPy 3.3.2 / SageMath 10.10 not re-executed)
+T7 SNAPPY CERT CHECK PASSED

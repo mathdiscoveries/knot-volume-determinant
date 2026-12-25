@@ -1,0 +1,6 @@
+read: t = 7: classes 18, parts 5670, cells 351593; the two bounds decide 351521 (nerve 182358, BCB 169163); taken row by row 72: rows 9158, left 658, cells cut 0
+read: t = 8: classes 62, parts 56362, cells 4867828; the two bounds decide 4860736 (nerve 1666548, BCB 3194188); taken row by row 7092: rows 2213178, left 417798, cells cut 0
+read: rows left by c: 20: 232, 21: 1578, 22: 4349, 23: 8539, 24: 12505, 25: 18233, 26: 19456, 27: 24794, 28: 38760, 29: 47157, 30: 52397, 31: 62336, 32: 59422, 33: 30704, 34: 16608, 35: 8144, 36: 7152, 37: 5408, 38: 24
+read: T_J = 8, rows at c >= 17 that neither the nerve bound nor BCB decides: 417798; cells cut, with rows above them not taken: 0
+read: T_J = 8, every row at c >= 17: the nerve bound or BCB decides it: False
+gate: pass

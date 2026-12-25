@@ -1,0 +1,22 @@
+read: again 397934448: not certified: contains negatively oriented tetrahedra, tries 65
+read: more 5101: certified at try 3, 53 bits, crossings 34: [34.06806413782534, 34.06806413994475]
+read: more 5102: certified at try 14, 53 bits, crossings 34: [34.06806413783561, 34.06806413993448]
+read: more 5103: certified at try 2, 53 bits, crossings 34: [34.06806411415635, 34.06806416361373]
+read: walk 5501: certified at try 5, 53 bits, crossings 34: [34.06806413507823, 34.068064142691846]
+read: walk 5502: certified at try 17, 53 bits, crossings 34: [34.068064122457436, 34.06806415531264]
+read: canon 5201: certified at try 0, 53 bits, crossings 34: [34.06806413878211, 34.06806413898797]
+read: canon 5202: certified at try 0, 53 bits, crossings 34: [34.06806413816315, 34.068064139606946]
+read: mirror 5301: certified at try 0, 53 bits, crossings 34: [34.06806413827233, 34.06806413949777]
+read: diagram 5401: certified at try 0, 53 bits, crossings 34: [34.068064133896996, 34.06806414387307]
+read: diagram 5402: certified at try 1, 53 bits, crossings 34: [34.06806382872339, 34.068064449046666]
+read: diagram 5403: certified at try 0, 53 bits, crossings 34: [34.06806411516656, 34.06806416260352]
+read: diagram 5404: certified at try 0, 53 bits, crossings 34: [34.06806413850732, 34.068064139262766]
+read: diagram 5405: certified at try 0, 53 bits, crossings 34: [34.06806412885684, 34.06806414891325]
+read: diagram 5406: certified at try 3, 53 bits, crossings 34: [34.06806413805509, 34.06806413971499]
+read: again as kv-vdt-8c (attempts cell, SHA-256): True
+read: certified by 14 of 15 jobs, routes more, walk, canon, mirror, diagram; every two intervals meet: True
+read: 2 pi log 8393 = 56.76954248832831: below it 14, at or above its upper end 0; the nerve bound 2(46 - 15)G = 56.78986683898758: inside 14
+read: the mirror row's certificate in kv-vdt-8c [34.06806413866831, 34.06806413910177]: certified intervals meeting it 14 of 14
+read: narrowest upper end 34.06806413898797; ratio to 2 pi log tau 0.6001
+read: rows with a problem 0
+kv-vdt-8c's undecided knot E8.76 ppppbbpp sizes 4,6,4,6,2,2,3,7: certified, and Vol-Det holds: True
