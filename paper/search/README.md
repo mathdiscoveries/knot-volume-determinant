@@ -36,24 +36,35 @@ on Linux.
     gzip -dc ../certs/t8-rows.tsv.gz > rows8.tsv
     python -I voldet_ckp8.py probe -i rows8.tsv -a ../certs/t8-vt8.out -w 16 -m 20 -d 600
 
+    # t = 8: all rows, about 2.6 hours on 16 processors
+    python -I voldet_ckp8.py decide -i rows8.tsv -a ../certs/t8-vt8.out -o decided8.tsv -w 16 -m 190
+    python -I voldet_ckp8.py counts -r rows8.tsv -i decided8.tsv
+
     # t = 8: the last knot, by other triangulations
     python -I voldet_cert8d.py routes -i rows8.tsv -a ../certs/t8-vt8.out -o routes8.tsv -w 16 -m 30
     python -I voldet_cert8d.py counts -i routes8.tsv
 
 **Expected output.** Both `cmp` commands print nothing. The last line of
 `counts` for t = 7 says that every knot is certified and that Vol-Det holds
-on each. The probe says `rows with a problem 0`. The last line of the final
+on each. The probe says `rows with a problem 0`. The counts for all t = 8 rows are those
+of `../certs/t8c-counts.out`: 173,627 of the 173,628 knots certified, and the
+last one undecided, which is why its last line says False. That knot is settled
+by `voldet_cert8d.py`. The last line of the final
 command says that the knot is certified and that Vol-Det holds.
 
 **What was rerun, on 25 December 2026.**
 - t = 7, listing and all 658 rows: the same files, byte for byte.
-- t = 8, volumes: 836 of the 417,798 rows, with no problem found. The rest
-  was NOT rerun; the program estimates 137 minutes on 16 processors.
+- t = 8, volumes: all 417,798 rows, in 9,267 seconds on 16 processors. The
+  counts are those of `../certs/t8c-counts.out`. The result file is the
+  recorded one except in two volume bounds, which differ in the 15th digit
+  (by 7e-15); every verdict is the same. An earlier sample of 836 rows also
+  found no problem.
 - t = 8, the last knot: certified again. SnapPy picks some triangulations at
   random, so the file differs from `../certs/t8-e876-routes.tsv` in the
   triangulations and in the last digits of the bounds, not in the results.
 - t = 8, listing (`voldet_twist_seven.py -t 8 -c 7 -o rows8.tsv`, 7 minutes):
   all 417,798 rows, the same file as `../certs/t8-rows.tsv.gz` unpacked.
 
-The complete list of t = 8 volumes (27,828,670 bytes) is not included.
+The complete list of t = 8 volumes (27,828,670 bytes, larger than 20 MB) is
+not included.
 `../certs/t8c-counts.out` has its counts.
