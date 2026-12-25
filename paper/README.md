@@ -4,14 +4,14 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation for `knot-volume-determinant`. | Sections 3, 4, 7 | 4 s |
-| `paper/figures/make_architecture.py` | Generate the proof-architecture schematic (300 DPI) for `knot-volume-determinant` Draft 6. | not named in the text | 22 s |
-| `paper/figures/make_bounds_examples.py` | Generate the worked-examples volume-bound comparison figure (300 DPI) for `knot-volume-determinant` Draft 4. | not named in the text | 4 s |
-| `paper/figures/make_hero.py` | Generate Page-1 wide-banner hero figure (1:1 print scale, 300 DPI) for `knot-volume-determinant` Draft 4. | not named in the text | 3 s |
-| `paper/figures/make_residuals.py` | Generate the residual crossing-number distribution figure (300 DPI) for `knot-volume-determinant` Draft 3. | not named in the text | 2 s |
+| `paper/compute.py` | Hermetic exact computation for `knot-volume-determinant`. | Sections 3, 4, 7 | 3 s |
+| `paper/figures/make_architecture.py` | Generate the proof-architecture schematic (300 DPI) for `knot-volume-determinant` Draft 6. | not named in the text | 15 s |
+| `paper/figures/make_bounds_examples.py` | Generate the worked-examples volume-bound comparison figure (300 DPI) for `knot-volume-determinant` Draft 4. | not named in the text | 2 s |
+| `paper/figures/make_hero.py` | Generate Page-1 wide-banner hero figure (1:1 print scale, 300 DPI) for `knot-volume-determinant` Draft 4. | not named in the text | 2 s |
+| `paper/figures/make_residuals.py` | Generate the residual crossing-number distribution figure (300 DPI) for `knot-volume-determinant` Draft 3. | not named in the text | 3 s |
 | `paper/search/voldet_cert8d.py` | Certificates by other routes for the one knot that the certified T_J = 8 job left undecided at T_J = 8. | not named in the text | not run for this page |
 | `paper/search/voldet_ckp7.py` | The certified T_J = 7 job, certified volumes for the 658 rows that the T_J = 7 job left at T_J = 7. | not named in the text | not run for this page |
-| `paper/verify_t7_certs.py` | Archived certificate audit for t = 7 residual SnapPy volume enclosures. | Section 7 | 6 s |
+| `paper/verify_t7_certs.py` | Archived certificate audit for t = 7 residual SnapPy volume enclosures. | Section 7 | 3 s |
 | `paper/verify_t8_certs.py` | Archived certificate audit for t = 8 terminal expansion and SnapPy receipts. | Section 7 | 1 s |
 
 ## What rests on a program
@@ -34,7 +34,7 @@ On 25 December 2026:
 
 - **Theorem 1 (7 twist regions).** `search/voldet_twist_seven.py` and `search/voldet_ckp7.py` gave the list of 658 cases and all 658 decisions again, byte for byte. The 300 volume bounds that the theorem needs are among them.
 - **Theorem 2 (8 twist regions), the list of cases.** `search/voldet_twist_seven.py` gave all 417,798 rows again, byte for byte.
-- **Theorem 2, the volumes.** `search/voldet_ckp8.py` ran again on all 417,798 rows (9,267 seconds on 16 processors), and no row had a problem. The counts are the recorded ones in `certs/t8c-counts.out`: 173,627 of the 173,628 knots certified, and one left to the program in the next point. Against the recorded results of the single rows, two volume bounds differ in the 15th digit, by at most 7.1e-15; every verdict is the same.
+- **Theorem 2, the volumes.** `search/voldet_ckp8.py` ran again on all 417,798 rows (9,267 seconds on 16 processors), and no row had a problem. The counts are the recorded ones in `certs/t8c-counts.out`: 173,627 of the 173,628 knots certified, and one left to the program in the next point. Against the recorded results of the single rows, two volume bounds (one each in the maps E8.71 and E8.143) differ in the 15th digit, by at most 7.1e-15. SnapPy certified the enclosure of the volume anew in each row, and the inequality holds with the new bounds too: in all 173,627 rows the upper bound of the volume lies at least 17.99 below 2 pi log det. Every verdict is the same.
 - **Theorem 2, the last knot.** `search/voldet_cert8d.py` certified it again, but the recorded file `certs/t8-e876-routes.tsv` does not come out the same: SnapPy picks triangulations at random, so another run gives other routes. The proof does not depend on the route. On each triangulation the program verifies the hyperbolic structure anew and computes a rigorous interval for the volume of the same knot.
 
 These runs used SageMath 10.10 and SnapPy 3.3.2 on Linux; `search/README.md` has the commands. `verify_t7_certs.py` and `verify_t8_certs.py` check the recorded lists and the table in the Lean files. They do not compute volumes.
