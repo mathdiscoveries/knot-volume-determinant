@@ -176,8 +176,33 @@
       "ok": true
     },
     {
-      "detail": "Ito Thm 4.3 + LAT thresholds are 3,987 (t=7) and 16,788 (t=8)",
+      "detail": "estimate + LAT thresholds are 3,987 (t=7) and 16,788 (t=8)",
       "name": "ito_thresholds",
+      "ok": true
+    },
+    {
+      "detail": "the class maps hold R(7) and R(8) distinct rooted maps",
+      "name": "estimate_classes_complete",
+      "ok": true
+    },
+    {
+      "detail": "5,670 (t=7) and 56,362 (t=8) twist-reduced parts",
+      "name": "estimate_part_counts",
+      "ok": true
+    },
+    {
+      "detail": "least gap 35 > 2 gamma^6, increments >= 16, 5 > 2 gamma^2",
+      "name": "estimate_t7",
+      "ok": true
+    },
+    {
+      "detail": "least gap 45 > 2 gamma^7, increments >= 21, 5 > 2 gamma^(5/2)",
+      "name": "estimate_t8",
+      "ok": true
+    },
+    {
+      "detail": "at t = 2, c = 4 the printed general bound exceeds det = 5",
+      "name": "figure_eight_below_printed_bound",
       "ok": true
     },
     {
@@ -714,6 +739,87 @@
       "tex": "6",
       "word": "six"
     },
+    "est_const_t8": {
+      "auxiliary": false,
+      "key": "est_const_t8",
+      "note": "2 gamma^7 rounded up",
+      "ratio": null,
+      "raw": "23.90",
+      "tex": "23.90",
+      "word": null
+    },
+    "est_gap_t7": {
+      "auxiliary": false,
+      "key": "est_gap_t7",
+      "note": "least tau(a0) - 5|F| over the 5,670 parts at t = 7",
+      "ratio": null,
+      "raw": "35",
+      "tex": "35",
+      "word": "thirty-five"
+    },
+    "est_gap_t8": {
+      "auxiliary": false,
+      "key": "est_gap_t8",
+      "note": "least tau(a0) - 5|F| over the 56,362 parts at t = 8",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "est_rise_t7": {
+      "auxiliary": false,
+      "key": "est_rise_t7",
+      "note": "least increment of tau in a free size at a0, t = 7",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "est_rise_t8": {
+      "auxiliary": false,
+      "key": "est_rise_t8",
+      "note": "least increment of tau in a free size at a0, t = 8",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "est_slope_t8": {
+      "auxiliary": false,
+      "key": "est_slope_t8",
+      "note": "2 gamma^(5/2) rounded up",
+      "ratio": null,
+      "raw": "4.86",
+      "tex": "4.86",
+      "word": null
+    },
+    "est_step": {
+      "auxiliary": false,
+      "key": "est_step",
+      "note": "slope used in the estimate at t = 7, 8",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "fig8_bound": {
+      "auxiliary": false,
+      "key": "fig8_bound",
+      "note": "2 gamma + 4 gamma^(-1/2) to four decimals",
+      "ratio": null,
+      "raw": "6.2011",
+      "tex": "6.2011",
+      "word": null
+    },
+    "fig8_det": {
+      "auxiliary": false,
+      "key": "fig8_det",
+      "note": "determinant of the figure-eight knot",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
     "gamma": {
       "auxiliary": false,
       "key": "gamma",
@@ -726,7 +832,7 @@
     "ito_t7": {
       "auxiliary": false,
       "key": "ito_t7",
-      "note": "Ito Theorem 4.3 + Lackenby-Agol-Thurston threshold at t = 7",
+      "note": "t = 7 threshold: checked estimate + Lackenby-Agol-Thurston",
       "ratio": null,
       "raw": "3987",
       "tex": "3{,}987",
@@ -735,7 +841,7 @@
     "ito_t8": {
       "auxiliary": false,
       "key": "ito_t8",
-      "note": "Ito Theorem 4.3 + Lackenby-Agol-Thurston threshold at t = 8",
+      "note": "t = 8 threshold: checked estimate + Lackenby-Agol-Thurston",
       "ratio": null,
       "raw": "16788",
       "tex": "16{,}788",

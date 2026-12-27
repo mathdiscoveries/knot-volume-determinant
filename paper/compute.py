@@ -17,7 +17,12 @@ library only:
    systems: faces, Euler relation, spanning trees, determinants, nerve
    D_max, and the reflection involution sigma of E8.76.
 5. Burton's Theorem 5.1 thresholds at t = 7 and t = 8, with gamma the
-   positive root of gamma^5 = (gamma + 1)^2 found by bisection.
+   positive root of gamma^5 = (gamma + 1)^2 found by bisection; the
+   determinant estimate det > 2 gamma^(t-1) + 2 (c - t) gamma^((t-3)/2)
+   at t = 7 and t = 8, checked over every twist-reduced part of the class
+   maps in certs/t8-vt8.out, and the crossing thresholds it gives with the
+   volume bound of Lackenby, Agol and Thurston. The same expression fails
+   at t = 2 for the figure-eight knot, which is checked too.
 6. Six negative-mutation controls, each of which must be caught.
 
 The externally reported terminal t = 8 expansion tallies and SnapPy volume
@@ -193,6 +198,124 @@ def reflection_edge_map(edges, rot, vmap):
         ):
             return None
     return edge_img
+
+
+# --- The determinant estimate at seven and eight twist regions --------------
+
+
+def read_class_maps(path):
+    """Class maps of the archived sweep: {name: (edges, rot)}.
+
+    `certs/t8-vt8.out` lists one map per class up to duality and mirror
+    image, with a line `edges u-v ...` and a line `rotation e+ e- | ...`
+    (one cyclic order of darts per vertex; `e+` leaves the first end of
+    edge e).
+    """
+    maps = {}
+    lines = Path(path).read_text(encoding='utf-8').splitlines()
+    for i, line in enumerate(lines):
+        if not (line.startswith('E') and ': vertex degrees' in line):
+            continue
+        edges = tuple(
+            tuple(int(x) for x in word.split('-'))
+            for word in lines[i + 1].split()[1:])
+        rot = tuple(
+            tuple((int(word[:-1]), 0 if word[-1] == '+' else 1)
+                  for word in cyc.split())
+            for cyc in lines[i + 2].split(None, 1)[1].split('|'))
+        maps[line.split(':', 1)[0]] = (edges, rot)
+    return maps
+
+
+def rooted_code(sigma, root):
+    """Code of a rooted map: darts renumbered in order of first visit."""
+    num = {root: 0}
+    order = [root]
+    for dart in order:
+        for nxt in (sigma[dart], dart ^ 1):
+            if nxt not in num:
+                num[nxt] = len(order)
+                order.append(nxt)
+    return tuple((num[sigma[d]], num[d ^ 1]) for d in order)
+
+
+def class_rooted_codes(edges, rot):
+    """Rooted codes of a map, its dual, and the mirror images of both."""
+    sigma = [0] * (2 * len(edges))
+    for cyc in rot:
+        darts = [2 * e + end for e, end in cyc]
+        for k, dart in enumerate(darts):
+            sigma[dart] = darts[(k + 1) % len(darts)]
+    dual = [sigma[d ^ 1] for d in range(len(sigma))]
+    out = set()
+    for perm in (sigma, dual):
+        inverse = [0] * len(perm)
+        for dart, image in enumerate(perm):
+            inverse[image] = dart
+        for variant in (perm, inverse):
+            out |= {rooted_code(variant, r) for r in range(len(perm))}
+    return out
+
+
+def twist_reduced_parts(edges, rot):
+    """Twist-reduced parts of a plane map, as (bundle mask, singles mask).
+
+    A part is twist-reduced when no two bundle-or-single edges have the
+    same two ends and no two path-or-single edges lie beside the same two
+    faces. Singles are labelled bundle.
+    """
+    t = len(edges)
+    face = {}
+    for idx, walk in enumerate(trace_faces(rot)):
+        for dart in walk:
+            face[dart] = idx
+    ends = [frozenset(pair) for pair in edges]
+    sides = [frozenset((face[(e, 0)], face[(e, 1)])) for e in range(t)]
+    pairs = list(itertools.combinations(range(t), 2))
+    same_ends = [1 << e | 1 << f for e, f in pairs if ends[e] == ends[f]]
+    same_sides = [1 << e | 1 << f for e, f in pairs if sides[e] == sides[f]]
+    full = (1 << t) - 1
+    out = []
+    for bundles in range(1 << t):
+        if any(m & bundles == m for m in same_ends):
+            continue
+        ones = bundles
+        while True:
+            can_path = (full ^ bundles) | ones
+            if not any(m & can_path == m for m in same_sides):
+                out.append((bundles, ones))
+            if ones == 0:
+                break
+            ones = (ones - 1) & bundles
+    return out
+
+
+def least_gap_and_rise(n_verts, edges, parts, step):
+    """Over the parts, at a0 (1 on singles, 2 on free edges): the least
+    tau(a0) - step * |F| and the least tau(a0 + e_f) - tau(a0), f free."""
+    t = len(edges)
+    full = (1 << t) - 1
+    tree_masks = [
+        sum(1 << e for e in tree) for tree in spanning_trees(n_verts, edges)]
+    gap = rise = None
+    for bundles, ones in parts:
+        free = full ^ ones
+        tau0 = 0
+        rises = [0] * t
+        for tm in tree_masks:
+            # bundles inside the tree, paths outside it; singles weigh 1
+            active = ((tm & bundles) | ((full ^ tm) & (full ^ bundles))) & free
+            term = 1 << bin(active).count('1')
+            tau0 += term
+            for e in range(t):
+                if active >> e & 1:
+                    rises[e] += term // 2
+        here = tau0 - step * bin(free).count('1')
+        gap = here if gap is None else min(gap, here)
+        for e in range(t):
+            if free >> e & 1:
+                rise = rises[e] if rise is None else min(rise, rises[e])
+    return gap, rise
 
 
 # --- High-precision constants -----------------------------------------------
@@ -656,8 +779,8 @@ def main():
           f'2pi log tau = {fixed(e8_log, 6)}, nerve = {fixed(e8_nerve, 6)}, '
           f'gap = {fixed(e8_gap, 6)}, BCB = {fixed(e8_bcb, 6)}')
 
-    # 5. Burton Theorem 5.1 and Ito Theorem 4.3 + LAT thresholds ----------
-    print('== Burton Theorem 5.1 and Ito Theorem 4.3 + LAT thresholds ==')
+    # 5. Burton Theorem 5.1 and the thresholds of the estimate + LAT -------
+    print('== Burton Theorem 5.1 and estimate + LAT thresholds ==')
     xi = (5 * v3 / pi).exp()
     gamma = bisect_root(lambda g: g ** 5 - (g + 1) ** 2, D(1), D(2))
     e.check('gamma_root', abs(gamma ** 5 - (gamma + 1) ** 2) < tol,
@@ -669,20 +792,21 @@ def main():
     for t in (7, 8):
         raw = t + xi ** (t - 1) - 2 * gamma ** (t - 1)
         burton[t] = int(raw.to_integral_value(rounding=decimal.ROUND_CEILING))
-        # Ito (2023) Theorem 4.3: det(L) > 2 gamma^(t-1) + 2(c-t) gamma^((t-3)/2)
-        # combined with Lackenby-Agol-Thurston vol < 10 v_3 (t - 1).
+        # det(L) > 2 gamma^(t-1) + 2(c-t) gamma^((t-3)/2), the form of Ito
+        # (2023) Theorem 4.3, checked in step 5b for t = 7 and 8 only,
+        # combined with Lackenby-Agol-Thurston vol <= 10 v_3 (t - 1).
         denom = 2 * (gamma ** 2 if t == 7 else gamma ** 2 * gamma_sqrt)
         raw_i = t + (xi ** (t - 1) - 2 * gamma ** (t - 1)) / denom
         ito_raw[t] = raw_i
         ito[t] = int(raw_i.to_integral_value(rounding=decimal.ROUND_CEILING))
         print(f'  t={t}: Burton {fixed(raw, 6)} -> c >= {burton[t]}; '
-              f'Ito+LAT {fixed(raw_i, 6)} -> c >= {ito[t]}')
+              f'estimate+LAT {fixed(raw_i, 6)} -> c >= {ito[t]}')
     e.check('ito_thresholds',
             D('3986.9740') < ito_raw[7] < D('3986.9756')
             and ito[7] == 3987
             and D('16787.4810') < ito_raw[8] < D('16787.4887')
             and ito[8] == 16788,
-            'Ito Thm 4.3 + LAT thresholds are 3,987 (t=7) and 16,788 (t=8)')
+            'estimate + LAT thresholds are 3,987 (t=7) and 16,788 (t=8)')
     e.emit('xi', fixed(xi, 7), note='xi = exp(5 v_3 / pi)')
     e.emit('gamma', fixed(gamma, 7), note='positive root of g^5 = (g+1)^2')
     e.emit('burton_t7', burton[7], tex=grouped(burton[7]),
@@ -690,10 +814,80 @@ def main():
     e.emit('burton_t8', burton[8], tex=grouped(burton[8]),
            note='Burton Theorem 5.1 crossing threshold at t = 8')
     e.emit('ito_t7', ito[7], tex=grouped(ito[7]),
-           note='Ito Theorem 4.3 + Lackenby-Agol-Thurston threshold at t = 7')
+           note='t = 7 threshold: checked estimate + Lackenby-Agol-Thurston')
     e.emit('ito_t8', ito[8], tex=grouped(ito[8]),
-           note='Ito Theorem 4.3 + Lackenby-Agol-Thurston threshold at t = 8')
+           note='t = 8 threshold: checked estimate + Lackenby-Agol-Thurston')
     print(f'  xi = {fixed(xi, 10)}, gamma = {fixed(gamma, 10)}')
+
+    # 5b. The determinant estimate at t = 7 and 8 ---------------------------
+    # For every twist-reduced part and every size vector a (1 on singles,
+    # at least 2 on free edges): tau(a) >= gap_t + step * (c - t), because
+    # tau is multi-affine with nonnegative coefficients, so no increment in
+    # a free size falls below its value at a0. With gap_t > 2 gamma^(t-1)
+    # and step > 2 gamma^((t-3)/2) this is the estimate
+    # det > 2 gamma^(t-1) + 2 (c - t) gamma^((t-3)/2) at t = 7 and 8.
+    print('== Determinant estimate at t = 7 and 8 over all parts ==')
+    class_maps = read_class_maps(Path(_SCRIPT_DIR) / 'certs' / 't8-vt8.out')
+    step = 5
+    est = {}
+    for t in (7, 8):
+        rooted = set()
+        n_parts = 0
+        gap = rise = None
+        for name in sorted(class_maps):
+            m_edges, m_rot = class_maps[name]
+            if len(m_edges) != t:
+                continue
+            m_nv = len(m_rot)
+            if m_nv - t + len(trace_faces(m_rot)) != 2:
+                raise ValueError(f'{name} is not a plane map')
+            rooted |= class_rooted_codes(m_edges, m_rot)
+            parts = twist_reduced_parts(m_edges, m_rot)
+            n_parts += len(parts)
+            g, r = least_gap_and_rise(m_nv, m_edges, parts, step)
+            gap = g if gap is None else min(gap, g)
+            rise = r if rise is None else min(rise, r)
+        est[t] = (len(rooted), n_parts, gap, rise)
+        print(f'  t={t}: rooted maps in the classes {len(rooted)}, '
+              f'parts {n_parts}, least tau(a0) - {step}|F| = {gap}, '
+              f'least increment in a free size = {rise}')
+    e.check('estimate_classes_complete',
+            est[7][0] == tutte[7] and est[8][0] == tutte[8],
+            'the class maps hold R(7) and R(8) distinct rooted maps')
+    e.check('estimate_part_counts',
+            est[7][1] == 5670 and est[8][1] == 56362,
+            '5,670 (t=7) and 56,362 (t=8) twist-reduced parts')
+    e.check('estimate_t7',
+            est[7][2] == 35 and est[7][3] == 16 and step <= est[7][3]
+            and est[7][2] > 2 * gamma ** 6 and step > 2 * gamma ** 2,
+            'least gap 35 > 2 gamma^6, increments >= 16, 5 > 2 gamma^2')
+    e.check('estimate_t8',
+            est[8][2] == 45 and est[8][3] == 21 and step <= est[8][3]
+            and est[8][2] > 2 * gamma ** 7
+            and step > 2 * gamma ** 2 * gamma_sqrt,
+            'least gap 45 > 2 gamma^7, increments >= 21, 5 > 2 gamma^(5/2)')
+    # The figure-eight knot: triangle with one side doubled, t = 2, c = 4.
+    fig8_det = len(spanning_trees(3, ((0, 1), (0, 1), (1, 2), (0, 2))))
+    fig8_bound = 2 * gamma + 2 * (4 - 2) / gamma_sqrt
+    e.check('figure_eight_below_printed_bound',
+            fig8_det == 5 and fig8_det < fig8_bound,
+            'at t = 2, c = 4 the printed general bound exceeds det = 5')
+    e.emit('est_step', step, note='slope used in the estimate at t = 7, 8')
+    e.emit('est_gap_t7', est[7][2],
+           note='least tau(a0) - 5|F| over the 5,670 parts at t = 7')
+    e.emit('est_gap_t8', est[8][2],
+           note='least tau(a0) - 5|F| over the 56,362 parts at t = 8')
+    e.emit('est_rise_t7', est[7][3],
+           note='least increment of tau in a free size at a0, t = 7')
+    e.emit('est_rise_t8', est[8][3],
+           note='least increment of tau in a free size at a0, t = 8')
+    e.emit('est_const_t8', ceil_to(2 * gamma ** 7, 2),
+           note='2 gamma^7 rounded up')
+    e.emit('est_slope_t8', ceil_to(2 * gamma ** 2 * gamma_sqrt, 2),
+           note='2 gamma^(5/2) rounded up')
+    e.emit('fig8_det', fig8_det, note='determinant of the figure-eight knot')
+    e.emit('fig8_bound', fixed(fig8_bound, 4),
+           note='2 gamma + 4 gamma^(-1/2) to four decimals')
 
     # 6. Negative-mutation controls -----------------------------------------
     print('== Negative-mutation controls ==')
