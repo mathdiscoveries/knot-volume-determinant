@@ -191,6 +191,33 @@ sources:
     location: "Zenodo Preprint v4 (2026); https://doi.org/10.5281/zenodo.23568623"
     relationship: background
     note: "Unrefereed Zenodo deposit (Section 2 and Remark 2 inspected; code and data tables not re-executed) reporting a computational verification of the Vol-Det inequality for all 51,280,967 prime alternating hyperbolic knots through 19 crossings, overlapping the c in {17, 18, 19} range of Theorems 1-2."
+  - title: "Density spectra for knots (Champanerkar, Kofman) (doi:10.1142/s0218216516400010)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://doi.org/10.1142/s0218216516400010"
+    type: paper
+    location: "https://doi.org/10.1142/s0218216516400010"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Density spectra for knots (Champanerkar, Kofman) (doi:10.1142/s0218216516400010))."
+  - title: "Volume and determinant densities of hyperbolic rational link (doi:10.1142/s021821651750002x)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://doi.org/10.1142/s021821651750002x"
+    type: paper
+    location: "https://doi.org/10.1142/s021821651750002x"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (Volume and determinant densities of hyperbolic rational link (doi:10.1142/s021821651750002x))."
+  - title: "The next 350 million knots (B. A. Burton, SoCG 2020) (doi:10.4230/lipics.socg.2020.25)"
+    authors:
+      - "Author(s) cited in companion paper"
+    id: "https://doi.org/10.4230/lipics.socg.2020.25"
+    type: paper
+    location: "https://doi.org/10.4230/lipics.socg.2020.25"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (The next 350 million knots (B. A. Burton, SoCG 2020) (doi:10.4230/lipics.socg.2020.25))."
 
 related_formalizations: []
 
