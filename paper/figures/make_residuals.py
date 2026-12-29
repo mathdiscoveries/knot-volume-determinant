@@ -3,7 +3,7 @@
 `knot-volume-determinant` Draft 3.
 
 The per-c counts are the recorded sweep tallies; the script asserts that
-they sum to the totals printed in Propositions 6 and 8. The figure is
+they sum to the totals in Section 4, Table 2. The figure is
 placed at column width (3.40 in), so font sizes are print sizes (none under
 8 pt).
 """
@@ -65,7 +65,7 @@ def bars(ax, c, rows, knots, scale=1.0, width=0.66):
                       label='knots (certified)')
     link_bar = ax.bar(c, (rows - knots) / scale, width=width,
                       bottom=knots / scale, color=TINT, edgecolor=RULE,
-                      lw=0.5, zorder=3, label='links (excluded)')
+                      lw=0.5, zorder=3, label='multicomponent links (excluded)')
     return knot_bar, link_bar
 
 
@@ -113,7 +113,7 @@ def main() -> int:
     handles = panel_t7(ax0)
     panel_t8(ax1)
     fig.legend(handles=handles, loc='upper center', ncol=2, frameon=False,
-               fontsize=PT, bbox_to_anchor=(0.55, 1.0), handlelength=1.1,
+               fontsize=PT, bbox_to_anchor=(0.50, 1.0), handlelength=1.1,
                handletextpad=0.4, columnspacing=1.2, borderaxespad=0.1)
 
     out_path = Path(args.outfile)

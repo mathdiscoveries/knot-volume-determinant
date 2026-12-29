@@ -149,7 +149,7 @@ def main() -> int:
             ax2.text(dnerve + 0.016, yi - 0.25, f'+{dnerve:.2f}', ha='left',
                      va='center', fontsize=PT - 0.6, color=RED_DARK,
                      fontweight='bold', zorder=6)
-        else:  # E8.76: dnerve=+0.0204, dbcb=+0.0782
+        else:  # E8.76: dnerve=+0.0203, dbcb=+0.0782
             ax2.text(dbcb + 0.016, yi + 0.25, f'+{dbcb:.3f}', ha='left',
                      va='center', fontsize=PT - 0.6, color=GOLD_TEXT,
                      fontweight='bold', zorder=6)

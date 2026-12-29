@@ -29,7 +29,7 @@ MUTED = '#4A5568'
 INK = '#1A1A1A'
 
 WIDTH, HEIGHT = 6.90, 2.27
-BOX_W, BOX_H = 3.27, 0.79
+BOX_W, BOX_H = 3.27, 0.76
 TITLE_PT, BODY_PT, TAG_PT = 8.6, 8.2, 8.0
 
 
@@ -90,8 +90,8 @@ def main() -> int:
         '• Constants, 25 thresholds, Tutte  (Prop. 9, Lean)',
     ], 'Lean 4 + Lit.*', GREEN_BG, GREEN, GREEN, 'white')
     draw_box(ax, left, low, '3. Multiset & Terminal Reduction', [
-        '• t = 7: 1,103 sigs, 72,373 checks → 300 (Lean)',
-        '• t = 8: 7,092 multisets → 417,798 rows (Lean)',
+        '• t = 7 sweep metadata: 1,103 sigs, 72,373 checks',
+        '• t = 8: 7,092 multisets → 417,798 rows (Prop. 8)',
         '• Knot rows: 300 (t = 7), 173,628 (t = 8)',
     ], 'Lean 4', GREEN_BG, GREEN, GREEN, 'white')
     draw_box(ax, right, low, '4. SnapPy Volumes', [
@@ -113,14 +113,19 @@ def main() -> int:
     ax.add_patch(mpatches.Rectangle((0.05, 0.04), WIDTH - 0.10, foot_h,
                                     facecolor=PANEL, edgecolor='none',
                                     zorder=1))
-    ax.text(0.13, 0.04 + foot_h * 0.70,
-            'Proved*: every alternating hyperbolic knot with '
-            '$T_J$ ∈ {7, 8} and c ≥ 17 satisfies vol(K) < 2π log det(K).',
+    ax.text(0.13, 0.04 + foot_h * 0.81,
+            'Theorems 1–2*   vol(K) < 2π log det(K) for alternating hyperbolic knots '
+            'with $T_J$ ∈ {7, 8} and c ≥ 17.',
             ha='left', va='center', fontsize=BODY_PT, fontweight='bold',
             color=GREEN, zorder=3)
-    ax.text(0.13, 0.04 + foot_h * 0.28,
-            '*Given published bounds and SnapPy enclosures (Prop. 8 '
-            'in Lean). Excluded: c ≤ 16, links, $T_J$ ≥ 9.',
+    ax.text(0.13, 0.04 + foot_h * 0.50,
+            '*Assume Tait diagram realization, symmetry invariance, geometric bounds (§5) '
+            'and row-matched SnapPy enclosures.',
+            ha='left', va='center', fontsize=TAG_PT, color=MUTED,
+            zorder=3)
+    ax.text(0.13, 0.04 + foot_h * 0.19,
+            'At t = 8 also assume that each certified upper endpoint is strictly below '
+            '2π log τ (hsnappy_bound).',
             ha='left', va='center', fontsize=BODY_PT, color=MUTED,
             zorder=3)
 
