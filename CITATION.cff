@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)"
+title: "Volume–determinant inequality for 7 and 8 twist regions"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
