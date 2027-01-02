@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate Page-1 wide-banner hero figure (1:1 print scale, 300 DPI) for
-`knot-volume-determinant` Draft 4.
+"""Generate the page-one graphic (6.50 x 1.84 in canvas, 300 DPI) for
+`knot-volume-determinant`.
 
-The hero prints at about 0.97 scale, so labels are set at 8.4 pt or more.
+Labels are 8.4 pt or more on the canvas. The illustrated PDF prints it smaller.
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ DARK_NAVY = "#163A54"
 GOLD = "#D49B1A"
 GREEN = "#1E6B45"
 TINT = "#EDF3F7"
+CHECK = "#C8D9E6"
 PANEL = "#F2F4F6"
 RULE = "#A6BCCB"
 MUTED = "#4A5568"
@@ -44,42 +45,50 @@ def main() -> int:
         "axes.linewidth": 0.7,
     })
 
-    # 6.50 in x 1.60 in (AR = 4.06:1), labels >= 8.4 pt
-    fig = plt.figure(figsize=(6.50, 1.60), dpi=300, facecolor="white")
+    # 6.50 in x 1.84 in (AR = 3.53:1), labels >= 8.4 pt
+    fig = plt.figure(figsize=(6.50, 1.84), dpi=300, facecolor="white")
     gs = fig.add_gridspec(
         1, 3,
-        width_ratios=[1.22, 1.05, 1.18],
+        width_ratios=[1.32, 1.02, 1.12],
         wspace=0.40,
-        left=0.060, right=0.988, top=0.80, bottom=0.25,
+        left=0.060, right=0.988, top=0.87, bottom=0.215,
     )
 
     # --- Panel A: Crossing-number gap closed for t = 7 and t = 8 ---
     ax0 = fig.add_subplot(gs[0, 0])
     ax0.set_xscale("log")
     ax0.set_xlim(5, 400000)
-    ax0.set_ylim(-0.52, 1.82)
+    ax0.set_ylim(-0.72, 2.12)
 
-    ys = [1.05, 0.12]
+    ys = [1.28, 0.20]
     labels_y = ["t = 7", "t = 8"]
-    ito_thr = [3987, 16788]
     burton_thr = [16178, 81399]
+    check_thr = [3987, 16788]
+    strip = 0.32
+    edge = 400000
 
-    for y, ithr, bthr in zip(ys, ito_thr, burton_thr):
-        # Prior range: CKP 2016 checked c <= 16; Ito (2023) + LAT gives
-        # 3,987 / 16,788 (lowering Burton's 16,178 / 81,399).
-        ax0.barh(y, 17 - 5, left=5, height=0.36, color=RULE, edgecolor="none", zorder=2)
-        ax0.barh(y, ithr - 17, left=17, height=0.36, color=NAVY, edgecolor="none", zorder=3)
-        ax0.barh(y, 400000 - ithr, left=ithr, height=0.36, color=GOLD, edgecolor="none", zorder=2)
-        ax0.plot([17, 17], [y - 0.23, y + 0.23], color=DARK_NAVY, lw=1.0, zorder=4)
-        ax0.plot([bthr, bthr], [y - 0.18, y + 0.18], color="#7D5A08", lw=0.9, ls="--", zorder=4)
+    for num, y, bthr, cthr in zip((1, 2), ys, burton_thr, check_thr):
+        # Top strip, prior work: CKP (2016) checked c <= 16 and Burton (2018,
+        # Thm. 5.1) covers c >= 16,178 (t = 7) and c >= 81,399 (t = 8).
+        # Middle strip, this work: Theorem 1 (t = 7) and Theorem 2 (t = 8)
+        # cover every c >= 17.
+        # Bottom strip, this work outside Lean: our exact check of an
+        # Ito-type estimate at t = 7, 8, with the Lackenby-Agol-Thurston
+        # volume bound, covers c >= 3,987 and c >= 16,788.
+        top, low = y + strip, y - strip
+        ax0.barh(top, 17 - 5, left=5, height=strip, color=RULE, edgecolor="none", zorder=2)
+        ax0.barh(top, edge - bthr, left=bthr, height=strip, color=GOLD, edgecolor="none", zorder=3)
+        ax0.barh(y, edge - 17, left=17, height=strip, color=NAVY, edgecolor="none", zorder=3)
+        ax0.barh(low, edge - cthr, left=cthr, height=strip, facecolor=CHECK, edgecolor=NAVY, lw=0.5, hatch="////", zorder=3)
+        ax0.text(bthr * 0.80, top - 0.015, f"≥{bthr:,}", ha="right", va="center", fontsize=PT, color="#7D5A08", fontweight="bold", zorder=5)
+        ax0.text(2600, y - 0.015, f"Theorem {num}", ha="center", va="center", fontsize=PT, color="white", fontweight="bold", zorder=5)
+        ax0.text(cthr * 0.80, low - 0.015, f"≥{cthr:,}", ha="right", va="center", fontsize=PT, color=NAVY, fontweight="bold", zorder=5)
 
     # Left-anchored just right of the y-axis spine so the spine never cuts it
-    ax0.text(6.0, 1.46, "≤16", ha="left", va="bottom", fontsize=PT, color=MUTED, fontweight="bold")
-    ax0.text(560, 1.46, "This work", ha="center", va="bottom", fontsize=PT, color=NAVY, fontweight="bold")
-    ax0.text(72000, 1.46, "Ito+LAT", ha="center", va="bottom", fontsize=PT, color="#9A6E0B", fontweight="bold")
-
-    ax0.text(3987 * 0.72, 1.05, "3,987", ha="right", va="center", fontsize=PT, color="white", fontweight="bold", zorder=5)
-    ax0.text(16788 * 0.72, 0.12, "16,788", ha="right", va="center", fontsize=PT, color="white", fontweight="bold", zorder=5)
+    ax0.text(5.6, 1.79, "CKP ≤16", ha="left", va="bottom", fontsize=PT, color=MUTED, fontweight="bold")
+    ax0.text(edge, 1.79, "Burton 2018", ha="right", va="bottom", fontsize=PT, color="#8A6108", fontweight="bold")
+    ax0.barh(-0.52, 6.5, left=6, height=0.20, facecolor=CHECK, edgecolor=NAVY, lw=0.5, hatch="////", zorder=3)
+    ax0.text(17, -0.535, "our check, not in Lean", ha="left", va="center", fontsize=PT, color=NAVY, fontweight="bold")
 
     ax0.set_yticks(ys)
     ax0.set_yticklabels(labels_y, fontsize=PT, fontweight="bold", color=INK)
@@ -183,10 +192,10 @@ def main() -> int:
 
     receipt = out_path.with_suffix(".out")
     receipt.write_text(
-        "hero_knot_volume_determinant.png: 6.50in x 1.60in @ 300 DPI (1950x480 px)\n"
-        "Panel A: t=7 gap [17, 3987] (Burton 16178), t=8 gap [17, 16788] (Burton 81399); prior <=16 (CKP 2016)\n"
+        "hero_knot_volume_determinant.png: 6.50in x 1.84in @ 300 DPI (1950x552 px)\n"
+        "Panel A: prior work c <= 16 (CKP 2016) and Burton 2018, Thm. 5.1: c >= 16178 (t=7), c >= 81399 (t=8); this work (Theorems 1-2): c >= 17; this work, outside Lean (checked Ito-type estimate with Lackenby-Agol-Thurston): c >= 3987 (t=7), c >= 16788 (t=8)\n"
         "Panel B: t=7 (351593 -> 72 -> 300), t=8 (4867828 -> 7092 -> 173628)\n"
-        "Draft 6 hero, labels >= 8.4 pt\n"
+        "Labels >= 8.4 pt\n"
         "Panel C: tightest ratios (E7.21, E8.143, E8.76) ≈28.0/47.251=0.593, ≈35.7/55.536=0.643, ≈34.1/56.770=0.600\n",
         encoding="utf-8",
     )

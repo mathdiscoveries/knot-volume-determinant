@@ -3,9 +3,8 @@
 `knot-volume-determinant` Draft 3.
 
 The per-c counts are the recorded sweep tallies; the script asserts that
-they sum to the totals in Section 4, Table 2. The figure is
-placed at column width (3.40 in), so font sizes are print sizes (none under
-8 pt).
+they sum to the totals in Section 4, Table 2. The
+canvas is 3.40 in wide; printed type scales with the width each edition uses.
 """
 from __future__ import annotations
 
@@ -125,7 +124,7 @@ def main() -> int:
     receipt.write_text(
         f'{out_path.name}: {WIDTH:.2f}in x {HEIGHT:.2f}in @ 300 DPI '
         f'({round(WIDTH * 300)}x{round(HEIGHT * 300)} px), Draft 3, '
-        f'fonts {PT} pt at print size\n'
+        f'fonts {PT} pt on the canvas\n'
         'Panel A: t=7 c=20..25, 300 knots (0,80,80,52,16,72) + 358 links '
         '= 658 rows\n'
         'Panel B: t=8 c=20..38, 173628 knots + 244170 links = 417798 rows '

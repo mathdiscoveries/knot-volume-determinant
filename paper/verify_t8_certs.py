@@ -1,7 +1,9 @@
 """Archived certificate audit for t = 8 terminal expansion and SnapPy receipts.
 
 Reads the archived t = 8 certificate bundle under certs/:
-  - t8-vt8.out          : 37-map edges/rotations and expansion summary (2,213,178 rows)
+  - t8-vt8.out          : edges and rotations of the 18 seven-edge and 62
+                          eight-edge map classes (37 of the 62 have residual
+                          rows) and expansion summary (2,213,178 rows at t = 8)
   - t8-rows.tsv.gz      : all 417,798 residual rows left after exact-tau filtering
   - t8-gate.out         : expansion gate summary
   - t8-e876-routes.tsv  : all 15 E8.76 retriangulation jobs (14 certified intervals)

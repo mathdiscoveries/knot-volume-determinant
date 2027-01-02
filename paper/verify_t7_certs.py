@@ -3,14 +3,16 @@
 Reads the archived 658-row decided transcript (`t7-decided.tsv.gz`, produced
 upstream by SageMath 10.10 / SnapPy 3.3.2) and verifies:
   1. Exact row counts (658 total: 300 prime knot rows, 358 link rows:
-     250 two-component and 108 three-component), all on E7.21 with D = 14.
+     250 two-component and 108 three-component). The 300 prime knot rows
+     are checked to lie on E7.21 with D = 14.
   2. Every prime knot row has odd determinant tau, certified triangulation
      interval [vol_lo, vol_hi] with vol_lo <= vol_hi, decision == 'holds',
      and vol_hi < 2 * pi * log(tau).
-  3. Exact maximum ratio vol_hi / (2 * pi * log(tau)) < 0.59335 achieved at
-     E7.21, ppppbpp, (3, 3, 3, 4, 3, 3, 4), c = 23, tau = 1845.
+  3. The largest ratio vol_hi / (2 * pi * log(tau)) over the knot rows, in
+     floating point, is below 0.59335. It occurs at E7.21, ppppbpp,
+     (3, 3, 3, 4, 3, 3, 4), tau = 1845, whose sizes sum to c = 23.
   4. Exact 1-to-1 match of all 300 knot rows (labelling, sizes, ceil(vol_hi*1e6))
-     against the 300-row table embedded in KnotVolume/Challenge.lean.
+     against the 300-row table snappy7 in Challenge.lean.
 
 Scope notice: this script audits the archived SnapPy transcript and its
 Lean table binding; it does NOT re-execute SnapPy's 3-manifold interval solver.

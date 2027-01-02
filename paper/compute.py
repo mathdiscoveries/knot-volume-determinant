@@ -6,8 +6,9 @@ library only:
 1. Tutte's rooted nonseparable planar map counts R(2..8) from the closed
    factorial formula 2(3E - 3)! / (E! (2E - 1)!).
 2. pi, Catalan's constant G = 2 Lambda(pi/4), v_3 = 3 Lambda(pi/3), v_8 = 4G,
-   exp(G/pi) and exp(v_3/pi) to 60+ digits, each cross-checked by an
-   independent series, and all 25 nerve thresholds
+   exp(G/pi) and exp(v_3/pi) in a 70-digit context. G is compared by its
+   Ramanujan and Lobachevsky series and v_3 by two evaluations of the
+   Lobachevsky series, each to within 1e-60. Then all 25 nerve thresholds
    B_t(D) = floor(exp((6t - 2 - D) G / pi)) for t in {5, 6, 7, 8} with
    their distances to the nearest integer.
 3. The worked 7-bond and 8-bond configurations: spanning-tree determinant,
@@ -174,7 +175,11 @@ def nerve_dmax(edges, rot, labels):
 
 
 def reflection_edge_map(edges, rot, vmap):
-    """Edge map of vmap if it reverses every vertex rotation, else None."""
+    """Edge map of vmap if it reverses every vertex rotation, else None.
+
+    The graph must be simple, since edges are looked up by their end
+    vertices, and have no isolated vertex.
+    """
     lookup = {}
     for idx, (u, v) in enumerate(edges):
         lookup[(u, v)] = (idx, 0)
@@ -383,7 +388,10 @@ def catalan_ramanujan(pi):
 
 
 def bisect_root(f, lo, hi, steps=230):
-    """Root of f on [lo, hi] given f(lo) < 0 < f(hi)."""
+    """Approximate root of a continuous f by `steps` bisections of [lo, hi].
+
+    It needs f(lo) < 0 < f(hi).
+    """
     if not (f(lo) < 0 < f(hi)):
         raise ValueError('no sign change on the bracket')
     for _ in range(steps):
@@ -422,7 +430,7 @@ def fixed(x, places):
 
 
 def floor_to(x, places):
-    """Decimal truncated toward zero to `places` decimals."""
+    """Decimal rounded toward -infinity (floor) to `places` decimals."""
     return x.quantize(D(1).scaleb(-places), rounding=decimal.ROUND_FLOOR)
 
 
